@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 DSE Past Paper 溫習平台</title>
+  <title>2027 DSE Past Paper 溫習闖關平台</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
@@ -31,20 +31,20 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 40px;
+      padding-bottom: 44px;
     }
 
-    /* Minimal Top Bar */
+    /* Top Bar */
     header {
       background: var(--navy);
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 18px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
     }
     .header-inner {
-      max-width: 1140px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -53,25 +53,25 @@
       gap: 8px;
     }
     .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-title { font-size: 1rem; font-weight: 700; }
+    .brand-title { font-size: 1.02rem; font-weight: 800; }
     .stu-pill {
-      font-size: 0.8rem;
-      background: rgba(255,255,255,0.15);
-      padding: 3px 10px;
+      font-size: 0.82rem;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 11px;
       border-radius: 99px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
     .dot.offline { background: #fbbf24; }
 
     .top-btns { display: flex; gap: 6px; flex-wrap: wrap; }
     button {
       cursor: pointer;
       border: none;
-      border-radius: 7px;
-      padding: 6px 11px;
+      border-radius: 8px;
+      padding: 6px 12px;
       font-size: 0.82rem;
       font-weight: 600;
       font-family: inherit;
@@ -86,9 +86,9 @@
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { background: #f1f5f9; }
 
-    .container { max-width: 1140px; margin: 14px auto; padding: 0 14px; }
+    .container { max-width: 1320px; margin: 14px auto; padding: 0 16px; }
 
-    /* Compact Countdown Strip */
+    /* Countdown Strip */
     .cd-strip {
       display: flex;
       gap: 8px;
@@ -99,71 +99,130 @@
     .cd-pill {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 11px;
-      min-width: 142px;
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 135px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
-    .cd-pill .s-name { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
-    .cd-pill .s-days { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin: 1px 0; }
-    .cd-pill .s-date { font-size: 0.72rem; color: var(--muted); }
+    .cd-pill.done-exam {
+      background: #f1f5f9;
+      opacity: 0.68;
+    }
+    .cd-pill.next-exam {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .cd-pill .s-name { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .cd-pill .s-days { font-size: 1.08rem; font-weight: 800; color: var(--navy); margin: 1px 0; }
+    .cd-pill .s-date { font-size: 0.73rem; color: var(--muted); }
 
-    /* Clean Single-Line Cheer Bar */
+    /* Cheer Bar */
     .cheer-bar {
       background: #eff6ff;
       border: 1px solid #dbeafe;
       color: #1e40af;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 14px;
     }
 
-    /* Main Grid */
+    /* Main Grid: Enlarged Hero Daily Tasks */
     .top-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 14px;
-      margin-bottom: 14px;
+      grid-template-columns: 1.65fr 0.65fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: start;
     }
-    @media (max-width: 820px) { .top-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { .top-grid { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    .hero-task-card {
+      border: 2px solid #cbd5e1;
+      padding: 20px 22px;
     }
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
     }
     .card-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
 
-    /* Date & Weekday Controls */
-    .date-ctrl { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    /* Date Controls */
+    .date-ctrl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .date-ctrl input[type="date"] {
-      padding: 4px 7px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.82rem;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
       font-family: inherit;
     }
     .weekday-pill {
       background: var(--navy);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
     }
+
+    /* Success Rate Progress Dashboard */
+    .rate-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .rate-panel { grid-template-columns: 1fr; } }
+    .rate-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .rate-label { font-size: 0.84rem; font-weight: 700; color: #334155; }
+    .rate-val { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
+    .rate-sub { font-size: 0.74rem; color: var(--muted); font-weight: 500; margin-left: 4px; }
+    .prog-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .fill-high { background: linear-gradient(90deg, #16a34a, #15803d); }
+    .fill-mid { background: linear-gradient(90deg, #2563eb, #1d4ed8); }
+    .fill-low { background: linear-gradient(90deg, #f59e0b, #d97706); }
 
     .phase-row {
       display: flex;
@@ -171,50 +230,84 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 8px 10px;
-      background: #f8fafc;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
+      padding: 9px 13px;
+      background: #eff6ff;
+      border-radius: 9px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
     }
-    .phase-badge { font-weight: 700; color: var(--blue); }
+    .phase-badge { font-weight: 800; color: var(--blue); }
 
-    /* Clean Checklist */
-    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    /* Enlarged Prominent Task List */
+    .task-list { display: flex; flex-direction: column; gap: 11px; }
     .task-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
+      gap: 14px;
+      padding: 15px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       background: #fff;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      cursor: pointer;
     }
-    .task-row.done { background: #f0fdf4; border-color: #86efac; color: #166534; }
-    .task-row.exempt { background: #faf5ff; border-color: #e9d5ff; }
+    .task-row:hover { border-color: #94a3b8; }
+    .task-row.done {
+      background: #f0fdf4;
+      border-color: #4ade80;
+      color: #14532d;
+    }
+    .task-row.done .task-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+    .task-row.info-banner {
+      background: #faf5ff;
+      border: 1.5px dashed #d8b4fe;
+      cursor: default;
+      padding: 12px 16px;
+    }
     .task-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 24px;
+      height: 24px;
       accent-color: var(--green);
       cursor: pointer;
       flex-shrink: 0;
     }
     .slot-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
       white-space: nowrap;
     }
     .slot-lunch { background: var(--amber-bg); color: var(--amber); }
     .slot-night { background: var(--blue-bg); color: var(--blue); }
     .slot-sprint { background: var(--green-bg); color: var(--green); }
     .slot-exempt { background: var(--purple-bg); color: var(--purple); }
-    .task-title { font-size: 0.88rem; font-weight: 600; flex: 1; }
+    .slot-exam { background: var(--red-bg); color: var(--red); }
+    .task-title { font-size: 1.06rem; font-weight: 700; flex: 1; line-height: 1.4; }
 
-    /* Compact Timer & Status */
+    .ratio-note {
+      margin-top: 12px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ratio-chip {
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Right Sidebar Timer & Stats */
     .timer-num {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 800;
       text-align: center;
       color: var(--navy);
@@ -222,36 +315,36 @@
       margin: 4px 0 8px;
     }
     .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
-    .preset-row button { padding: 5px 4px; font-size: 0.76rem; }
+    .preset-row button { padding: 5px 4px; font-size: 0.75rem; }
     .ctrl-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
 
     .mini-stat {
       border-top: 1px solid var(--border);
-      padding-top: 9px;
-      margin-top: 9px;
-      font-size: 0.79rem;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 0.8rem;
     }
-    .bar-bg { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .bar-bg { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 5px; }
     .bar-fill { height: 100%; background: var(--green); transition: width 0.25s; }
     .bar-fill.warn { background: #dc2626; }
 
-    /* Matrix Controls & Clean Table */
+    /* Unified Master Past Paper Table */
     .matrix-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .tab-btn {
       padding: 6px 12px;
       border-radius: 99px;
       background: #f1f5f9;
       color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
     .tab-btn.active { background: var(--navy); color: #fff; }
     .year-filter {
@@ -268,54 +361,104 @@
       font-size: 0.8rem;
       font-family: inherit;
     }
-    .subj-tip {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      padding-left: 8px;
-      border-left: 3px solid var(--navy);
-    }
 
-    .matrix-wrap { overflow-x: auto; }
-    table.matrix { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
     table.matrix th, table.matrix td {
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 5px 4px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.77rem;
     }
-    table.matrix th { background: #f8fafc; color: var(--navy); font-weight: 700; }
+    table.matrix thead tr:first-child th {
+      padding: 7px 6px;
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+    table.matrix thead tr:nth-child(2) th {
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 4px;
+      white-space: nowrap;
+    }
+    .grp-divider { border-left: 2.5px solid #cbd5e1 !important; }
+    .grp-eng { background: #eff6ff !important; color: #1d4ed8 !important; }
+    .grp-phy { background: #eef2ff !important; color: #4338ca !important; }
+    .grp-m2  { background: #f5f3ff !important; color: #6d28d9 !important; }
+    .grp-chem{ background: #ecfdf5 !important; color: #047857 !important; }
+    .grp-math{ background: #fffbeb !important; color: #b45309 !important; }
+    .grp-chi { background: #fef2f2 !important; color: #b91c1c !important; }
+    .grp-oth { background: #f1f5f9 !important; color: #0f172a !important; }
+
     .yr-td {
       background: #f8fafc;
-      font-weight: 700;
-      width: 86px;
+      font-weight: 800;
+      width: 74px;
+      min-width: 74px;
       white-space: nowrap;
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      border-right: 2px solid #cbd5e1 !important;
+    }
+    .yr-th-sticky {
+      background: #f1f5f9 !important;
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      border-right: 2px solid #cbd5e1 !important;
     }
     .hide-yr-btn {
       background: transparent;
       color: #94a3b8;
-      padding: 0 4px;
-      font-size: 0.74rem;
-      margin-left: 3px;
+      padding: 0 3px;
+      font-size: 0.72rem;
+      margin-left: 2px;
     }
     .hide-yr-btn:hover { color: var(--red); }
 
     .p-cell {
       cursor: pointer;
-      border-radius: 6px;
-      padding: 6px 5px;
-      min-width: 110px;
-      transition: background 0.12s;
+      border-radius: 5px;
+      padding: 5px 3px;
+      min-height: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.12s, transform 0.08s;
+      line-height: 1.2;
     }
-    .st-empty { color: #cbd5e1; font-weight: 600; }
+    .p-cell:hover { transform: scale(1.03); }
+    .st-empty { color: #cbd5e1; font-weight: 700; font-size: 0.85rem; }
     .st-empty:hover { background: #f1f5f9; color: var(--muted); }
-    .st-na { background: #f1f5f9; color: #94a3b8; font-size: 0.75rem; text-decoration: line-through; }
-    .st-openbook { background: var(--purple-bg); color: var(--purple); font-weight: 700; }
-    .st-lv2 { background: var(--red-bg); color: var(--red); font-weight: 700; }
-    .st-lv3 { background: var(--amber-bg); color: var(--amber); font-weight: 700; }
-    .st-lv4 { background: var(--blue-bg); color: var(--blue); font-weight: 700; }
-    .st-lv5 { background: var(--green-bg); color: var(--green); font-weight: 800; }
-    .cell-tag { display: block; font-size: 0.69rem; font-weight: 500; opacity: 0.85; margin-top: 1px; }
+    .st-na { background: #f8fafc; color: #cbd5e1; font-size: 0.7rem; text-decoration: line-through; }
+    .st-openbook { background: var(--purple-bg); color: var(--purple); font-weight: 700; font-size: 0.72rem; }
+    .st-lv2 { background: var(--red-bg); color: var(--red); font-weight: 700; font-size: 0.73rem; }
+    .st-lv3 { background: var(--amber-bg); color: var(--amber); font-weight: 700; font-size: 0.73rem; }
+    .st-lv4 { background: var(--blue-bg); color: var(--blue); font-weight: 700; font-size: 0.73rem; }
+    .st-lv5 { background: var(--green-bg); color: var(--green); font-weight: 800; font-size: 0.73rem; }
+    .cell-tag {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 1px;
+      max-width: 76px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
     /* Modals */
     .modal-backdrop {
@@ -338,7 +481,7 @@
       overflow-y: auto;
       padding: 18px;
     }
-    .modal-lg { max-width: 820px; }
+    .modal-lg { max-width: 840px; }
     .modal h3 { color: var(--navy); margin-bottom: 10px; font-size: 1rem; }
     .fg { margin-bottom: 10px; }
     .fg label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
@@ -397,7 +540,7 @@
       <span class="stu-pill">
         <span class="dot" id="syncDot"></span>
         <strong id="currentStudentName">韓紫嫣 (S6C10)</strong>
-        <span id="syncText" style="opacity:0.8;">連線中</span>
+        <span id="syncText" style="opacity:0.85;">連線中</span>
       </span>
     </div>
     <div class="top-btns">
@@ -410,37 +553,58 @@
 </header>
 
 <div class="container">
-  <!-- DSE Exam Countdown with Weekday -->
+  <!-- DSE Exam Countdown Strip (Auto-reflects finished exams on selected date) -->
   <div class="cd-strip" id="countdownBar"></div>
 
-  <!-- Concise Cheer Bar -->
+  <!-- Cheer Bar -->
   <div class="cheer-bar">💬 <span id="teacherCheerMsg"></span></div>
 
-  <!-- Top Grid: Clean Daily Tasks + Compact Timer -->
+  <!-- Main Grid: Enlarged Hero Daily Tasks + Compact Timer -->
   <div class="top-grid">
-    <div class="card">
+    <div class="card hero-task-card">
       <div class="card-head">
-        <span class="card-title">📅 今日闖關任務</span>
+        <span class="hero-title">📅 今日闖關任務</span>
         <div class="date-ctrl">
-          <button class="btn-outline" style="padding:3px 8px;" onclick="shiftDate(-1)">◀</button>
-          <input type="date" id="selectedDateInput" onchange="renderDailySchedule()" />
+          <button class="btn-outline" style="padding:5px 9px;" onclick="shiftDate(-1)">◀</button>
+          <input type="date" id="selectedDateInput" onchange="renderAll()" />
           <span class="weekday-pill" id="weekdayBadge">星期三</span>
-          <button class="btn-outline" style="padding:3px 8px;" onclick="shiftDate(1)">▶</button>
-          <button class="btn-outline" style="padding:3px 8px;" onclick="goToday()">今日</button>
+          <button class="btn-outline" style="padding:5px 9px;" onclick="shiftDate(1)">▶</button>
+          <button class="btn-outline" style="padding:5px 9px;" onclick="goToday()">今日</button>
+        </div>
+      </div>
+
+      <!-- Dual Progress Bar: Today's Completion + Overall Schedule Average Success Rate -->
+      <div class="rate-panel">
+        <div>
+          <div class="rate-box-top">
+            <span class="rate-label">✅ 今日任務完成度</span>
+            <span><strong class="rate-val" id="todayRatePct">0%</strong><span class="rate-sub" id="todayRateCount">(0/0)</span></span>
+          </div>
+          <div class="prog-track"><div class="prog-fill fill-mid" id="todayRateBar" style="width:0%"></div></div>
+        </div>
+        <div>
+          <div class="rate-box-top">
+            <span class="rate-label">🏆 時間表平均成功率</span>
+            <span><strong class="rate-val" id="avgRatePct">0%</strong><span class="rate-sub" id="avgRateDays">(累計 1 日平均)</span></span>
+          </div>
+          <div class="prog-track"><div class="prog-fill fill-high" id="avgRateBar" style="width:0%"></div></div>
         </div>
       </div>
 
       <div class="phase-row">
         <span class="phase-badge" id="phaseBadge"></span>
-        <label style="display:flex; align-items:center; gap:4px; cursor:pointer; font-weight:600; color:var(--navy);">
+        <label id="makeupWrap" style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.84rem;">
           <input type="checkbox" id="makeupClassToggle" onchange="toggleMakeupClass()" />
           返校補課（減壓調整）
         </label>
       </div>
 
       <div class="task-list" id="missionList"></div>
+
+      <div class="ratio-note" id="ratioSummaryBar"></div>
     </div>
 
+    <!-- Compact Right Sidebar -->
     <div class="card">
       <div class="card-head">
         <span class="card-title">⏱️ 專注計時</span>
@@ -474,17 +638,16 @@
     </div>
   </div>
 
-  <!-- Clean Past Paper Matrix (2014–2026 + Year Filter / Hide) -->
+  <!-- Unified All-Subjects & All-Papers Past Paper Master Table -->
   <div class="card">
     <div class="matrix-toolbar">
       <div class="tabs" id="subjectTabs"></div>
       <div class="year-filter">
         <span>年份起點：</span>
-        <select id="startYearSelect" onchange="changeSubjectStartYear(this.value)"></select>
-        <button class="btn-outline" id="restoreYearsBtn" style="padding:3px 8px; font-size:0.75rem; display:none;" onclick="restoreHiddenYears()">還原已關年份</button>
+        <select id="startYearSelect" onchange="changeGlobalStartYear(this.value)"></select>
+        <button class="btn-outline" id="restoreYearsBtn" style="padding:4px 9px; font-size:0.76rem; display:none;" onclick="restoreHiddenYears()">還原已關年份</button>
       </div>
     </div>
-    <div class="subj-tip" id="subjectStrategyBanner"></div>
     <div class="matrix-wrap">
       <table class="matrix" id="matrixTable"></table>
     </div>
@@ -495,7 +658,8 @@
 <div class="modal-backdrop" id="paperModal">
   <div class="modal">
     <h3 id="pmTitle">記錄試卷</h3>
-    <div style="display:grid; grid-template-columns:1.2fr 0.8fr 0.8fr; gap:8px;">
+    <p id="pmSubjTip" style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;"></p>
+    <div style="display:grid; grid-template-columns:1.25fr 0.8fr 0.8fr; gap:8px;">
       <div class="fg">
         <label>狀態</label>
         <select id="pmStatus" onchange="updateModalGradePreview()">
@@ -515,7 +679,7 @@
         <input type="number" id="pmMax" step="1" min="1" oninput="updateModalGradePreview()" />
       </div>
     </div>
-    <div id="pmGradePreview" style="font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:10px;"></div>
+    <div id="pmGradePreview" style="font-size:0.83rem; font-weight:700; color:var(--navy); margin-bottom:10px;"></div>
 
     <div class="fg">
       <label>🏷️ 錯題病因（可多選）</label>
@@ -649,110 +813,122 @@
     "睇漏關鍵字", "漏寫Marking字眼", "唔夠時間", "生字/題意誤解"
   ];
 
-  const DSE_EXAMS_2027 = [
-    { key: "chi", name: "中文", date: "2027-04-08" },
-    { key: "eng", name: "英文", date: "2027-04-09" },
-    { key: "math", name: "數學", date: "2027-04-12" },
-    { key: "chem", name: "化學", date: "2027-04-15" },
-    { key: "phy", name: "物理", date: "2027-04-21" },
-    { key: "m2", name: "M2", date: "2027-04-23" }
-  ];
+  /* 考評局 2027 DSE 正式筆試時間表（最後一卷完試日為該科剔除界線） */
+  const EXAM_TIMETABLE_2027 = {
+    chi:  { name: "中文", lastDate: "2027-04-08", label: "4月8日(四)" },
+    eng:  { name: "英文", firstDate: "2027-04-09", lastDate: "2027-04-10", label: "4月9–10日(五六)" },
+    math: { name: "數學", lastDate: "2027-04-12", label: "4月12日(一)" },
+    csd:  { name: "公社", lastDate: "2027-04-13", label: "4月13日(二)" },
+    chem: { name: "化學", lastDate: "2027-04-15", label: "4月15日(四)" },
+    ict:  { name: "ICT",  lastDate: "2027-04-17", label: "4月17日(六)" },
+    bio:  { name: "生物", lastDate: "2027-04-19", label: "4月19日(一)" },
+    phy:  { name: "物理", lastDate: "2027-04-21", label: "4月21日(三)" },
+    econ: { name: "經濟", lastDate: "2027-04-22", label: "4月22日(四)" },
+    m2:   { name: "M2",   lastDate: "2027-04-23", label: "4月23日(五)" }
+  };
 
+  /* 統一全科總表試卷定義（緊貼每年真實試卷結構，14 欄同表一目了然） */
   const SUBJECT_CATALOG = {
     eng: {
-      name: "英文",
-      defaultMinYear: 2014,
+      name: "英文", grpCls: "grp-eng", ratioTag: "英文 28% (+2補習)",
       strategy: "Reading 鎖死 Part A + B1（無視 B2）；Listening 專練 Part B Data File 抄錄與格式分。",
       cutoffs: [40, 52, 66, 78, 85],
+      sprintTask: "英文：P1 Reading (Part A+B1) 或 P3 Listening (A+B1) 1 份",
+      lunchTask: "英文 P1 Part A 短篇尋讀計時 (25m)",
       papers: [
-        { id: "p1_ab1", title: "P1 Reading (A+B1)", max: 84 },
-        { id: "p3_ab1", title: "P3 Listening (A+B1)", max: 94 },
-        { id: "p2_wrt", title: "P2 Writing", max: 42 }
+        { id: "p1_ab1", short: "P1 Read", title: "P1 Reading (A+B1)", max: 84 },
+        { id: "p3_ab1", short: "P3 List", title: "P3 Listening (A+B1)", max: 94 },
+        { id: "p2_wrt", short: "P2 Writ", title: "P2 Writing", max: 42 }
       ]
     },
     phy: {
-      name: "物理",
-      defaultMinYear: 2014,
-      strategy: "兩個 Lunch 清一年 MC；長題目初期可開書對 Marking 紅筆圈關鍵字。",
+      name: "物理", grpCls: "grp-phy", ratioTag: "物理 25%",
+      strategy: "Lunch 可分兩次清一年 P1A MC；長題目對齊 Marking 用紅筆圈出得分字眼。",
       cutoffs: [38, 50, 64, 75, 84],
+      sprintTask: "物理：P1A MC (33題) ＋ P1B 結構長題 1 份",
+      lunchTask: "物理 P1A MC 半份 (17題, 25m)",
       papers: [
-        { id: "p1a_1", title: "P1A MC 上半", max: 17 },
-        { id: "p1a_2", title: "P1A MC 下半", max: 16 },
-        { id: "p1b", title: "P1B 長題目", max: 84 },
-        { id: "p2", title: "P2 選修", max: 40 }
+        { id: "p1a", short: "P1A MC", title: "P1A MC 全卷", max: 33, legacyIds: ["p1a_1", "p1a_2"] },
+        { id: "p1b", short: "P1B 長題", title: "P1B 長題目", max: 84 },
+        { id: "p2",  short: "P2 選修", title: "P2 選修卷", max: 40 }
       ]
     },
     m2: {
-      name: "M2",
-      defaultMinYear: 2014,
+      name: "M2", grpCls: "grp-m2", ratioTag: "M2 22%",
       strategy: "狂操 Section A（50分固定短題：二項式、求導、積分、矩陣、向量），穩袋 38+ 分直衝 Lv 4！",
       cutoffs: [32, 46, 60, 74, 84],
+      sprintTask: "數學 M2：Section A (50分必食短題) ＋ 精選 Sec B 1 份",
+      lunchTask: "數學 M2：Section A 頭 4 題速練 (25m)",
       papers: [
-        { id: "sec_a", title: "Section A (50分短題)", max: 50 },
-        { id: "sec_b", title: "Section B (長題)", max: 50 }
+        { id: "sec_a", short: "Sec A 短", title: "Section A (50分短題)", max: 50 },
+        { id: "sec_b", short: "Sec B 長", title: "Section B (長題)", max: 50 }
       ]
     },
     chem: {
-      name: "化學",
-      defaultMinYear: 2016,
-      strategy: "止蝕封頂（每週限 2 節）：只攻微觀、金屬摩爾、酸鹼滴定及基本有機 MC（無舊卷可於右上調年份或按 ✕ 關上）。",
+      name: "化學", grpCls: "grp-chem", ratioTag: "化學 6% (封頂≤2節)",
+      strategy: "止蝕封頂（每週限 2 節）：只攻微觀、金屬摩爾、酸鹼滴定及基本有機 MC 與基礎計算。",
       cutoffs: [36, 48, 62, 74, 83],
+      sprintTask: "化學（封頂配額）：P1A MC ＋ 四大計數課題基礎題 1 份",
+      lunchTask: "化學 P1A MC 半份 (18題・封頂配額)",
       papers: [
-        { id: "p1a_1", title: "P1A MC 上半", max: 18 },
-        { id: "p1a_2", title: "P1A MC 下半", max: 18 },
-        { id: "p1b_core", title: "P1B 基礎計算", max: 50 }
+        { id: "p1a", short: "P1A MC", title: "P1A MC 全卷", max: 36, legacyIds: ["p1a_1", "p1a_2"] },
+        { id: "p1b_core", short: "P1B 結構", title: "P1B 基礎計算與結構", max: 84 }
       ]
     },
     math: {
-      name: "數學",
-      defaultMinYear: 2014,
-      strategy: "86分衝 5* 王牌（兼浸大/都大彈性收生保險）：溫完弱科做半份 MC 回血。",
+      name: "數學", grpCls: "grp-math", ratioTag: "數學 12% (衝5*)",
+      strategy: "86分衝 5* 王牌（兼浸大/都大彈性收生保險）：溫完弱科做 MC 回血保持高分手感。",
       cutoffs: [35, 50, 66, 80, 88],
+      sprintTask: "數學必修：P2 MC 全份計時 或 P1 (A2+B部衝星) 1 份",
+      lunchTask: "數學 P2 MC 半份速戰 (22題, 25m)",
       papers: [
-        { id: "p2_1", title: "P2 MC 上半", max: 24 },
-        { id: "p2_2", title: "P2 MC 下半", max: 21 },
-        { id: "p1_ab", title: "P1 長題 (A2+B)", max: 70 }
+        { id: "p2_mc", short: "P2 MC", title: "P2 MC 全卷", max: 45, legacyIds: ["p2_1", "p2_2"] },
+        { id: "p1_ab", short: "P1 長題", title: "P1 長題 (A1/A2/B)", max: 105 }
       ]
     },
     chi: {
-      name: "中文",
-      defaultMinYear: 2018,
-      strategy: "2018 年起設 12 篇指定範文（預設由 2018 起，可自行調整），穩守甲部範文保 4 望 5。",
+      name: "中文", grpCls: "grp-chi", ratioTag: "中文 7% (保4望5)",
+      strategy: "2018 年起設 12 篇指定範文，穩守甲部範文與白話閱讀結構。",
       cutoffs: [38, 48, 58, 68, 76],
+      sprintTask: "中文：P1 甲部12篇範文＋乙部閱讀（或 P2 寫作大綱）1 份",
+      lunchTask: "中文 P1 甲部指定範文問答速溫 (25m)",
       papers: [
-        { id: "p1_read", title: "P1 範文+閱讀", max: 80 },
-        { id: "p2_wrt", title: "P2 寫作", max: 100 }
+        { id: "p1_read", short: "P1 閱讀", title: "P1 範文+閱讀", max: 80 },
+        { id: "p2_wrt",  short: "P2 寫作", title: "P2 寫作", max: 100 }
       ]
     },
     ict: {
-      name: "ICT",
-      defaultMinYear: 2018,
-      strategy: "集中操練 P1A MC 常考資料庫 SQL、網絡及算法題（舊制無卷年份可按 ✕ 關上）。",
+      name: "ICT", grpCls: "grp-oth", ratioTag: "ICT 主力",
+      strategy: "集中操練 P1A MC 常考 SQL、網絡及算法題。",
       cutoffs: [38, 50, 64, 76, 85],
+      sprintTask: "ICT：P1A MC ＋ P1B 長題 1 份",
+      lunchTask: "ICT P1A MC 半份 (20題, 25m)",
       papers: [
-        { id: "p1a", title: "P1A MC", max: 40 },
-        { id: "p1b", title: "P1B 長題", max: 60 },
-        { id: "p2", title: "P2 選修", max: 60 }
+        { id: "p1a", short: "P1A MC", title: "P1A MC", max: 40 },
+        { id: "p1b", short: "P1B 長題", title: "P1B 長題", max: 60 },
+        { id: "p2",  short: "P2 選修", title: "P2 選修", max: 60 }
       ]
     },
     bio: {
-      name: "生物",
-      defaultMinYear: 2014,
-      strategy: "對照 Marking 背熟實驗設計與生理學必拿關鍵字。",
+      name: "生物", grpCls: "grp-oth", ratioTag: "生物主力",
+      strategy: "對照 Marking 背熟實驗設計與生理學得分關鍵字。",
       cutoffs: [38, 50, 63, 74, 83],
+      sprintTask: "生物：P1A MC ＋ P1B 結構題 1 份",
+      lunchTask: "生物 P1A MC 半份 (18題, 25m)",
       papers: [
-        { id: "p1a", title: "P1A MC", max: 36 },
-        { id: "p1b", title: "P1B 長題", max: 84 }
+        { id: "p1a", short: "P1A MC", title: "P1A MC", max: 36 },
+        { id: "p1b", short: "P1B 長題", title: "P1B 長題", max: 84 }
       ]
     },
     econ: {
-      name: "經濟",
-      defaultMinYear: 2014,
+      name: "經濟", grpCls: "grp-oth", ratioTag: "經濟主力",
       strategy: "午間狂操 P1 MC 供需、彈性及宏觀圖表題。",
       cutoffs: [40, 52, 66, 78, 86],
+      sprintTask: "經濟：P1 MC ＋ P2 長題 1 份",
+      lunchTask: "經濟 P1 MC 半份 (22題, 25m)",
       papers: [
-        { id: "p1", title: "P1 MC", max: 45 },
-        { id: "p2", title: "P2 長題", max: 60 }
+        { id: "p1", short: "P1 MC", title: "P1 MC", max: 45 },
+        { id: "p2", short: "P2 長題", title: "P2 長題", max: 60 }
       ]
     }
   };
@@ -762,12 +938,13 @@
       code: "S6C10",
       name: "韓紫嫣",
       subjects: ["eng", "phy", "m2", "chem", "math", "chi"],
-      exemptNightWeekdays: [4],
+      exemptNightWeekdays:,
       satEngTutorial: true,
       chemWeeklyCap: 2,
-      minYearBySubj: { eng: 2014, phy: 2014, m2: 2014, chem: 2016, math: 2014, chi: 2018 },
-      hiddenYears: {},
-      cheerMsg: "紫嫣加油！平日返學輕裝上陣，放假同 3 月退修期每日衝 3 份卷，穩步升 1–2 級！",
+      minYearGlobal: 2014,
+      hiddenYearsGlobal: [],
+      trackingStartDate: "2026-12-02",
+      cheerMsg: "紫嫣加油！你中文59、數學86底子超強！星期四晚補完英文安心休息，跟住時間表逐日100%達陣💪",
       papers: {},
       dailyChecks: {},
       makeupDays: {},
@@ -779,7 +956,7 @@
   let useRestFallback = false;
   let allStudentsCache = {};
   let currentStudentCode = localStorage.getItem("hoyu_cur_stu") || "S6C10";
-  let activeSubject = "eng";
+  let matrixViewMode = "ALL"; // 預設同表顯示所有科目與試卷
   let editingPaperKey = null;
 
   function initFirebase() {
@@ -866,212 +1043,432 @@
       if (!allStudentsCache[currentStudentCode]) allStudentsCache["S6C10"] = getDefaultHanProfile();
     }
     const stu = getCurStu();
-    if (!stu.subjects.includes(activeSubject)) activeSubject = stu.subjects[0] || "eng";
+    if (matrixViewMode !== "ALL" && !stu.subjects.includes(matrixViewMode)) {
+      matrixViewMode = "ALL";
+    }
   }
 
   function getCurStu() { return allStudentsCache[currentStudentCode]; }
-
   function updateSyncStatus(online, text) {
     document.getElementById("syncDot").className = online ? "dot" : "dot offline";
     document.getElementById("syncText").textContent = text;
   }
-
   function getTodayISO() {
     const now = new Date();
     return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
   /********************************************************************
-   * 校曆四階段引擎（長假及退修期升級為 3 份衝刺模式）
+   * 考期對標與科學比例排程引擎（自動剔除已完試科目！）
    ********************************************************************/
+  function getRemainingSubjects(dateStr, stu) {
+    return (stu.subjects || []).filter(sKey => {
+      const ex = EXAM_TIMETABLE_2027[sKey];
+      return !ex || ex.lastDate >= dateStr;
+    });
+  }
+
   function analyzeSchoolDate(dateStr, stu) {
     const d = new Date(dateStr + "T00:00:00");
     const wd = d.getDay();
+    const dayIdx = Math.floor((d - new Date("2026-12-01T00:00:00")) / 86400000);
     const isMakeup = !!(stu.makeupDays && stu.makeupDays[dateStr]);
+    const rem = getRemainingSubjects(dateStr, stu);
+    const has = (k) => rem.includes(k);
 
-    const isXmas = (dateStr >= "2026-12-22" && dateStr <= "2027-01-02");
-    const isMock = (dateStr >= "2027-01-04" && dateStr <= "2027-01-15" && wd >= 1 && wd <= 5);
-    const isPicnicOrTDD = (dateStr === "2027-01-28" || dateStr === "2027-01-29");
-    const isCNY = (dateStr >= "2027-02-03" && dateStr <= "2027-02-13");
-    const isParentComp = (dateStr === "2027-02-22");
-    const isStudyLeave = (dateStr >= "2027-03-01");
-    const isExemptNight = (stu.exemptNightWeekdays || []).includes(wd);
-
-    // 1. 中六結業試 (Mock)
-    if (isMock) {
+    // 0. 所有應考科目已全部考完
+    if (rem.length === 0) {
       return {
-        phase: "📝 中六結業試 (4/1–15/1)",
+        phase: "🎉 2027 DSE 應考科目已全部完成！",
+        showMakeupToggle: false,
         tasks: [
-          { id: "mk_1", slot: "考前溫習", cls: "slot-night", title: "重溫明日應考科目的錯題病因標籤及必背公式（35分鐘）" }
+          { id: "all_done", infoOnly: true, slot: "圓滿完試", cls: "slot-sprint", title: "恭喜你完成所有文憑試筆試！好好休息放鬆，準備 7 月放榜改選！" }
         ]
       };
     }
 
-    // 2. 中六退修決戰期 (3月1日起：全日 3 份主卷衝刺！)
+    // 1. 4月5日起：DSE 實戰考期精準對標模式（100% 只排未考科目及臨考衝刺！）
+    if (dateStr >= "2027-04-05") {
+      // 檢查今日是否正日應考某科（含公社 4月13日 及 英文分兩日 4月9–10日）
+      let todayExamMsg = null;
+      if (dateStr === "2027-04-08" && has("chi")) todayExamMsg = "🎯 今早應考：中國語文 (P1 & P2) — 考完切勿對答案，下午轉攻明日英文！";
+      else if (dateStr === "2027-04-09" && has("eng")) todayExamMsg = "🎯 今早應考：英國語文 (P1 & P2) — 下午集中火力溫明日 P3 Listening Data File！";
+      else if (dateStr === "2027-04-10" && has("eng")) todayExamMsg = "🎯 今早應考：英國語文 (P3 聆聽綜合) — 考完英文科畢業！下午轉攻星期一數學！";
+      else if (dateStr === "2027-04-12" && has("math")) todayExamMsg = "🎯 今早應考：數學必修部分 (P1 & P2) — 下午輕溫明日公民科必背概念詞！";
+      else if (dateStr === "2027-04-13") todayExamMsg = "🎯 今早應考：公民與社會發展科 — 核心科全數完成！下午轉攻選修科！";
+      else {
+        rem.forEach(k => {
+          if (EXAM_TIMETABLE_2027[k]?.lastDate === dateStr) {
+            todayExamMsg = `🎯 今早應考：${EXAM_TIMETABLE_2027[k].name}科 DSE！全力發揮，考完即轉戰下一科！`;
+          }
+        });
+      }
+
+      // 找出今日下午/明日之後仍未考的科目（按開考先後排序）
+      const futureSubjs = (stu.subjects || []).filter(k => {
+        const ex = EXAM_TIMETABLE_2027[k];
+        if (!ex) return false;
+        if (k === "eng" && dateStr === "2027-04-09") return true; // 4月9日下午仍要溫4月10日 P3
+        return ex.lastDate > dateStr;
+      }).sort((a, b) => EXAM_TIMETABLE_2027[a].lastDate.localeCompare(EXAM_TIMETABLE_2027[b].lastDate));
+
+      const tasks = [];
+      if (todayExamMsg) {
+        tasks.push({ id: "ex_today", infoOnly: true, slot: "DSE 正日", cls: "slot-exam", title: todayExamMsg });
+      }
+
+      if (futureSubjs.length === 0) {
+        tasks.push({ id: "ex_finish", slot: "考後休整", cls: "slot-sprint", title: "整理准考證與文具，最後一科已順利完成，安心休息！" });
+        return { phase: "🏁 DSE 最後衝線日", showMakeupToggle: false, tasks };
+      }
+
+      // 特殊精準對標：4月9日下午全力攻4月10日英文 P3；4月12日下午攻4月13日公社
+      if (dateStr === "2027-04-09" && has("eng")) {
+        tasks.push({ id: "ex_e3_1", slot: "14:30 必搶", cls: "slot-sprint", title: "英國語文 P3：重溫近 3 年 Part B1 Data File 格式（信件/報告/演講辭百搭句）" });
+        tasks.push({ id: "ex_e3_2", slot: "19:30 保溫", cls: "slot-night", title: "英國語文 P3：Part A 聆聽常考拼字（月份/職銜/數字陷阱）速覽 30m，早睡備戰！" });
+        return { phase: "🔥 DSE 考期對標 · 決戰明日英文 P3", showMakeupToggle: false, tasks };
+      }
+      if (dateStr === "2027-04-12") {
+        tasks.push({ id: "ex_csd", slot: "15:30 考前", cls: "slot-sprint", title: "公民與社會發展：重溫近 3 年試卷答題框架及國情／可持續發展關鍵詞（60m）" });
+      }
+
+      // 根據剩餘未考科目動態分配（例如 4月16日只剩物理 21/4 及 M2 23/4！）
+      const next1 = futureSubjs[0];
+      const next2 = futureSubjs || futureSubjs[0];
+      const next1Days = Math.ceil((new Date(EXAM_TIMETABLE_2027[next1].lastDate + "T00:00:00") - d) / 86400000);
+      const remNames = futureSubjs.map(k => `${SUBJECT_CATALOG[k].name}(${EXAM_TIMETABLE_2027[k].label.slice(0,4)})`).join("、");
+
+      // 若距離下一科只剩 1–2 日：兩節主攻最近一科 + 一節副攻次近科（若只剩最後 1 科則 3 節全攻該科！）
+      if (!todayExamMsg) {
+        const s1 = next1;
+        const s2 = (next1Days <= 2) ? next1 : next2;
+        const s3 = (futureSubjs.length >= 2 && next1Days > 1) ? next2 : next1;
+
+        tasks.push({
+          id: "ex_s1", slot: "08:45 第 1 份", cls: "slot-sprint",
+          title: `${SUBJECT_CATALOG[s1].sprintTask}（距開考剩 ${next1Days} 日）`
+        });
+        tasks.push({
+          id: "ex_s2", slot: "13:45 第 2 份", cls: "slot-sprint",
+          title: (s2 === s1) ? `${SUBJECT_CATALOG[s1].name}：重溫歷屆常犯錯題標籤 ＋ 計時專項 1 份` : SUBJECT_CATALOG[s2].sprintTask
+        });
+        tasks.push({
+          id: "ex_s3", slot: "16:30 第 3 份", cls: "slot-sprint",
+          title: (s3 === s1 && s2 === s1) ? `${SUBJECT_CATALOG[s1].name}：必背公式／定義與 Marking 得分字眼總清點` : `${SUBJECT_CATALOG[s3].name}：歷屆高頻題型專項 1 份`
+        });
+        tasks.push({
+          id: "ex_ai", slot: "20:00 清盲點", cls: "slot-lunch",
+          title: `核對今日 ${SUBJECT_CATALOG[s1].name}${s2 !== s1 ? "/" + SUBJECT_CATALOG[s2].name : ""} Marking ➔ 用 AI 指令清走最後盲點`
+        });
+      } else if (dateStr !== "2027-04-12") {
+        // 考完正日試卷後的下午與傍晚，自動接力溫下一科
+        tasks.push({
+          id: "ex_after1", slot: "15:30 轉戰", cls: "slot-sprint",
+          title: `轉戰下一科 — ${SUBJECT_CATALOG[next1].sprintTask}`
+        });
+        if (next2 !== next1) {
+          tasks.push({
+            id: "ex_after2", slot: "19:30 保溫", cls: "slot-night",
+            title: `${SUBJECT_CATALOG[next2].name}：45分鐘輕量保溫練習`
+          });
+        }
+      }
+
+      return {
+        phase: `🔥 DSE 考期精準對標（只溫未考科：${remNames}）`,
+        showMakeupToggle: false,
+        tasks
+      };
+    }
+
+    // 2. 中六結業試 Mock (1月4日 – 1月15日)
+    const isMock = (dateStr >= "2027-01-04" && dateStr <= "2027-01-15" && wd >= 1 && wd <= 5);
+    if (isMock) {
+      return {
+        phase: "📝 中六結業試 (4/1–15/1 · 護航減壓)",
+        showMakeupToggle: false,
+        tasks: [
+          { id: "mk_1", slot: "考前溫習", cls: "slot-night", title: "重溫明日應考科目的錯題病因標籤與核心公式（40分鐘）" }
+        ]
+      };
+    }
+
+    const isXmas = (dateStr >= "2026-12-22" && dateStr <= "2027-01-02");
+    const isPicnicOrTDD = (dateStr === "2027-01-28" || dateStr === "2027-01-29");
+    const isCNY = (dateStr >= "2027-02-03" && dateStr <= "2027-02-13");
+    const isParentComp = (dateStr === "2027-02-22");
+    const isStudyLeave = (dateStr >= "2027-03-01"); // 3月1日 – 4月4日
+    const isExemptNight = has("eng") && (stu.exemptNightWeekdays || []).includes(wd);
+    const hasSatTut = has("eng") && stu.satEngTutorial;
+
+    // 科學比例挑選器（語文早班 5日英文 : 2日中文；理科午班 物理 & M2 雙核心輪動 + 數學衝星 + 化學嚴控每週≤2節）
+    const langMorning = (wd === 2 || wd === 5) && has("chi")
+      ? SUBJECT_CATALOG.chi.sprintTask
+      : (has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[rem[0]].sprintTask);
+
+    const sci1Key = has("phy") ? "phy" : rem[0];
+    const sci2Key = has("m2") ? "m2" : (rem || rem[0]);
+
+    let slot3Task = SUBJECT_CATALOG[sci2Key].sprintTask;
+    if ((wd === 3 || wd === 6) && has("chem")) {
+      slot3Task = SUBJECT_CATALOG.chem.sprintTask; // 嚴控化學每週最多 2 節（週三、週六）
+    } else if ((wd === 0 || wd === 5) && has("math")) {
+      slot3Task = SUBJECT_CATALOG.math.sprintTask; // 週五、週日安排數學衝 5*
+    }
+
+    // 3. 中六退修決戰期 (3月1日 – 4月4日)
     if (isStudyLeave) {
-      if (wd === 6 && stu.satEngTutorial) {
+      if (wd === 6 && hasSatTut) {
         return {
-          phase: "🔥 退修決戰期 · 週六補英文＋雙卷衝刺",
+          phase: "🔥 退修決戰期 · 週六補英文＋雙數理衝刺",
+          showMakeupToggle: false,
           tasks: [
-            { id: "sl_s1", slot: "上午衝刺", cls: "slot-sprint", title: stu.subjects.includes("m2") ? "數學 M2：計時 1 年 Section A (50分短題)" : "主力選修科：1 份結構題" },
-            { id: "sl_s2", slot: "下午衝刺", cls: "slot-sprint", title: stu.subjects.includes("phy") ? "物理：1 年 P1A MC 全份 ＋ 訂正" : "數學必修：P2 MC 全份計時" },
-            { id: "sl_stut", slot: "補習時段", cls: "slot-exempt", title: "出席英文補習班（清晒本週 Reading/Listening 疑問）" }
+            { id: "sl_s1", slot: "09:00 第 1 份", cls: "slot-sprint", title: SUBJECT_CATALOG[sci2Key].sprintTask },
+            { id: "sl_s2", slot: "13:45 第 2 份", cls: "slot-sprint", title: has("chem") ? SUBJECT_CATALOG.chem.sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask },
+            { id: "sl_stut", infoOnly: true, slot: "英文補習", cls: "slot-exempt", title: "出席星期六英文補習班（免額外排英文自修）" }
           ]
         };
       }
       if (isMakeup) {
-        return {
-          phase: "🏫 退修期 · 回校補課雙卷模式",
-          tasks: [
-            { id: "sl_m1", slot: "補課後第 1 份", cls: "slot-sprint", title: "英文 P1 Reading (A+B1) 或 物理 P1A MC 全份" },
-            { id: "sl_m2", slot: "晚間第 2 份", cls: isExemptNight ? "slot-exempt" : "slot-night", title: isExemptNight ? "🌙 今晚補英文免額外自修（重溫補課重點即可）" : (stu.subjects.includes("m2") ? "數學 M2：Section A 短題 1 份" : "選修科短題 1 份") }
-          ]
-        };
+        const tasks = [
+          { id: "sl_m1", slot: "補課後第 1 份", cls: "slot-sprint", title: has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask }
+        ];
+        if (isExemptNight) {
+          tasks.push({ id: "sl_mex", infoOnly: true, slot: "晚間免役", cls: "slot-exempt", title: "🌙 今晚補英文免額外自修，重溫補課重點即可休息" });
+        } else {
+          tasks.push({ id: "sl_m2", slot: "晚間第 2 份", cls: "slot-night", title: (wd % 2 === 0) ? SUBJECT_CATALOG[sci2Key].sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask });
+        }
+        return { phase: "🏫 退修期 · 回校補課減壓模式", showMakeupToggle: true, tasks };
       }
       if (wd === 4 && isExemptNight) {
         return {
           phase: "🔥 退修決戰期 · 週四日間雙卷＋晚間補英文",
+          showMakeupToggle: true,
           tasks: [
-            { id: "sl_t1", slot: "09:00 第 1 份", cls: "slot-sprint", title: stu.subjects.includes("phy") ? "物理：P1A + P1B 計時實戰 1 份" : "選修科完整卷 1 份" },
-            { id: "sl_t2", slot: "14:00 第 2 份", cls: "slot-sprint", title: stu.subjects.includes("m2") ? "數學 M2：Section A (50分短題) 1 份" : "數學必修 P2 MC 1 份" },
-            { id: "sl_t3", slot: "晚間補習", cls: "slot-exempt", title: "🌙 整晚補英文（日間已衝 2 份卷，補完習安心休息）" }
+            { id: "sl_t1", slot: "09:00 第 1 份", cls: "slot-sprint", title: SUBJECT_CATALOG[sci1Key].sprintTask },
+            { id: "sl_t2", slot: "14:00 第 2 份", cls: "slot-sprint", title: SUBJECT_CATALOG[sci2Key].sprintTask },
+            { id: "sl_tex", infoOnly: true, slot: "晚間補習", cls: "slot-exempt", title: "🌙 整晚補英文（日間已完成物理＋M2雙卷，補完習安心休息）" }
           ]
         };
       }
-      // 退修期無補課標準全日：早、午、傍晚 連衝 3 份卷！
       return {
-        phase: "🔥 退修黃金決戰期（全日衝刺 3 份卷！）",
+        phase: "🔥 退修黃金決戰期（全日科學比例衝 3 份卷！）",
+        showMakeupToggle: true,
         tasks: [
-          { id: "sl_1", slot: "08:45 第 1 份", cls: "slot-sprint", title: (wd % 2 === 1) ? "英文：P1 Reading (A+B1) 或 P3 Listening 完整 1 份" : "中文：P1 範文+閱讀 或 P2 寫作 1 份" },
-          { id: "sl_2", slot: "13:45 第 2 份", cls: "slot-sprint", title: stu.subjects.includes("phy") ? "物理：P1A MC + P1B 長題 1 份" : "第一選修科完整卷 1 份" },
-          { id: "sl_3", slot: "16:30 第 3 份", cls: "slot-sprint", title: (wd === 3 || wd === 5) && stu.subjects.includes("chem") ? "化學（封頂配額）：P1A MC + 基礎計算 1 份" : (stu.subjects.includes("m2") ? "數學 M2：Section A (50分短題) 1 份" : "數學必修：P1/P2 衝星卷 1 份") },
-          { id: "sl_ai", slot: "20:00 清盲點", cls: "slot-lunch", title: "對齊今日 3 份卷 Marking ➔ 複製 AI 指令做 4 題錯題變種練習" }
+          { id: "sl_1", slot: "08:45 第 1 份", cls: "slot-sprint", title: langMorning },
+          { id: "sl_2", slot: "13:45 第 2 份", cls: "slot-sprint", title: (dayIdx % 2 === 0) ? SUBJECT_CATALOG[sci1Key].sprintTask : SUBJECT_CATALOG[sci2Key].sprintTask },
+          { id: "sl_3", slot: "16:30 第 3 份", cls: "slot-sprint", title: (dayIdx % 2 === 0) ? slot3Task : SUBJECT_CATALOG[sci1Key].sprintTask },
+          { id: "sl_ai", slot: "20:00 清盲點", cls: "slot-lunch", title: "核對今日 3 份卷 Marking ➔ 複製 AI 指令做 4 題錯題變種練習" }
         ]
       };
     }
 
-    // 3. 學校長假及週日（聖誕假、農曆年假、週日等：升級為全日 3 份卷衝刺！）
+    // 4. 聖誕假、農曆年假及週日（全日連衝 3 份卷）
     const isFullHoliday = isXmas || isCNY || isPicnicOrTDD || isParentComp || (wd === 0);
-    if (isFullHoliday && !(wd === 6 && stu.satEngTutorial)) {
+    if (isFullHoliday && !(wd === 6 && hasSatTut)) {
       const holTag = isXmas ? "🎄 聖誕長假衝刺" : (isCNY ? "🧧 農曆年假衝刺" : "☀️ 假期全日衝刺");
       if (isMakeup) {
         return {
-          phase: `${holTag}（返校補課・保留 2 份卷）`,
+          phase: `${holTag}（返校補課・2 份卷）`,
+          showMakeupToggle: true,
           tasks: [
-            { id: "hm_1", slot: "下午第 1 份", cls: "slot-sprint", title: "英文 P1 Reading (A+B1) 1 份" },
-            { id: "hm_2", slot: "晚間第 2 份", cls: "slot-night", title: stu.subjects.includes("m2") ? "數學 M2 Section A 或 物理 MC 1 份" : "選修科分卷 1 份" }
+            { id: "hm_1", slot: "下午第 1 份", cls: "slot-sprint", title: has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask },
+            { id: "hm_2", slot: "晚間第 2 份", cls: "slot-night", title: SUBJECT_CATALOG[sci2Key].sprintTask }
           ]
         };
       }
       return {
         phase: `${holTag}（免返學黃金日・連衝 3 份！）`,
+        showMakeupToggle: true,
         tasks: [
-          { id: "h_1", slot: "上午第 1 份", cls: "slot-sprint", title: (wd % 2 === 0) ? "英文：P1 Reading (Part A+B1) 1 份" : "英文：P3 Listening (Part A+B1) 1 份" },
-          { id: "h_2", slot: "下午第 2 份", cls: "slot-sprint", title: stu.subjects.includes("phy") ? "物理：P1A MC 全份 或 P1B 結構題 1 份" : "主力選修科試卷 1 份" },
-          { id: "h_3", slot: "傍晚第 3 份", cls: "slot-night", title: (wd === 0 && stu.subjects.includes("chem")) ? "化學（封頂配額）：P1A MC 四大計數課題" : (stu.subjects.includes("m2") ? "數學 M2：Section A 短題 1 份（或數學 P2 MC 回血）" : "數學 P2 MC 衝星 1 份") }
+          { id: "h_1", slot: "09:15 第 1 份", cls: "slot-sprint", title: langMorning },
+          { id: "h_2", slot: "14:00 第 2 份", cls: "slot-sprint", title: (dayIdx % 2 === 0) ? SUBJECT_CATALOG[sci1Key].sprintTask : SUBJECT_CATALOG[sci2Key].sprintTask },
+          { id: "h_3", slot: "17:00 第 3 份", cls: "slot-night", title: (dayIdx % 2 === 0) ? slot3Task : SUBJECT_CATALOG[sci1Key].sprintTask }
         ]
       };
     }
 
-    // 4. 常規星期六（補英文日：補習 ＋ 再衝 2 份數理卷）
+    // 5. 常規星期六（補英文日：2 份數理卷 + 補習提示）
     if (wd === 6) {
-      return {
-        phase: "⚡ 星期六 · 補英文＋雙數理衝刺",
-        tasks: [
-          { id: "sat_tut", slot: "英文補習", cls: "slot-exempt", title: "出席星期六英文補習班（免再排英文自修）" },
-          { id: "sat_1", slot: "自修第 1 份", cls: "slot-sprint", title: stu.subjects.includes("m2") ? "數學 M2：Section A (50分短題) 1 份" : "數學必修 P2 MC 1 份" },
-          { id: "sat_2", slot: "自修第 2 份", cls: "slot-night", title: stu.subjects.includes("chem") ? "化學（封頂配額）：P1A MC 半份至全份" : "物理 P1A MC 1 份" }
-        ]
-      };
+      const satTasks = [
+        { id: "sat_1", slot: "自修第 1 份", cls: "slot-sprint", title: SUBJECT_CATALOG[sci2Key].sprintTask },
+        { id: "sat_2", slot: "自修第 2 份", cls: "slot-night", title: has("chem") ? SUBJECT_CATALOG.chem.sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask }
+      ];
+      if (hasSatTut) {
+        satTasks.push({ id: "sat_tut", infoOnly: true, slot: "英文補習", cls: "slot-exempt", title: "出席星期六英文補習班（免再排英文自修）" });
+      }
+      return { phase: "⚡ 星期六 · 補英文＋雙數理衝刺", showMakeupToggle: false, tasks: satTasks };
     }
 
-    // 5. 常規返學日 (08:30–17:30，18:00 返到屋企)
-    const lunchPool = [];
-    if (stu.subjects.includes("phy")) lunchPool.push("物理 P1A MC 半份 (17題)");
-    if (stu.subjects.includes("math")) lunchPool.push("數學 P2 MC 半份 (22題)");
-    if (stu.subjects.includes("chem")) lunchPool.push("化學 P1A MC 半份 (18題・封頂配額)");
-    const lunchPick = lunchPool[wd % lunchPool.length] || "核心科 MC 半份 (25分鐘)";
+    // 6. 常規返學日 (Mon–Fri：Lunch 30m 微切片 + 晚間 1 節專項；週四晚免役)
+    // 週一/四 Lunch: 物理 MC；週二/五 Lunch: 數學 MC；週三 Lunch: 化學封頂 MC
+    let lunchPick = SUBJECT_CATALOG[sci1Key].lunchTask;
+    if ((wd === 2 || wd === 5) && has("math")) lunchPick = SUBJECT_CATALOG.math.lunchTask;
+    if (wd === 3 && has("chem")) lunchPick = SUBJECT_CATALOG.chem.lunchTask;
 
     if (isExemptNight) {
       return {
         phase: "🏫 平日返學 · 🌙 週四晚補英文免役",
+        showMakeupToggle: false,
         tasks: [
           { id: "w_lunch", slot: "Lunch 30m", cls: "slot-lunch", title: `校內微切片：${lunchPick}` },
-          { id: "w_ex", slot: "晚間免役", cls: "slot-exempt", title: "今晚整晚補英文 — 回家零額外任務，早睡回血！" }
+          { id: "w_ex", infoOnly: true, slot: "晚間免役", cls: "slot-exempt", title: "🌙 今晚整晚補英文 — 完成校內 Lunch MC 即達今日 100% 目標！" }
         ]
       };
     }
 
-    let nightTask = "英文 P1 Reading（Part A 或 B1 一篇，45m）";
-    if (wd === 1 && stu.subjects.includes("phy")) nightTask = "物理 P1B 結構題（挑 3–4 題基礎題＋對 Marking，45m）";
-    if (wd === 2 && stu.subjects.includes("m2")) nightTask = "數學 M2 Section A 短題（半份至一份，50m）";
-    if (wd === 5) nightTask = "中文 P1 範文問答 ＋ 數學長題回血（45m）";
+    // 週一晚：物理長題；週二晚：M2 Sec A；週三晚：英文 Reading；週五晚：中文範文/閱讀
+    let nightTask = has("eng") ? "英文 P1 Reading（Part A + B1 計時，55m）" : SUBJECT_CATALOG[sci1Key].sprintTask;
+    if (wd === 1 && has("phy")) nightTask = "物理 P1B 長題（挑 3–4 題核心結構題＋對 Marking，50m）";
+    if (wd === 2 && has("m2")) nightTask = "數學 M2 Section A（50分必食短題 1 份，55m）";
+    if (wd === 5 && has("chi")) nightTask = "中文 P1 甲部12篇範文問答＋白話閱讀一篇（50m）";
 
     return {
       phase: "🏫 常規返學日（18:00 到家 · 輕量雙切片）",
+      showMakeupToggle: false,
       tasks: [
         { id: "w_lunch", slot: "Lunch 30m", cls: "slot-lunch", title: `校內微切片：${lunchPick}` },
-        { id: "w_night", slot: "20:00 單節", cls: "slot-night", title: nightTask }
+        { id: "w_night", slot: "20:00 主力", cls: "slot-night", title: nightTask }
       ]
     };
   }
 
   /********************************************************************
-   * 介面渲染（含星期顯示、2014–2026 年份過濾與關上年份功能）
+   * 時間表成功率計算引擎（今日完成度 + 累計每日平均成功率）
+   ********************************************************************/
+  function getDayCompletionStats(dateStr, stu) {
+    const plan = analyzeSchoolDate(dateStr, stu);
+    const actionable = plan.tasks.filter(t => !t.infoOnly);
+    if (actionable.length === 0) return { done: 0, total: 0, pct: null };
+    const checks = (stu.dailyChecks && stu.dailyChecks[dateStr]) || {};
+    const done = actionable.filter(t => !!checks[t.id]).length;
+    return { done, total: actionable.length, pct: Math.round((done / actionable.length) * 100) };
+  }
+
+  function calculateOverallSuccessRate(stu, currentSelectedDate) {
+    const todayStr = getTodayISO();
+    const startStr = stu.trackingStartDate || "2026-12-02";
+    const dateSet = new Set();
+
+    // 納入由起點至今日的所有已歷日子
+    if (todayStr >= startStr) {
+      let cur = new Date(startStr + "T00:00:00");
+      const end = new Date((todayStr > "2027-04-23" ? "2027-04-23" : todayStr) + "T00:00:00");
+      while (cur <= end) {
+        dateSet.add(new Date(cur - cur.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+        cur.setDate(cur.getDate() + 1);
+      }
+    }
+
+    // 同時納入任何已有打剔互動的日子（方便老師或學生跨日預演測試）及當前檢視日
+    Object.entries(stu.dailyChecks || {}).forEach(([dStr, obj]) => {
+      if (obj && Object.values(obj).some(Boolean)) dateSet.add(dStr);
+    });
+    if (currentSelectedDate) dateSet.add(currentSelectedDate);
+
+    let sumPct = 0, validDays = 0;
+    dateSet.forEach(dStr => {
+      const st = getDayCompletionStats(dStr, stu);
+      if (st.pct !== null) {
+        sumPct += st.pct;
+        validDays++;
+      }
+    });
+
+    const avg = validDays > 0 ? Math.round(sumPct / validDays) : 0;
+    return { avg, days: validDays };
+  }
+
+  /********************************************************************
+   * 介面渲染（大字體任務卡 + 成功率 Bar + 全科目同表 Past Paper 矩陣）
    ********************************************************************/
   function renderAll() {
     const stu = getCurStu();
     if (!stu) return;
-    document.getElementById("currentStudentName").textContent = `${stu.name} (${stu.code})`;
-    document.getElementById("teacherCheerMsg").textContent = stu.cheerMsg || "按住節奏逐格點亮，每完成一份就離目標高一級！";
+    const inp = document.getElementById("selectedDateInput");
+    if (!inp.value) inp.value = getTodayISO();
 
-    renderCountdown();
+    document.getElementById("currentStudentName").textContent = `${stu.name} (${stu.code})`;
+    document.getElementById("teacherCheerMsg").textContent = stu.cheerMsg || "跟住時間表逐格完成，今日任務全做即達 100%！";
+
+    renderCountdown(inp.value);
     renderDailySchedule();
     renderChemCapAndErrors();
-    renderSubjectTabsAndYearFilter();
-    renderMatrix();
+    renderToolbarAndUnifiedMatrix();
   }
 
-  function renderCountdown() {
+  function renderCountdown(selectedDateStr) {
     const bar = document.getElementById("countdownBar");
-    const today = new Date(getTodayISO() + "T00:00:00");
+    const refDate = new Date((selectedDateStr || getTodayISO()) + "T00:00:00");
     const stu = getCurStu();
     bar.innerHTML = "";
-    DSE_EXAMS_2027.forEach(ex => {
-      if (!stu.subjects.includes(ex.key)) return;
-      const target = new Date(ex.date + "T00:00:00");
-      const wdShort = WEEKDAY_SHORT[target.getDay()];
-      const diff = Math.ceil((target - today) / 86400000);
-      const dTxt = diff > 0 ? `${diff} 日` : (diff === 0 ? "今日開考" : "已考");
-      const [, m, day] = ex.date.split("-");
+
+    let highlightedNext = false;
+    ["chi", "eng", "math", "chem", "ict", "bio", "phy", "econ", "m2"].forEach(sKey => {
+      if (!stu.subjects.includes(sKey)) return;
+      const ex = EXAM_TIMETABLE_2027[sKey];
+      if (!ex) return;
+      const target = new Date(ex.lastDate + "T00:00:00");
+      const diff = Math.ceil((target - refDate) / 86400000);
+      const isDone = diff < 0;
+      let dTxt = diff > 0 ? `${diff} 日` : (diff === 0 ? "今日應考" : "✅ 已完試");
+
       const div = document.createElement("div");
-      div.className = "cd-pill";
-      div.innerHTML = `<span class="s-name">${ex.name}</span><span class="s-days">${dTxt}</span><span class="s-date">${Number(m)}月${Number(day)}日 (${wdShort})</span>`;
+      let cls = "cd-pill";
+      if (isDone) cls += " done-exam";
+      else if (!highlightedNext) { cls += " next-exam"; highlightedNext = true; }
+      div.className = cls;
+      div.innerHTML = `<span class="s-name">${ex.name}</span><span class="s-days">${dTxt}</span><span class="s-date">${ex.label}</span>`;
       bar.appendChild(div);
     });
   }
 
   function renderDailySchedule() {
     const stu = getCurStu();
-    const inp = document.getElementById("selectedDateInput");
-    if (!inp.value) inp.value = getTodayISO();
-    const dateStr = inp.value;
-
+    const dateStr = document.getElementById("selectedDateInput").value || getTodayISO();
     const dObj = new Date(dateStr + "T00:00:00");
     document.getElementById("weekdayBadge").textContent = WEEKDAY_NAMES[dObj.getDay()];
     document.getElementById("makeupClassToggle").checked = !!(stu.makeupDays && stu.makeupDays[dateStr]);
 
     const plan = analyzeSchoolDate(dateStr, stu);
     document.getElementById("phaseBadge").textContent = plan.phase;
+    document.getElementById("makeupWrap").style.display = plan.showMakeupToggle ? "flex" : "none";
 
+    // 更新雙成功率進度條
+    const todaySt = getDayCompletionStats(dateStr, stu);
+    const tPct = todaySt.pct === null ? 100 : todaySt.pct;
+    document.getElementById("todayRatePct").textContent = `${tPct}%`;
+    document.getElementById("todayRateCount").textContent = todaySt.total ? `(${todaySt.done}/${todaySt.total} 項)` : "(完試休息)";
+    const tBar = document.getElementById("todayRateBar");
+    tBar.style.width = `${tPct}%`;
+    tBar.className = "prog-fill " + (tPct === 100 ? "fill-high" : (tPct >= 50 ? "fill-mid" : "fill-low"));
+
+    const overall = calculateOverallSuccessRate(stu, dateStr);
+    document.getElementById("avgRatePct").textContent = `${overall.avg}%`;
+    document.getElementById("avgRateDays").textContent = `(${overall.days} 日平均)`;
+    const aBar = document.getElementById("avgRateBar");
+    aBar.style.width = `${overall.avg}%`;
+    aBar.className = "prog-fill " + (overall.avg >= 80 ? "fill-high" : (overall.avg >= 50 ? "fill-mid" : "fill-low"));
+
+    // 渲染放大版任務卡
     const list = document.getElementById("missionList");
     list.innerHTML = "";
     const checks = (stu.dailyChecks && stu.dailyChecks[dateStr]) || {};
 
     plan.tasks.forEach(t => {
+      if (t.infoOnly) {
+        const banner = document.createElement("div");
+        banner.className = "task-row info-banner";
+        banner.innerHTML = `
+          <span class="slot-tag ${t.cls}">${t.slot}</span>
+          <span class="task-title">${t.title}</span>
+        `;
+        list.appendChild(banner);
+        return;
+      }
       const done = !!checks[t.id];
-      const row = document.createElement("div");
-      row.className = "task-row" + (done ? " done" : "") + (t.cls === "slot-exempt" ? " exempt" : "");
+      const row = document.createElement("label");
+      row.className = "task-row" + (done ? " done" : "");
       row.innerHTML = `
         <input type="checkbox" ${done ? "checked" : ""} onchange="toggleMissionCheck('${dateStr}', '${t.id}', this.checked)" />
         <span class="slot-tag ${t.cls}">${t.slot}</span>
@@ -1079,6 +1476,16 @@
       `;
       list.appendChild(row);
     });
+
+    // 顯示當前生效科目溫習比例標籤
+    const rem = getRemainingSubjects(dateStr, stu);
+    const ratioDiv = document.getElementById("ratioSummaryBar");
+    if (dateStr >= "2027-04-05") {
+      ratioDiv.innerHTML = `<span>🎯 考期動態過濾已啟動：已考完科目自動隱藏，100% 火力集中餘下 ${rem.length} 科！</span>`;
+    } else {
+      ratioDiv.innerHTML = `<span>📊 科學溫習比重：</span>` +
+        stu.subjects.map(k => `<span class="ratio-chip">${SUBJECT_CATALOG[k]?.ratioTag || k}</span>`).join("");
+    }
   }
 
   async function toggleMissionCheck(dateStr, taskId, isChecked) {
@@ -1088,7 +1495,8 @@
     stu.dailyChecks[dateStr][taskId] = isChecked;
     await saveStudentData(stu.code, stu);
     renderDailySchedule();
-    if (isChecked) showToast("✅ 完成一項任務！");
+    const st = getDayCompletionStats(dateStr, stu);
+    if (isChecked && st.pct === 100) showToast("🎉 今日任務 100% 全數達成！平均成功率上升！");
   }
 
   async function toggleMakeupClass() {
@@ -1105,57 +1513,92 @@
     const d = new Date((inp.value || getTodayISO()) + "T00:00:00");
     d.setDate(d.getDate() + days);
     inp.value = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    renderDailySchedule();
+    renderAll();
   }
 
   function goToday() {
     document.getElementById("selectedDateInput").value = getTodayISO();
-    renderDailySchedule();
+    renderAll();
   }
 
-  function getActiveYearsForSubject(stu, sKey) {
-    const cat = SUBJECT_CATALOG[sKey];
-    const minYr = (stu.minYearBySubj && stu.minYearBySubj[sKey]) || cat.defaultMinYear || 2014;
-    const hidden = (stu.hiddenYears && stu.hiddenYears[sKey]) || [];
+  /********************************************************************
+   * 讀取單格紀錄（兼容舊拆卷測試數據）與全科目合一總表渲染
+   ********************************************************************/
+  function readCellRecord(stu, sKey, yr, paperObj) {
+    const papers = stu.papers || {};
+    const direct = papers[`${sKey}_${yr}_${paperObj.id}`];
+    if (direct) return direct;
+    if (paperObj.legacyIds) {
+      for (const lid of paperObj.legacyIds) {
+        if (papers[`${sKey}_${yr}_${lid}`]) return papers[`${sKey}_${yr}_${lid}`];
+      }
+    }
+    return { status: "empty" };
+  }
+
+  function getVisibleYears(stu) {
+    const minYr = Number(stu.minYearGlobal || 2014);
+    const hidden = stu.hiddenYearsGlobal || [];
     return ALL_YEARS.filter(y => y >= minYr && !hidden.includes(y));
   }
 
-  function renderSubjectTabsAndYearFilter() {
+  function countSubjectProgress(stu, sKey, yrs) {
+    const cat = SUBJECT_CATALOG[sKey];
+    if (!cat) return { done: 0, total: 0 };
+    let done = 0, total = 0;
+    yrs.forEach(y => {
+      cat.papers.forEach(p => {
+        const rec = readCellRecord(stu, sKey, y, p);
+        if (rec.status === "na") return;
+        total++;
+        if (rec.status && rec.status !== "empty") done++;
+      });
+    });
+    return { done, total };
+  }
+
+  function renderToolbarAndUnifiedMatrix() {
     const stu = getCurStu();
+    const yrs = getVisibleYears(stu);
     const wrap = document.getElementById("subjectTabs");
     wrap.innerHTML = "";
+
+    // 計算全科總進度
+    let grandDone = 0, grandTotal = 0;
+    const subjStats = {};
+    stu.subjects.forEach(sKey => {
+      const st = countSubjectProgress(stu, sKey, yrs);
+      subjStats[sKey] = st;
+      grandDone += st.done;
+      grandTotal += st.total;
+    });
+
+    // 預設「全部科目同表總覽」按鈕 + 手機單科聚焦按鈕
+    const allBtn = document.createElement("button");
+    allBtn.className = "tab-btn" + (matrixViewMode === "ALL" ? " active" : "");
+    allBtn.textContent = `📋 全部科目同表 (${grandDone}/${grandTotal})`;
+    allBtn.onclick = () => { matrixViewMode = "ALL"; renderToolbarAndUnifiedMatrix(); };
+    wrap.appendChild(allBtn);
 
     stu.subjects.forEach(sKey => {
       const cat = SUBJECT_CATALOG[sKey];
       if (!cat) return;
-      const yrs = getActiveYearsForSubject(stu, sKey);
-      let total = 0, done = 0;
-      yrs.forEach(y => {
-        cat.papers.forEach(p => {
-          const rec = stu.papers && stu.papers[`${sKey}_${y}_${p.id}`];
-          if (rec && rec.status === "na") return; // 已關上單格不計入分母
-          total++;
-          if (rec && rec.status && rec.status !== "empty") done++;
-        });
-      });
+      const st = subjStats[sKey];
       const btn = document.createElement("button");
-      btn.className = "tab-btn" + (activeSubject === sKey ? " active" : "");
-      btn.textContent = `${cat.name} ${done}/${total}`;
-      btn.onclick = () => { activeSubject = sKey; renderSubjectTabsAndYearFilter(); renderMatrix(); };
+      btn.className = "tab-btn" + (matrixViewMode === sKey ? " active" : "");
+      btn.textContent = `${cat.name} ${st.done}/${st.total}`;
+      btn.onclick = () => { matrixViewMode = sKey; renderToolbarAndUnifiedMatrix(); };
       wrap.appendChild(btn);
     });
 
-    const curCat = SUBJECT_CATALOG[activeSubject];
-    document.getElementById("subjectStrategyBanner").textContent = curCat ? curCat.strategy : "";
-
-    // 年份起點下拉選單 (2014–2023)
+    // 年份起點選單
     const sel = document.getElementById("startYearSelect");
-    const curMin = (stu.minYearBySubj && stu.minYearBySubj[activeSubject]) || curCat.defaultMinYear || 2014;
+    const curMin = Number(stu.minYearGlobal || 2014);
     sel.innerHTML = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022].map(y =>
-      `<option value="${y}" ${y === Number(curMin) ? "selected" : ""}>${y} 年起</option>`
+      `<option value="${y}" ${y === curMin ? "selected" : ""}>${y} 年起</option>`
     ).join("");
 
-    const hiddenArr = (stu.hiddenYears && stu.hiddenYears[activeSubject]) || [];
+    const hiddenArr = stu.hiddenYearsGlobal || [];
     const restoreBtn = document.getElementById("restoreYearsBtn");
     if (hiddenArr.length > 0) {
       restoreBtn.style.display = "inline-block";
@@ -1163,95 +1606,97 @@
     } else {
       restoreBtn.style.display = "none";
     }
-  }
 
-  async function changeSubjectStartYear(yrVal) {
-    const stu = getCurStu();
-    if (!stu.minYearBySubj) stu.minYearBySubj = {};
-    stu.minYearBySubj[activeSubject] = Number(yrVal);
-    await saveStudentData(stu.code, stu);
-    renderSubjectTabsAndYearFilter();
-    renderMatrix();
-  }
-
-  async function hideSingleYear(yr) {
-    const stu = getCurStu();
-    if (!stu.hiddenYears) stu.hiddenYears = {};
-    if (!stu.hiddenYears[activeSubject]) stu.hiddenYears[activeSubject] = [];
-    if (!stu.hiddenYears[activeSubject].includes(yr)) {
-      stu.hiddenYears[activeSubject].push(yr);
-    }
-    await saveStudentData(stu.code, stu);
-    renderSubjectTabsAndYearFilter();
-    renderMatrix();
-    showToast(`已關上 ${yr} 年試卷（可隨時按右上『還原已關年份』恢復）`);
-  }
-
-  async function restoreHiddenYears() {
-    const stu = getCurStu();
-    if (stu.hiddenYears && stu.hiddenYears[activeSubject]) {
-      stu.hiddenYears[activeSubject] = [];
-      await saveStudentData(stu.code, stu);
-      renderSubjectTabsAndYearFilter();
-      renderMatrix();
-    }
-  }
-
-  function estimateGrade(pct, cutoffs) {
-    if (pct >= cutoffs[4]) return { label: "5*+", cls: "st-lv5" };
-    if (pct >= cutoffs[3]) return { label: "Lv5", cls: "st-lv5" };
-    if (pct >= cutoffs[2]) return { label: "Lv4", cls: "st-lv4" };
-    if (pct >= cutoffs[1]) return { label: "Lv3", cls: "st-lv3" };
-    return { label: "Lv2", cls: "st-lv2" };
-  }
-
-  function renderMatrix() {
-    const stu = getCurStu();
-    const cat = SUBJECT_CATALOG[activeSubject];
+    // 渲染所有科目與試卷合一的雙層表頭總表
+    const displaySubjs = matrixViewMode === "ALL" ? stu.subjects : [matrixViewMode];
     const tbl = document.getElementById("matrixTable");
-    if (!cat) return;
+    tbl.style.minWidth = matrixViewMode === "ALL" ? "980px" : "480px";
 
-    const yrs = getActiveYearsForSubject(stu, activeSubject);
+    let row1 = `<tr><th rowspan="2" class="yr-th-sticky">年份<br><span style="font-weight:400; font-size:0.68rem; color:var(--muted);">(✕關上整行)</span></th>`;
+    let row2 = `<tr>`;
 
-    let thead = `<thead><tr><th>年份 <span style="font-weight:400; font-size:0.7rem; color:var(--muted);">(✕關上)</span></th>`;
-    cat.papers.forEach(p => {
-      thead += `<th>${p.title} <span style="font-weight:400; font-size:0.72rem; color:var(--muted);">/${p.max}</span></th>`;
+    displaySubjs.forEach((sKey, sIdx) => {
+      const cat = SUBJECT_CATALOG[sKey];
+      if (!cat) return;
+      const st = subjStats[sKey];
+      const divCls = sIdx > 0 ? "grp-divider" : "";
+      row1 += `<th colspan="${cat.papers.length}" class="${cat.grpCls} ${divCls}">${cat.name} (${st.done}/${st.total})</th>`;
+      cat.papers.forEach((p, pIdx) => {
+        const subDiv = (sIdx > 0 && pIdx === 0) ? "grp-divider" : "";
+        row2 += `<th class="${subDiv}" title="${p.title}">${p.short} <span style="font-weight:400; color:var(--muted);">/${p.max}</span></th>`;
+      });
     });
-    thead += `</tr></thead>`;
+    row1 += `</tr>`;
+    row2 += `</tr>`;
 
     let tbody = `<tbody>`;
     yrs.forEach(yr => {
-      tbody += `<tr><td class="yr-td">${yr}<button class="hide-yr-btn" title="關上此年份" onclick="hideSingleYear(${yr})">✕</button></td>`;
-      cat.papers.forEach(p => {
-        const key = `${activeSubject}_${yr}_${p.id}`;
-        const rec = (stu.papers && stu.papers[key]) || { status: "empty" };
-        let cls = "st-empty";
-        let txt = "＋";
-        let tagHtml = "";
+      tbody += `<tr><td class="yr-td">${yr}<button class="hide-yr-btn" title="關上 ${yr} 年整行" onclick="hideGlobalYear(${yr})">✕</button></td>`;
+      displaySubjs.forEach((sKey, sIdx) => {
+        const cat = SUBJECT_CATALOG[sKey];
+        if (!cat) return;
+        cat.papers.forEach((p, pIdx) => {
+          const divCls = (sIdx > 0 && pIdx === 0) ? "grp-divider" : "";
+          const rec = readCellRecord(stu, sKey, yr, p);
+          let cls = "st-empty";
+          let txt = "＋";
+          let tagHtml = "";
 
-        if (rec.status === "na") {
-          cls = "st-na";
-          txt = "毋須做";
-        } else if (rec.status !== "empty") {
-          if (rec.score !== undefined && rec.score !== "" && rec.max > 0) {
-            const pct = Math.round((Number(rec.score) / Number(rec.max)) * 100);
-            const g = estimateGrade(pct, cat.cutoffs);
-            cls = g.cls;
-            txt = `${rec.score}/${rec.max} · ${g.label}`;
-          } else {
-            cls = "st-openbook";
-            txt = rec.status === "openbook" ? "📖 開書完成" : "✅ 已完成";
+          if (rec.status === "na") {
+            cls = "st-na";
+            txt = "關上";
+          } else if (rec.status && rec.status !== "empty") {
+            if (rec.score !== undefined && rec.score !== "" && rec.max > 0) {
+              const pct = Math.round((Number(rec.score) / Number(rec.max)) * 100);
+              const g = estimateGrade(pct, cat.cutoffs);
+              cls = g.cls;
+              txt = `${rec.score}/${rec.max} ${g.label}`;
+            } else {
+              cls = "st-openbook";
+              txt = rec.status === "openbook" ? "📖開書" : "✅完成";
+            }
+            if (rec.tags && rec.tags.length) {
+              tagHtml = `<span class="cell-tag">${rec.tags[0]}</span>`;
+            }
           }
-          if (rec.tags && rec.tags.length) {
-            tagHtml = `<span class="cell-tag">${rec.tags[0]}</span>`;
-          }
-        }
-        tbody += `<td><div class="p-cell ${cls}" onclick="openPaperModal('${activeSubject}', ${yr}, '${p.id}')">${txt}${tagHtml}</div></td>`;
+          tbody += `<td class="${divCls}"><div class="p-cell ${cls}" onclick="openPaperModal('${sKey}', ${yr}, '${p.id}')"><span>${txt}</span>${tagHtml}</div></td>`;
+        });
       });
       tbody += `</tr>`;
     });
     tbody += `</tbody>`;
-    tbl.innerHTML = thead + tbody;
+    tbl.innerHTML = `<thead>${row1}${row2}</thead>${tbody}`;
+  }
+
+  async function changeGlobalStartYear(yrVal) {
+    const stu = getCurStu();
+    stu.minYearGlobal = Number(yrVal);
+    await saveStudentData(stu.code, stu);
+    renderToolbarAndUnifiedMatrix();
+  }
+
+  async function hideGlobalYear(yr) {
+    const stu = getCurStu();
+    if (!stu.hiddenYearsGlobal) stu.hiddenYearsGlobal = [];
+    if (!stu.hiddenYearsGlobal.includes(yr)) stu.hiddenYearsGlobal.push(yr);
+    await saveStudentData(stu.code, stu);
+    renderToolbarAndUnifiedMatrix();
+    showToast(`已關上 ${yr} 年（可按右上『還原已關年份』恢復；如只需關單科某格，請點擊該格選『無此卷』）`);
+  }
+
+  async function restoreHiddenYears() {
+    const stu = getCurStu();
+    stu.hiddenYearsGlobal = [];
+    await saveStudentData(stu.code, stu);
+    renderToolbarAndUnifiedMatrix();
+  }
+
+  function estimateGrade(pct, cutoffs) {
+    if (pct >= cutoffs) return { label: "5*+", cls: "st-lv5" };
+    if (pct >= cutoffs) return { label: "Lv5", cls: "st-lv5" };
+    if (pct >= cutoffs) return { label: "Lv4", cls: "st-lv4" };
+    if (pct >= cutoffs) return { label: "Lv3", cls: "st-lv3" };
+    return { label: "Lv2", cls: "st-lv2" };
   }
 
   function renderChemCapAndErrors() {
@@ -1282,7 +1727,7 @@
     Object.values(papers).forEach(r => {
       (r.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
     });
-    const top = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const top = Object.entries(tagCounts).sort((a, b) => b - a).slice(0, 3);
     const errDiv = document.getElementById("topErrorTags");
     errDiv.innerHTML = top.length
       ? top.map(([t, c]) => `<span class="err-tag selected" style="margin-right:4px; cursor:default;">${t} (${c})</span>`).join("")
@@ -1293,11 +1738,12 @@
     const stu = getCurStu();
     const cat = SUBJECT_CATALOG[subjKey];
     const pObj = cat.papers.find(x => x.id === paperId);
-    editingPaperKey = { subjKey, yr, paperId, title: pObj.title, subjName: cat.name, cutoffs: cat.cutoffs };
+    editingPaperKey = { subjKey, yr, paperId, title: pObj.title, subjName: cat.name, cutoffs: cat.cutoffs, legacyIds: pObj.legacyIds || [] };
 
-    const rec = (stu.papers && stu.papers[`${subjKey}_${yr}_${paperId}`]) || { status: "openbook", score: "", max: pObj.max, tags: [], notes: "" };
+    const rec = readCellRecord(stu, subjKey, yr, pObj);
     document.getElementById("pmTitle").textContent = `${yr} ${cat.name} — ${pObj.title}`;
-    document.getElementById("pmStatus").value = rec.status === "empty" ? "openbook" : rec.status;
+    document.getElementById("pmSubjTip").textContent = cat.strategy;
+    document.getElementById("pmStatus").value = (!rec.status || rec.status === "empty") ? "openbook" : rec.status;
     document.getElementById("pmScore").value = rec.score !== undefined ? rec.score : "";
     document.getElementById("pmMax").value = rec.max || pObj.max;
     document.getElementById("pmNotes").value = rec.notes || "";
@@ -1327,7 +1773,7 @@
     const mx = Number(document.getElementById("pmMax").value) || 100;
     const prev = document.getElementById("pmGradePreview");
     if (st === "na") {
-      prev.textContent = "🚫 此格將標示為『毋須做』，不計入總試卷格數。";
+      prev.textContent = "🚫 此格將標示為『關上』，自動從該科試卷分母扣除。";
     } else if (sc === "") {
       prev.textContent = "💡 不填分數亦可直接儲存點亮進度格。";
     } else {
@@ -1363,6 +1809,11 @@
     if (!stu.papers) stu.papers = {};
     const key = `${editingPaperKey.subjKey}_${editingPaperKey.yr}_${editingPaperKey.paperId}`;
     const st = document.getElementById("pmStatus").value;
+
+    // 清理舊拆卷遺留 key 避免重複
+    (editingPaperKey.legacyIds || []).forEach(lid => {
+      delete stu.papers[`${editingPaperKey.subjKey}_${editingPaperKey.yr}_${lid}`];
+    });
 
     if (st === "empty") {
       delete stu.papers[key];
@@ -1416,13 +1867,14 @@
 
   function copyWeeklyReport() {
     const stu = getCurStu();
+    const overall = calculateOverallSuccessRate(stu);
     const done = Object.entries(stu.papers || {}).filter(([, v]) => v.status !== "empty" && v.status !== "na");
     const recent = done.slice(-4).map(([k, v]) => {
       const [s, y] = k.split("_");
       return `${y}${SUBJECT_CATALOG[s]?.name || s}(${v.score !== "" ? v.score + "/" + v.max : "完成"})`;
     });
-    navigator.clipboard.writeText(`📊【${stu.name} 溫卷戰報】已完成 ${done.length} 格｜最近：${recent.join("、") || "準備開動"}`);
-    showToast("📲 已複製戰報！");
+    navigator.clipboard.writeText(`📊【${stu.name} 溫卷戰報】時間表平均成功率：${overall.avg}%｜累計完成試卷：${done.length} 份｜最近：${recent.join("、") || "準備開動"}`);
+    showToast("📲 已複製戰報（連時間表成功率）！");
   }
 
   /* Switch / Teacher / Reset */
@@ -1454,11 +1906,12 @@
     const cur = getCurStu();
     document.getElementById("tCurStuLabel").textContent = `${cur.name} (${cur.code})`;
     document.getElementById("teacherCheerInput").value = cur.cheerMsg || "";
-    let html = `<thead><tr><th>代碼</th><th>姓名</th><th>已完成</th><th>最後活躍</th><th>操作</th></tr></thead><tbody>`;
+    let html = `<thead><tr><th>代碼</th><th>姓名</th><th>時間表成功率</th><th>已完成試卷</th><th>最後活躍</th><th>操作</th></tr></thead><tbody>`;
     Object.values(allStudentsCache).forEach(s => {
       const cnt = Object.values(s.papers || {}).filter(x => x.status !== "empty" && x.status !== "na").length;
+      const ov = calculateOverallSuccessRate(s);
       const tStr = s.lastActive ? new Date(s.lastActive).toLocaleString("zh-HK", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
-      html += `<tr><td><strong>${s.code}</strong></td><td>${s.name}</td><td><strong>${cnt} 格</strong></td><td>${tStr}</td><td><button class="btn-outline" style="padding:3px 8px;" onclick="teacherSelectStudent('${s.code}')">檢視</button></td></tr>`;
+      html += `<tr><td><strong>${s.code}</strong></td><td>${s.name}</td><td><strong style="color:var(--green);">${ov.avg}%</strong> (${ov.days}日)</td><td><strong>${cnt} 份</strong></td><td>${tStr}</td><td><button class="btn-outline" style="padding:3px 8px;" onclick="teacherSelectStudent('${s.code}')">檢視</button></td></tr>`;
     });
     document.getElementById("allStudentsTable").innerHTML = html + `</tbody>`;
   }
@@ -1483,13 +1936,12 @@
     const electives = Array.from(document.querySelectorAll("#newStuElectives .err-tag.selected")).map(el => el.dataset.subj);
     const exemptDays = Array.from(document.querySelectorAll("#newStuExemptDays .err-tag.selected")).map(el => Number(el.dataset.wd));
     const subjects = [...new Set(["eng", ...electives, "math", "chi"])];
-    const minYearBySubj = {};
-    subjects.forEach(s => { minYearBySubj[s] = SUBJECT_CATALOG[s]?.defaultMinYear || 2014; });
 
     await saveStudentData(code, {
       code, name, subjects, exemptNightWeekdays: exemptDays, satEngTutorial: false,
-      chemWeeklyCap: electives.includes("chem") ? 3 : 0, minYearBySubj, hiddenYears: {},
-      cheerMsg: `${name}加油！放假及退修期每日衝 3 份卷，穩步升 Grade！`,
+      chemWeeklyCap: electives.includes("chem") ? 3 : 0,
+      minYearGlobal: 2014, hiddenYearsGlobal: [], trackingStartDate: getTodayISO(),
+      cheerMsg: `${name}加油！跟實時間表逐日 100% 達標，衝高一至兩級！`,
       papers: {}, dailyChecks: {}, makeupDays: {}, lastActive: new Date().toISOString()
     });
     currentStudentCode = code;
@@ -1513,7 +1965,8 @@
     }
     if (scope === "current") {
       const stu = getCurStu();
-      stu.papers = {}; stu.dailyChecks = {}; stu.makeupDays = {}; stu.hiddenYears = {};
+      stu.papers = {}; stu.dailyChecks = {}; stu.makeupDays = {}; stu.hiddenYearsGlobal = [];
+      stu.trackingStartDate = getTodayISO();
       await saveStudentData(stu.code, stu);
       closeModal("resetModal");
       renderAll();
