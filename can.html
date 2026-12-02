@@ -34,7 +34,6 @@
       padding-bottom: 44px;
     }
 
-    /* Top Bar */
     header {
       background: var(--navy);
       color: #fff;
@@ -88,7 +87,6 @@
 
     .container { max-width: 1320px; margin: 14px auto; padding: 0 16px; }
 
-    /* Countdown Strip */
     .cd-strip {
       display: flex;
       gap: 8px;
@@ -106,19 +104,12 @@
       display: flex;
       flex-direction: column;
     }
-    .cd-pill.done-exam {
-      background: #f1f5f9;
-      opacity: 0.68;
-    }
-    .cd-pill.next-exam {
-      border-color: #3b82f6;
-      background: #eff6ff;
-    }
+    .cd-pill.done-exam { background: #f1f5f9; opacity: 0.68; }
+    .cd-pill.next-exam { border-color: #3b82f6; background: #eff6ff; }
     .cd-pill .s-name { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
     .cd-pill .s-days { font-size: 1.08rem; font-weight: 800; color: var(--navy); margin: 1px 0; }
     .cd-pill .s-date { font-size: 0.73rem; color: var(--muted); }
 
-    /* Cheer Bar */
     .cheer-bar {
       background: #eff6ff;
       border: 1px solid #dbeafe;
@@ -130,7 +121,6 @@
       margin-bottom: 14px;
     }
 
-    /* Main Grid: Enlarged Hero Daily Tasks */
     .top-grid {
       display: grid;
       grid-template-columns: 1.65fr 0.65fr;
@@ -147,10 +137,7 @@
       padding: 18px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
-    .hero-task-card {
-      border: 2px solid #cbd5e1;
-      padding: 20px 22px;
-    }
+    .hero-task-card { border: 2px solid #cbd5e1; padding: 20px 22px; }
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -169,7 +156,6 @@
     }
     .card-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
 
-    /* Date Controls */
     .date-ctrl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .date-ctrl input[type="date"] {
       padding: 6px 10px;
@@ -188,7 +174,6 @@
       border-radius: 8px;
     }
 
-    /* Success Rate Progress Dashboard */
     .rate-panel {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
@@ -238,7 +223,6 @@
     }
     .phase-badge { font-weight: 800; color: var(--blue); }
 
-    /* Enlarged Prominent Task List */
     .task-list { display: flex; flex-direction: column; gap: 11px; }
     .task-row {
       display: flex;
@@ -248,7 +232,7 @@
       border: 2px solid var(--border);
       border-radius: 12px;
       background: #fff;
-      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      transition: border-color 0.15s, background 0.15s;
       cursor: pointer;
     }
     .task-row:hover { border-color: #94a3b8; }
@@ -257,10 +241,7 @@
       border-color: #4ade80;
       color: #14532d;
     }
-    .task-row.done .task-title {
-      text-decoration: line-through;
-      opacity: 0.82;
-    }
+    .task-row.done .task-title { text-decoration: line-through; opacity: 0.82; }
     .task-row.info-banner {
       background: #faf5ff;
       border: 1.5px dashed #d8b4fe;
@@ -305,7 +286,6 @@
       color: #334155;
     }
 
-    /* Right Sidebar Timer & Stats */
     .timer-num {
       font-size: 2.1rem;
       font-weight: 800;
@@ -328,7 +308,6 @@
     .bar-fill { height: 100%; background: var(--green); transition: width 0.25s; }
     .bar-fill.warn { background: #dc2626; }
 
-    /* Unified Master Past Paper Table */
     .matrix-toolbar {
       display: flex;
       justify-content: space-between;
@@ -460,7 +439,6 @@
       white-space: nowrap;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -553,13 +531,10 @@
 </header>
 
 <div class="container">
-  <!-- DSE Exam Countdown Strip (Auto-reflects finished exams on selected date) -->
   <div class="cd-strip" id="countdownBar"></div>
 
-  <!-- Cheer Bar -->
   <div class="cheer-bar">💬 <span id="teacherCheerMsg"></span></div>
 
-  <!-- Main Grid: Enlarged Hero Daily Tasks + Compact Timer -->
   <div class="top-grid">
     <div class="card hero-task-card">
       <div class="card-head">
@@ -573,7 +548,6 @@
         </div>
       </div>
 
-      <!-- Dual Progress Bar: Today's Completion + Overall Schedule Average Success Rate -->
       <div class="rate-panel">
         <div>
           <div class="rate-box-top">
@@ -604,7 +578,6 @@
       <div class="ratio-note" id="ratioSummaryBar"></div>
     </div>
 
-    <!-- Compact Right Sidebar -->
     <div class="card">
       <div class="card-head">
         <span class="card-title">⏱️ 專注計時</span>
@@ -638,7 +611,6 @@
     </div>
   </div>
 
-  <!-- Unified All-Subjects & All-Papers Past Paper Master Table -->
   <div class="card">
     <div class="matrix-toolbar">
       <div class="tabs" id="subjectTabs"></div>
@@ -711,7 +683,7 @@
   <div class="modal">
     <h3>切換學生檔案</h3>
     <div class="fg">
-      <label>學生代碼（韓紫嫣：`S6C10`）</label>
+      <label>學生代碼（韓紫嫣：S6C10）</label>
       <input type="text" id="studentCodeInput" placeholder="例：S6C10" />
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
@@ -805,15 +777,14 @@
   const MASTER_RESET_KEY = "HOYU-DEL-2027";
 
   const ALL_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014];
+  const YEAR_START_OPTIONS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022];
   const WEEKDAY_NAMES = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-  const WEEKDAY_SHORT = ["日", "一", "二", "三", "四", "五", "六"];
 
   const ERROR_TAGS = [
     "概念未清", "忘記公式/定義", "計數/單位粗心",
     "睇漏關鍵字", "漏寫Marking字眼", "唔夠時間", "生字/題意誤解"
   ];
 
-  /* 考評局 2027 DSE 正式筆試時間表（最後一卷完試日為該科剔除界線） */
   const EXAM_TIMETABLE_2027 = {
     chi:  { name: "中文", lastDate: "2027-04-08", label: "4月8日(四)" },
     eng:  { name: "英文", firstDate: "2027-04-09", lastDate: "2027-04-10", label: "4月9–10日(五六)" },
@@ -827,7 +798,6 @@
     m2:   { name: "M2",   lastDate: "2027-04-23", label: "4月23日(五)" }
   };
 
-  /* 統一全科總表試卷定義（緊貼每年真實試卷結構，14 欄同表一目了然） */
   const SUBJECT_CATALOG = {
     eng: {
       name: "英文", grpCls: "grp-eng", ratioTag: "英文 28% (+2補習)",
@@ -938,7 +908,7 @@
       code: "S6C10",
       name: "韓紫嫣",
       subjects: ["eng", "phy", "m2", "chem", "math", "chi"],
-      exemptNightWeekdays:,
+      exemptNightWeekdays: Array.of(4),
       satEngTutorial: true,
       chemWeeklyCap: 2,
       minYearGlobal: 2014,
@@ -956,7 +926,7 @@
   let useRestFallback = false;
   let allStudentsCache = {};
   let currentStudentCode = localStorage.getItem("hoyu_cur_stu") || "S6C10";
-  let matrixViewMode = "ALL"; // 預設同表顯示所有科目與試卷
+  let matrixViewMode = "ALL";
   let editingPaperKey = null;
 
   function initFirebase() {
@@ -1039,10 +1009,13 @@
   function ensureCurrentStudentExists() {
     if (!allStudentsCache[currentStudentCode]) {
       const keys = Object.keys(allStudentsCache);
-      currentStudentCode = keys.length ? keys[0] : "S6C10";
+      currentStudentCode = keys.length ? keys.at(0) : "S6C10";
       if (!allStudentsCache[currentStudentCode]) allStudentsCache["S6C10"] = getDefaultHanProfile();
     }
     const stu = getCurStu();
+    if (!Array.isArray(stu.subjects) || stu.subjects.length === 0) {
+      stu.subjects = ["eng", "phy", "m2", "chem", "math", "chi"];
+    }
     if (matrixViewMode !== "ALL" && !stu.subjects.includes(matrixViewMode)) {
       matrixViewMode = "ALL";
     }
@@ -1058,9 +1031,6 @@
     return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
-  /********************************************************************
-   * 考期對標與科學比例排程引擎（自動剔除已完試科目！）
-   ********************************************************************/
   function getRemainingSubjects(dateStr, stu) {
     return (stu.subjects || []).filter(sKey => {
       const ex = EXAM_TIMETABLE_2027[sKey];
@@ -1076,7 +1046,6 @@
     const rem = getRemainingSubjects(dateStr, stu);
     const has = (k) => rem.includes(k);
 
-    // 0. 所有應考科目已全部考完
     if (rem.length === 0) {
       return {
         phase: "🎉 2027 DSE 應考科目已全部完成！",
@@ -1087,9 +1056,8 @@
       };
     }
 
-    // 1. 4月5日起：DSE 實戰考期精準對標模式（100% 只排未考科目及臨考衝刺！）
+    // 1. 4月5日起：DSE 實戰考期精準對標模式（自動剔除已完試科目！）
     if (dateStr >= "2027-04-05") {
-      // 檢查今日是否正日應考某科（含公社 4月13日 及 英文分兩日 4月9–10日）
       let todayExamMsg = null;
       if (dateStr === "2027-04-08" && has("chi")) todayExamMsg = "🎯 今早應考：中國語文 (P1 & P2) — 考完切勿對答案，下午轉攻明日英文！";
       else if (dateStr === "2027-04-09" && has("eng")) todayExamMsg = "🎯 今早應考：英國語文 (P1 & P2) — 下午集中火力溫明日 P3 Listening Data File！";
@@ -1104,11 +1072,10 @@
         });
       }
 
-      // 找出今日下午/明日之後仍未考的科目（按開考先後排序）
       const futureSubjs = (stu.subjects || []).filter(k => {
         const ex = EXAM_TIMETABLE_2027[k];
         if (!ex) return false;
-        if (k === "eng" && dateStr === "2027-04-09") return true; // 4月9日下午仍要溫4月10日 P3
+        if (k === "eng" && dateStr === "2027-04-09") return true;
         return ex.lastDate > dateStr;
       }).sort((a, b) => EXAM_TIMETABLE_2027[a].lastDate.localeCompare(EXAM_TIMETABLE_2027[b].lastDate));
 
@@ -1122,7 +1089,6 @@
         return { phase: "🏁 DSE 最後衝線日", showMakeupToggle: false, tasks };
       }
 
-      // 特殊精準對標：4月9日下午全力攻4月10日英文 P3；4月12日下午攻4月13日公社
       if (dateStr === "2027-04-09" && has("eng")) {
         tasks.push({ id: "ex_e3_1", slot: "14:30 必搶", cls: "slot-sprint", title: "英國語文 P3：重溫近 3 年 Part B1 Data File 格式（信件/報告/演講辭百搭句）" });
         tasks.push({ id: "ex_e3_2", slot: "19:30 保溫", cls: "slot-night", title: "英國語文 P3：Part A 聆聽常考拼字（月份/職銜/數字陷阱）速覽 30m，早睡備戰！" });
@@ -1132,13 +1098,11 @@
         tasks.push({ id: "ex_csd", slot: "15:30 考前", cls: "slot-sprint", title: "公民與社會發展：重溫近 3 年試卷答題框架及國情／可持續發展關鍵詞（60m）" });
       }
 
-      // 根據剩餘未考科目動態分配（例如 4月16日只剩物理 21/4 及 M2 23/4！）
-      const next1 = futureSubjs[0];
-      const next2 = futureSubjs || futureSubjs[0];
+      const next1 = futureSubjs.at(0);
+      const next2 = futureSubjs.at(1) || futureSubjs.at(0);
       const next1Days = Math.ceil((new Date(EXAM_TIMETABLE_2027[next1].lastDate + "T00:00:00") - d) / 86400000);
-      const remNames = futureSubjs.map(k => `${SUBJECT_CATALOG[k].name}(${EXAM_TIMETABLE_2027[k].label.slice(0,4)})`).join("、");
+      const remNames = futureSubjs.map(k => `${SUBJECT_CATALOG[k].name}(${EXAM_TIMETABLE_2027[k].label.slice(0, 4)})`).join("、");
 
-      // 若距離下一科只剩 1–2 日：兩節主攻最近一科 + 一節副攻次近科（若只剩最後 1 科則 3 節全攻該科！）
       if (!todayExamMsg) {
         const s1 = next1;
         const s2 = (next1Days <= 2) ? next1 : next2;
@@ -1161,7 +1125,6 @@
           title: `核對今日 ${SUBJECT_CATALOG[s1].name}${s2 !== s1 ? "/" + SUBJECT_CATALOG[s2].name : ""} Marking ➔ 用 AI 指令清走最後盲點`
         });
       } else if (dateStr !== "2027-04-12") {
-        // 考完正日試卷後的下午與傍晚，自動接力溫下一科
         tasks.push({
           id: "ex_after1", slot: "15:30 轉戰", cls: "slot-sprint",
           title: `轉戰下一科 — ${SUBJECT_CATALOG[next1].sprintTask}`
@@ -1197,23 +1160,26 @@
     const isPicnicOrTDD = (dateStr === "2027-01-28" || dateStr === "2027-01-29");
     const isCNY = (dateStr >= "2027-02-03" && dateStr <= "2027-02-13");
     const isParentComp = (dateStr === "2027-02-22");
-    const isStudyLeave = (dateStr >= "2027-03-01"); // 3月1日 – 4月4日
-    const isExemptNight = has("eng") && (stu.exemptNightWeekdays || []).includes(wd);
+    const isStudyLeave = (dateStr >= "2027-03-01");
+    const exemptList = Array.isArray(stu.exemptNightWeekdays) ? stu.exemptNightWeekdays : Array.of(4);
+    const isExemptNight = has("eng") && exemptList.includes(wd);
     const hasSatTut = has("eng") && stu.satEngTutorial;
 
-    // 科學比例挑選器（語文早班 5日英文 : 2日中文；理科午班 物理 & M2 雙核心輪動 + 數學衝星 + 化學嚴控每週≤2節）
+    const firstRem = rem.at(0);
+    const secondRem = rem.at(1) || firstRem;
+
     const langMorning = (wd === 2 || wd === 5) && has("chi")
       ? SUBJECT_CATALOG.chi.sprintTask
-      : (has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[rem[0]].sprintTask);
+      : (has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[firstRem].sprintTask);
 
-    const sci1Key = has("phy") ? "phy" : rem[0];
-    const sci2Key = has("m2") ? "m2" : (rem || rem[0]);
+    const sci1Key = has("phy") ? "phy" : firstRem;
+    const sci2Key = has("m2") ? "m2" : secondRem;
 
     let slot3Task = SUBJECT_CATALOG[sci2Key].sprintTask;
     if ((wd === 3 || wd === 6) && has("chem")) {
-      slot3Task = SUBJECT_CATALOG.chem.sprintTask; // 嚴控化學每週最多 2 節（週三、週六）
+      slot3Task = SUBJECT_CATALOG.chem.sprintTask;
     } else if ((wd === 0 || wd === 5) && has("math")) {
-      slot3Task = SUBJECT_CATALOG.math.sprintTask; // 週五、週日安排數學衝 5*
+      slot3Task = SUBJECT_CATALOG.math.sprintTask;
     }
 
     // 3. 中六退修決戰期 (3月1日 – 4月4日)
@@ -1288,7 +1254,7 @@
       };
     }
 
-    // 5. 常規星期六（補英文日：2 份數理卷 + 補習提示）
+    // 5. 常規星期六
     if (wd === 6) {
       const satTasks = [
         { id: "sat_1", slot: "自修第 1 份", cls: "slot-sprint", title: SUBJECT_CATALOG[sci2Key].sprintTask },
@@ -1300,8 +1266,7 @@
       return { phase: "⚡ 星期六 · 補英文＋雙數理衝刺", showMakeupToggle: false, tasks: satTasks };
     }
 
-    // 6. 常規返學日 (Mon–Fri：Lunch 30m 微切片 + 晚間 1 節專項；週四晚免役)
-    // 週一/四 Lunch: 物理 MC；週二/五 Lunch: 數學 MC；週三 Lunch: 化學封頂 MC
+    // 6. 常規返學日
     let lunchPick = SUBJECT_CATALOG[sci1Key].lunchTask;
     if ((wd === 2 || wd === 5) && has("math")) lunchPick = SUBJECT_CATALOG.math.lunchTask;
     if (wd === 3 && has("chem")) lunchPick = SUBJECT_CATALOG.chem.lunchTask;
@@ -1317,7 +1282,6 @@
       };
     }
 
-    // 週一晚：物理長題；週二晚：M2 Sec A；週三晚：英文 Reading；週五晚：中文範文/閱讀
     let nightTask = has("eng") ? "英文 P1 Reading（Part A + B1 計時，55m）" : SUBJECT_CATALOG[sci1Key].sprintTask;
     if (wd === 1 && has("phy")) nightTask = "物理 P1B 長題（挑 3–4 題核心結構題＋對 Marking，50m）";
     if (wd === 2 && has("m2")) nightTask = "數學 M2 Section A（50分必食短題 1 份，55m）";
@@ -1333,9 +1297,6 @@
     };
   }
 
-  /********************************************************************
-   * 時間表成功率計算引擎（今日完成度 + 累計每日平均成功率）
-   ********************************************************************/
   function getDayCompletionStats(dateStr, stu) {
     const plan = analyzeSchoolDate(dateStr, stu);
     const actionable = plan.tasks.filter(t => !t.infoOnly);
@@ -1350,7 +1311,6 @@
     const startStr = stu.trackingStartDate || "2026-12-02";
     const dateSet = new Set();
 
-    // 納入由起點至今日的所有已歷日子
     if (todayStr >= startStr) {
       let cur = new Date(startStr + "T00:00:00");
       const end = new Date((todayStr > "2027-04-23" ? "2027-04-23" : todayStr) + "T00:00:00");
@@ -1360,7 +1320,6 @@
       }
     }
 
-    // 同時納入任何已有打剔互動的日子（方便老師或學生跨日預演測試）及當前檢視日
     Object.entries(stu.dailyChecks || {}).forEach(([dStr, obj]) => {
       if (obj && Object.values(obj).some(Boolean)) dateSet.add(dStr);
     });
@@ -1379,9 +1338,6 @@
     return { avg, days: validDays };
   }
 
-  /********************************************************************
-   * 介面渲染（大字體任務卡 + 成功率 Bar + 全科目同表 Past Paper 矩陣）
-   ********************************************************************/
   function renderAll() {
     const stu = getCurStu();
     if (!stu) return;
@@ -1411,7 +1367,7 @@
       const target = new Date(ex.lastDate + "T00:00:00");
       const diff = Math.ceil((target - refDate) / 86400000);
       const isDone = diff < 0;
-      let dTxt = diff > 0 ? `${diff} 日` : (diff === 0 ? "今日應考" : "✅ 已完試");
+      const dTxt = diff > 0 ? `${diff} 日` : (diff === 0 ? "今日應考" : "✅ 已完試");
 
       const div = document.createElement("div");
       let cls = "cd-pill";
@@ -1427,14 +1383,13 @@
     const stu = getCurStu();
     const dateStr = document.getElementById("selectedDateInput").value || getTodayISO();
     const dObj = new Date(dateStr + "T00:00:00");
-    document.getElementById("weekdayBadge").textContent = WEEKDAY_NAMES[dObj.getDay()];
+    document.getElementById("weekdayBadge").textContent = WEEKDAY_NAMES.at(dObj.getDay());
     document.getElementById("makeupClassToggle").checked = !!(stu.makeupDays && stu.makeupDays[dateStr]);
 
     const plan = analyzeSchoolDate(dateStr, stu);
     document.getElementById("phaseBadge").textContent = plan.phase;
     document.getElementById("makeupWrap").style.display = plan.showMakeupToggle ? "flex" : "none";
 
-    // 更新雙成功率進度條
     const todaySt = getDayCompletionStats(dateStr, stu);
     const tPct = todaySt.pct === null ? 100 : todaySt.pct;
     document.getElementById("todayRatePct").textContent = `${tPct}%`;
@@ -1450,7 +1405,6 @@
     aBar.style.width = `${overall.avg}%`;
     aBar.className = "prog-fill " + (overall.avg >= 80 ? "fill-high" : (overall.avg >= 50 ? "fill-mid" : "fill-low"));
 
-    // 渲染放大版任務卡
     const list = document.getElementById("missionList");
     list.innerHTML = "";
     const checks = (stu.dailyChecks && stu.dailyChecks[dateStr]) || {};
@@ -1477,7 +1431,6 @@
       list.appendChild(row);
     });
 
-    // 顯示當前生效科目溫習比例標籤
     const rem = getRemainingSubjects(dateStr, stu);
     const ratioDiv = document.getElementById("ratioSummaryBar");
     if (dateStr >= "2027-04-05") {
@@ -1521,9 +1474,6 @@
     renderAll();
   }
 
-  /********************************************************************
-   * 讀取單格紀錄（兼容舊拆卷測試數據）與全科目合一總表渲染
-   ********************************************************************/
   function readCellRecord(stu, sKey, yr, paperObj) {
     const papers = stu.papers || {};
     const direct = papers[`${sKey}_${yr}_${paperObj.id}`];
@@ -1563,7 +1513,6 @@
     const wrap = document.getElementById("subjectTabs");
     wrap.innerHTML = "";
 
-    // 計算全科總進度
     let grandDone = 0, grandTotal = 0;
     const subjStats = {};
     stu.subjects.forEach(sKey => {
@@ -1573,7 +1522,6 @@
       grandTotal += st.total;
     });
 
-    // 預設「全部科目同表總覽」按鈕 + 手機單科聚焦按鈕
     const allBtn = document.createElement("button");
     allBtn.className = "tab-btn" + (matrixViewMode === "ALL" ? " active" : "");
     allBtn.textContent = `📋 全部科目同表 (${grandDone}/${grandTotal})`;
@@ -1591,10 +1539,9 @@
       wrap.appendChild(btn);
     });
 
-    // 年份起點選單
     const sel = document.getElementById("startYearSelect");
     const curMin = Number(stu.minYearGlobal || 2014);
-    sel.innerHTML = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022].map(y =>
+    sel.innerHTML = YEAR_START_OPTIONS.map(y =>
       `<option value="${y}" ${y === curMin ? "selected" : ""}>${y} 年起</option>`
     ).join("");
 
@@ -1607,8 +1554,7 @@
       restoreBtn.style.display = "none";
     }
 
-    // 渲染所有科目與試卷合一的雙層表頭總表
-    const displaySubjs = matrixViewMode === "ALL" ? stu.subjects : [matrixViewMode];
+    const displaySubjs = matrixViewMode === "ALL" ? stu.subjects : Array.of(matrixViewMode);
     const tbl = document.getElementById("matrixTable");
     tbl.style.minWidth = matrixViewMode === "ALL" ? "980px" : "480px";
 
@@ -1656,7 +1602,7 @@
               txt = rec.status === "openbook" ? "📖開書" : "✅完成";
             }
             if (rec.tags && rec.tags.length) {
-              tagHtml = `<span class="cell-tag">${rec.tags[0]}</span>`;
+              tagHtml = `<span class="cell-tag">${rec.tags.at(0)}</span>`;
             }
           }
           tbody += `<td class="${divCls}"><div class="p-cell ${cls}" onclick="openPaperModal('${sKey}', ${yr}, '${p.id}')"><span>${txt}</span>${tagHtml}</div></td>`;
@@ -1692,10 +1638,10 @@
   }
 
   function estimateGrade(pct, cutoffs) {
-    if (pct >= cutoffs) return { label: "5*+", cls: "st-lv5" };
-    if (pct >= cutoffs) return { label: "Lv5", cls: "st-lv5" };
-    if (pct >= cutoffs) return { label: "Lv4", cls: "st-lv4" };
-    if (pct >= cutoffs) return { label: "Lv3", cls: "st-lv3" };
+    if (pct >= cutoffs.at(4)) return { label: "5*+", cls: "st-lv5" };
+    if (pct >= cutoffs.at(3)) return { label: "Lv5", cls: "st-lv5" };
+    if (pct >= cutoffs.at(2)) return { label: "Lv4", cls: "st-lv4" };
+    if (pct >= cutoffs.at(1)) return { label: "Lv3", cls: "st-lv3" };
     return { label: "Lv2", cls: "st-lv2" };
   }
 
@@ -1727,7 +1673,7 @@
     Object.values(papers).forEach(r => {
       (r.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
     });
-    const top = Object.entries(tagCounts).sort((a, b) => b - a).slice(0, 3);
+    const top = Object.entries(tagCounts).sort((a, b) => b.at(1) - a.at(1)).slice(0, 3);
     const errDiv = document.getElementById("topErrorTags");
     errDiv.innerHTML = top.length
       ? top.map(([t, c]) => `<span class="err-tag selected" style="margin-right:4px; cursor:default;">${t} (${c})</span>`).join("")
@@ -1810,7 +1756,6 @@
     const key = `${editingPaperKey.subjKey}_${editingPaperKey.yr}_${editingPaperKey.paperId}`;
     const st = document.getElementById("pmStatus").value;
 
-    // 清理舊拆卷遺留 key 避免重複
     (editingPaperKey.legacyIds || []).forEach(lid => {
       delete stu.papers[`${editingPaperKey.subjKey}_${editingPaperKey.yr}_${lid}`];
     });
@@ -1833,7 +1778,6 @@
     showToast("💾 已同步至雲端！");
   }
 
-  /* Timer */
   let timerSeconds = 25 * 60;
   let timerInterval = null;
   let isStopwatch = false;
@@ -1877,7 +1821,6 @@
     showToast("📲 已複製戰報（連時間表成功率）！");
   }
 
-  /* Switch / Teacher / Reset */
   function openSwitchStudentModal() {
     document.getElementById("studentCodeInput").value = currentStudentCode;
     document.getElementById("switchStudentModal").classList.add("show");
