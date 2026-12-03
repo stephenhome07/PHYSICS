@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 DSE Past Paper 溫習闖關平台</title>
+  <title>2027 DSE Past Paper 溫習闖關平台 V1.01</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
@@ -84,6 +84,15 @@
     .btn-success { background: var(--green); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { background: #f1f5f9; }
+    .btn-mini {
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-left: 6px;
+    }
+    .btn-mini:hover { background: #cbd5e1; }
 
     .container { max-width: 1320px; margin: 14px auto; padding: 0 16px; }
 
@@ -176,7 +185,7 @@
 
     .rate-panel {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 1fr 1.35fr;
       gap: 12px;
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -184,11 +193,13 @@
       padding: 12px 15px;
       margin-bottom: 14px;
     }
-    @media (max-width: 600px) { .rate-panel { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .rate-panel { grid-template-columns: 1fr; } }
     .rate-box-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
       margin-bottom: 6px;
     }
     .rate-label { font-size: 0.84rem; font-weight: 700; color: #334155; }
@@ -558,8 +569,11 @@
         </div>
         <div>
           <div class="rate-box-top">
-            <span class="rate-label">🏆 時間表平均成功率</span>
-            <span><strong class="rate-val" id="avgRatePct">0%</strong><span class="rate-sub" id="avgRateDays">(累計 1 日平均)</span></span>
+            <span class="rate-label">
+              🏆 時間表平均成功率
+              <button class="btn-mini" title="將今日設為時間表計劃第1日" onclick="setPlanStartToday()">設今日為起點</button>
+            </span>
+            <span><strong class="rate-val" id="avgRatePct">0%</strong><span class="rate-sub" id="avgRateDays">(由今日起計)</span></span>
           </div>
           <div class="prog-track"><div class="prog-fill fill-high" id="avgRateBar" style="width:0%"></div></div>
         </div>
@@ -761,8 +775,8 @@
       <input type="password" id="resetKeyInput" placeholder="預設：HOYU-DEL-2027" />
     </div>
     <div style="display:flex; flex-direction:column; gap:8px;">
-      <button class="btn-danger" onclick="executeDataReset('current')">1. 只清空當前學生（<span id="resetCurStuSpan"></span>）紀錄</button>
-      <button class="btn-danger" style="background:#7f1d1d;" onclick="executeDataReset('all')">2. 刪空整個 Firebase 雲端庫並還原初始設定</button>
+      <button class="btn-danger" onclick="executeDataReset('current')">1. 只清空當前學生（<span id="resetCurStuSpan"></span>）紀錄並由今日重新起計</button>
+      <button class="btn-danger" style="background:#7f1d1d;" onclick="executeDataReset('all')">2. 刪空整個 Firebase 雲端庫並還原今日初始設定</button>
       <button class="btn-outline" onclick="closeModal('resetModal')">取消</button>
     </div>
   </div>
@@ -857,8 +871,8 @@
       ]
     },
     chi: {
-      name: "中文", grpCls: "grp-chi", ratioTag: "中文 7% (保4望5)",
-      strategy: "2018 年起設 12 篇指定範文，穩守甲部範文與白話閱讀結構。",
+      name: "中文", grpCls: "grp-chi", ratioTag: "中文 7% (週四返學禁排)",
+      strategy: "2018 年起設 12 篇指定範文，安排於週五晚或假期溫習（返學日星期四絕不排中文）。",
       cutoffs: [38, 48, 58, 68, 76],
       sprintTask: "中文：P1 甲部12篇範文＋乙部閱讀（或 P2 寫作大綱）1 份",
       lunchTask: "中文 P1 甲部指定範文問答速溫 (25m)",
@@ -903,18 +917,30 @@
     }
   };
 
+  function toISODate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function getTodayISO() {
+    return toISODate(new Date());
+  }
+
   function getDefaultHanProfile() {
     return {
       code: "S6C10",
       name: "韓紫嫣",
       subjects: ["eng", "phy", "m2", "chem", "math", "chi"],
       exemptNightWeekdays: Array.of(4),
+      noChiOnSchoolThu: true,
       satEngTutorial: true,
       chemWeeklyCap: 2,
       minYearGlobal: 2014,
       hiddenYearsGlobal: [],
-      trackingStartDate: "2026-12-02",
-      cheerMsg: "紫嫣加油！你中文59、數學86底子超強！星期四晚補完英文安心休息，跟住時間表逐日100%達陣💪",
+      trackingStartDate: getTodayISO(),
+      cheerMsg: "紫嫣加油！時間表由今日正式啟動！返學日星期四已鎖定唔排中文兼晚間免自修，逐日100%達陣💪",
       papers: {},
       dailyChecks: {},
       makeupDays: {},
@@ -929,6 +955,20 @@
   let matrixViewMode = "ALL";
   let editingPaperKey = null;
 
+  function bootApp() {
+    const raw = localStorage.getItem("hoyu_backup_cache");
+    if (raw) {
+      try { allStudentsCache = JSON.parse(raw) || {}; } catch (e) { allStudentsCache = {}; }
+    }
+    if (!Object.keys(allStudentsCache).length) {
+      allStudentsCache = { "S6C10": getDefaultHanProfile() };
+    }
+    ensureCurrentStudentExists();
+    document.getElementById("selectedDateInput").value = getTodayISO();
+    renderAll();
+    initFirebase();
+  }
+
   function initFirebase() {
     try {
       firebase.initializeApp({ databaseURL: DB_URL, projectId: "hkdsetimetable" });
@@ -940,8 +980,8 @@
         const val = snap.val();
         if (val) {
           allStudentsCache = val;
-          localStorage.setItem("hoyu_backup_cache", JSON.stringify(allStudentsCache));
           ensureCurrentStudentExists();
+          localStorage.setItem("hoyu_backup_cache", JSON.stringify(allStudentsCache));
           renderAll();
         } else {
           seedDefaultStudent();
@@ -963,22 +1003,14 @@
         updateSyncStatus(true, "雲端正常");
         if (data) {
           allStudentsCache = data;
-          localStorage.setItem("hoyu_backup_cache", JSON.stringify(allStudentsCache));
           ensureCurrentStudentExists();
+          localStorage.setItem("hoyu_backup_cache", JSON.stringify(allStudentsCache));
           renderAll();
         } else {
           await seedDefaultStudent();
         }
-      } else { loadLocalFallback(); }
-    } catch (e) { loadLocalFallback(); }
-  }
-
-  function loadLocalFallback() {
-    updateSyncStatus(false, "本地暫存");
-    const raw = localStorage.getItem("hoyu_backup_cache");
-    allStudentsCache = raw ? JSON.parse(raw) : { "S6C10": getDefaultHanProfile() };
-    ensureCurrentStudentExists();
-    renderAll();
+      } else { updateSyncStatus(false, "本地暫存"); }
+    } catch (e) { updateSyncStatus(false, "本地暫存"); }
   }
 
   async function saveStudentData(code, obj) {
@@ -1016,6 +1048,18 @@
     if (!Array.isArray(stu.subjects) || stu.subjects.length === 0) {
       stu.subjects = ["eng", "phy", "m2", "chem", "math", "chi"];
     }
+    if (stu.code === "S6C10") {
+      if (!Array.isArray(stu.exemptNightWeekdays) || !stu.exemptNightWeekdays.length) {
+        stu.exemptNightWeekdays = Array.of(4);
+      }
+      stu.noChiOnSchoolThu = true;
+      const hasAnyOldCheck = stu.dailyChecks && Object.values(stu.dailyChecks).some(o => o && Object.values(o).some(Boolean));
+      if (!stu.trackingStartDate || (stu.trackingStartDate === "2026-12-02" && !hasAnyOldCheck)) {
+        stu.trackingStartDate = getTodayISO();
+      }
+    } else if (!stu.trackingStartDate) {
+      stu.trackingStartDate = getTodayISO();
+    }
     if (matrixViewMode !== "ALL" && !stu.subjects.includes(matrixViewMode)) {
       matrixViewMode = "ALL";
     }
@@ -1025,10 +1069,6 @@
   function updateSyncStatus(online, text) {
     document.getElementById("syncDot").className = online ? "dot" : "dot offline";
     document.getElementById("syncText").textContent = text;
-  }
-  function getTodayISO() {
-    const now = new Date();
-    return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
   function getRemainingSubjects(dateStr, stu) {
@@ -1041,7 +1081,8 @@
   function analyzeSchoolDate(dateStr, stu) {
     const d = new Date(dateStr + "T00:00:00");
     const wd = d.getDay();
-    const dayIdx = Math.floor((d - new Date("2026-12-01T00:00:00")) / 86400000);
+    const startAnchor = new Date((stu.trackingStartDate || getTodayISO()) + "T00:00:00");
+    const dayIdx = Math.abs(Math.round((d - startAnchor) / 86400000));
     const isMakeup = !!(stu.makeupDays && stu.makeupDays[dateStr]);
     const rem = getRemainingSubjects(dateStr, stu);
     const has = (k) => rem.includes(k);
@@ -1165,15 +1206,18 @@
     const isExemptNight = has("eng") && exemptList.includes(wd);
     const hasSatTut = has("eng") && stu.satEngTutorial;
 
-    const firstRem = rem.at(0);
-    const secondRem = rem.at(1) || firstRem;
+    // 返學日星期四禁排中文保護鎖（挑選非中文後備科目）
+    const nonChiRem = rem.filter(k => k !== "chi");
+    const safeFirst = nonChiRem.length ? nonChiRem.at(0) : rem.at(0);
+    const safeSecond = nonChiRem.length > 1 ? nonChiRem.at(1) : safeFirst;
 
+    const sci1Key = has("phy") ? "phy" : safeFirst;
+    const sci2Key = has("m2") ? "m2" : safeSecond;
+
+    // 假期及退修無補課日：只於週二或週五排中文（5日英文 : 2日中文），週四絕不排中文
     const langMorning = (wd === 2 || wd === 5) && has("chi")
       ? SUBJECT_CATALOG.chi.sprintTask
-      : (has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[firstRem].sprintTask);
-
-    const sci1Key = has("phy") ? "phy" : firstRem;
-    const sci2Key = has("m2") ? "m2" : secondRem;
+      : (has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask);
 
     let slot3Task = SUBJECT_CATALOG[sci2Key].sprintTask;
     if ((wd === 3 || wd === 6) && has("chem")) {
@@ -1196,24 +1240,26 @@
         };
       }
       if (isMakeup) {
+        // 勾選「返校補課」即屬返學日：若為星期四 (wd === 4)，嚴禁排入中文！
+        const mkFirstSubj = (wd === 4) ? sci1Key : (has("eng") ? "eng" : sci1Key);
         const tasks = [
-          { id: "sl_m1", slot: "補課後第 1 份", cls: "slot-sprint", title: has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask }
+          { id: "sl_m1", slot: "補課後第 1 份", cls: "slot-sprint", title: SUBJECT_CATALOG[mkFirstSubj].sprintTask }
         ];
         if (isExemptNight) {
-          tasks.push({ id: "sl_mex", infoOnly: true, slot: "晚間免役", cls: "slot-exempt", title: "🌙 今晚補英文免額外自修，重溫補課重點即可休息" });
+          tasks.push({ id: "sl_mex", infoOnly: true, slot: "週四免役", cls: "slot-exempt", title: "🌙 返學日週四不排中文，今晚補英文後安心休息！" });
         } else {
           tasks.push({ id: "sl_m2", slot: "晚間第 2 份", cls: "slot-night", title: (wd % 2 === 0) ? SUBJECT_CATALOG[sci2Key].sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask });
         }
-        return { phase: "🏫 退修期 · 回校補課減壓模式", showMakeupToggle: true, tasks };
+        return { phase: "🏫 退修期 · 返校補課減壓模式" + (wd === 4 ? "（週四禁排中文）" : ""), showMakeupToggle: true, tasks };
       }
       if (wd === 4 && isExemptNight) {
         return {
-          phase: "🔥 退修決戰期 · 週四日間雙卷＋晚間補英文",
+          phase: "🔥 退修決戰期 · 週四日間雙數理＋晚間補英文",
           showMakeupToggle: true,
           tasks: [
             { id: "sl_t1", slot: "09:00 第 1 份", cls: "slot-sprint", title: SUBJECT_CATALOG[sci1Key].sprintTask },
             { id: "sl_t2", slot: "14:00 第 2 份", cls: "slot-sprint", title: SUBJECT_CATALOG[sci2Key].sprintTask },
-            { id: "sl_tex", infoOnly: true, slot: "晚間補習", cls: "slot-exempt", title: "🌙 整晚補英文（日間已完成物理＋M2雙卷，補完習安心休息）" }
+            { id: "sl_tex", infoOnly: true, slot: "晚間補習", cls: "slot-exempt", title: "🌙 整晚補英文（日間已完成物理＋M2雙卷，週四不排中文）" }
           ]
         };
       }
@@ -1234,11 +1280,12 @@
     if (isFullHoliday && !(wd === 6 && hasSatTut)) {
       const holTag = isXmas ? "🎄 聖誕長假衝刺" : (isCNY ? "🧧 農曆年假衝刺" : "☀️ 假期全日衝刺");
       if (isMakeup) {
+        const hmFirst = (wd === 4) ? sci1Key : (has("eng") ? "eng" : sci1Key);
         return {
-          phase: `${holTag}（返校補課・2 份卷）`,
+          phase: `${holTag}（返校補課・2 份卷${wd === 4 ? "・週四禁排中文" : ""}）`,
           showMakeupToggle: true,
           tasks: [
-            { id: "hm_1", slot: "下午第 1 份", cls: "slot-sprint", title: has("eng") ? SUBJECT_CATALOG.eng.sprintTask : SUBJECT_CATALOG[sci1Key].sprintTask },
+            { id: "hm_1", slot: "下午第 1 份", cls: "slot-sprint", title: SUBJECT_CATALOG[hmFirst].sprintTask },
             { id: "hm_2", slot: "晚間第 2 份", cls: "slot-night", title: SUBJECT_CATALOG[sci2Key].sprintTask }
           ]
         };
@@ -1266,18 +1313,21 @@
       return { phase: "⚡ 星期六 · 補英文＋雙數理衝刺", showMakeupToggle: false, tasks: satTasks };
     }
 
-    // 6. 常規返學日
+    // 6. 常規返學日（星期一至五）：嚴格鎖定返學日星期四 (wd === 4) 絕不排入中文！
     let lunchPick = SUBJECT_CATALOG[sci1Key].lunchTask;
     if ((wd === 2 || wd === 5) && has("math")) lunchPick = SUBJECT_CATALOG.math.lunchTask;
     if (wd === 3 && has("chem")) lunchPick = SUBJECT_CATALOG.chem.lunchTask;
+    if (wd === 4) {
+      lunchPick = has("phy") ? SUBJECT_CATALOG.phy.lunchTask : (has("math") ? SUBJECT_CATALOG.math.lunchTask : SUBJECT_CATALOG[safeFirst].lunchTask);
+    }
 
-    if (isExemptNight) {
+    if (wd === 4 && isExemptNight) {
       return {
-        phase: "🏫 平日返學 · 🌙 週四晚補英文免役",
+        phase: "🏫 返學星期四 · 🚫 不排中文 ＋ 🌙 晚間補英文免役",
         showMakeupToggle: false,
         tasks: [
           { id: "w_lunch", slot: "Lunch 30m", cls: "slot-lunch", title: `校內微切片：${lunchPick}` },
-          { id: "w_ex", infoOnly: true, slot: "晚間免役", cls: "slot-exempt", title: "🌙 今晚整晚補英文 — 完成校內 Lunch MC 即達今日 100% 目標！" }
+          { id: "w_ex", infoOnly: true, slot: "週四保護鎖", cls: "slot-exempt", title: "🌙 返學星期四不排中文，今晚專心補英文 — 完成 Lunch MC 即達今日 100% 目標！" }
         ]
       };
     }
@@ -1285,10 +1335,11 @@
     let nightTask = has("eng") ? "英文 P1 Reading（Part A + B1 計時，55m）" : SUBJECT_CATALOG[sci1Key].sprintTask;
     if (wd === 1 && has("phy")) nightTask = "物理 P1B 長題（挑 3–4 題核心結構題＋對 Marking，50m）";
     if (wd === 2 && has("m2")) nightTask = "數學 M2 Section A（50分必食短題 1 份，55m）";
+    if (wd === 4) nightTask = has("m2") ? "數學 M2 Section A（50分必食短題 1 份，55m）" : SUBJECT_CATALOG[sci1Key].sprintTask;
     if (wd === 5 && has("chi")) nightTask = "中文 P1 甲部12篇範文問答＋白話閱讀一篇（50m）";
 
     return {
-      phase: "🏫 常規返學日（18:00 到家 · 輕量雙切片）",
+      phase: "🏫 常規返學日（18:00 到家 · 輕量雙切片）" + (wd === 4 ? " · 週四不排中文" : ""),
       showMakeupToggle: false,
       tasks: [
         { id: "w_lunch", slot: "Lunch 30m", cls: "slot-lunch", title: `校內微切片：${lunchPick}` },
@@ -1308,22 +1359,25 @@
 
   function calculateOverallSuccessRate(stu, currentSelectedDate) {
     const todayStr = getTodayISO();
-    const startStr = stu.trackingStartDate || "2026-12-02";
+    const startStr = stu.trackingStartDate || todayStr;
     const dateSet = new Set();
 
     if (todayStr >= startStr) {
       let cur = new Date(startStr + "T00:00:00");
-      const end = new Date((todayStr > "2027-04-23" ? "2027-04-23" : todayStr) + "T00:00:00");
+      const endCap = todayStr > "2027-04-23" ? "2027-04-23" : todayStr;
+      const end = new Date(endCap + "T00:00:00");
       while (cur <= end) {
-        dateSet.add(new Date(cur - cur.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+        dateSet.add(toISODate(cur));
         cur.setDate(cur.getDate() + 1);
       }
+    } else {
+      dateSet.add(todayStr);
     }
 
     Object.entries(stu.dailyChecks || {}).forEach(([dStr, obj]) => {
-      if (obj && Object.values(obj).some(Boolean)) dateSet.add(dStr);
+      if (dStr >= startStr && obj && Object.values(obj).some(Boolean)) dateSet.add(dStr);
     });
-    if (currentSelectedDate) dateSet.add(currentSelectedDate);
+    if (currentSelectedDate && currentSelectedDate >= startStr) dateSet.add(currentSelectedDate);
 
     let sumPct = 0, validDays = 0;
     dateSet.forEach(dStr => {
@@ -1335,7 +1389,17 @@
     });
 
     const avg = validDays > 0 ? Math.round(sumPct / validDays) : 0;
-    return { avg, days: validDays };
+    return { avg, days: validDays, startStr };
+  }
+
+  async function setPlanStartToday() {
+    const stu = getCurStu();
+    const todayStr = getTodayISO();
+    stu.trackingStartDate = todayStr;
+    document.getElementById("selectedDateInput").value = todayStr;
+    await saveStudentData(stu.code, stu);
+    renderAll();
+    showToast(`📅 已設定由今日（${todayStr}）正式開始計算時間表成功率！`);
   }
 
   function renderAll() {
@@ -1345,7 +1409,7 @@
     if (!inp.value) inp.value = getTodayISO();
 
     document.getElementById("currentStudentName").textContent = `${stu.name} (${stu.code})`;
-    document.getElementById("teacherCheerMsg").textContent = stu.cheerMsg || "跟住時間表逐格完成，今日任務全做即達 100%！";
+    document.getElementById("teacherCheerMsg").textContent = stu.cheerMsg || "時間表由今日正式啟動！跟住每日任務逐格完成即達 100%！";
 
     renderCountdown(inp.value);
     renderDailySchedule();
@@ -1400,7 +1464,7 @@
 
     const overall = calculateOverallSuccessRate(stu, dateStr);
     document.getElementById("avgRatePct").textContent = `${overall.avg}%`;
-    document.getElementById("avgRateDays").textContent = `(${overall.days} 日平均)`;
+    document.getElementById("avgRateDays").textContent = `(起點 ${overall.startStr.slice(5)} · ${overall.days}日平均)`;
     const aBar = document.getElementById("avgRateBar");
     aBar.style.width = `${overall.avg}%`;
     aBar.className = "prog-fill " + (overall.avg >= 80 ? "fill-high" : (overall.avg >= 50 ? "fill-mid" : "fill-low"));
@@ -1465,7 +1529,7 @@
     const inp = document.getElementById("selectedDateInput");
     const d = new Date((inp.value || getTodayISO()) + "T00:00:00");
     d.setDate(d.getDate() + days);
-    inp.value = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    inp.value = toISODate(d);
     renderAll();
   }
 
@@ -1817,7 +1881,7 @@
       const [s, y] = k.split("_");
       return `${y}${SUBJECT_CATALOG[s]?.name || s}(${v.score !== "" ? v.score + "/" + v.max : "完成"})`;
     });
-    navigator.clipboard.writeText(`📊【${stu.name} 溫卷戰報】時間表平均成功率：${overall.avg}%｜累計完成試卷：${done.length} 份｜最近：${recent.join("、") || "準備開動"}`);
+    navigator.clipboard.writeText(`📊【${stu.name} 溫卷戰報】計劃起點：${overall.startStr}｜時間表平均成功率：${overall.avg}%｜累計完成試卷：${done.length} 份｜最近：${recent.join("、") || "今日正式啟動"}`);
     showToast("📲 已複製戰報（連時間表成功率）！");
   }
 
@@ -1849,12 +1913,12 @@
     const cur = getCurStu();
     document.getElementById("tCurStuLabel").textContent = `${cur.name} (${cur.code})`;
     document.getElementById("teacherCheerInput").value = cur.cheerMsg || "";
-    let html = `<thead><tr><th>代碼</th><th>姓名</th><th>時間表成功率</th><th>已完成試卷</th><th>最後活躍</th><th>操作</th></tr></thead><tbody>`;
+    let html = `<thead><tr><th>代碼</th><th>姓名</th><th>計劃起點</th><th>時間表成功率</th><th>已完成試卷</th><th>最後活躍</th><th>操作</th></tr></thead><tbody>`;
     Object.values(allStudentsCache).forEach(s => {
       const cnt = Object.values(s.papers || {}).filter(x => x.status !== "empty" && x.status !== "na").length;
       const ov = calculateOverallSuccessRate(s);
       const tStr = s.lastActive ? new Date(s.lastActive).toLocaleString("zh-HK", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
-      html += `<tr><td><strong>${s.code}</strong></td><td>${s.name}</td><td><strong style="color:var(--green);">${ov.avg}%</strong> (${ov.days}日)</td><td><strong>${cnt} 份</strong></td><td>${tStr}</td><td><button class="btn-outline" style="padding:3px 8px;" onclick="teacherSelectStudent('${s.code}')">檢視</button></td></tr>`;
+      html += `<tr><td><strong>${s.code}</strong></td><td>${s.name}</td><td>${ov.startStr}</td><td><strong style="color:var(--green);">${ov.avg}%</strong> (${ov.days}日)</td><td><strong>${cnt} 份</strong></td><td>${tStr}</td><td><button class="btn-outline" style="padding:3px 8px;" onclick="teacherSelectStudent('${s.code}')">檢視</button></td></tr>`;
     });
     document.getElementById("allStudentsTable").innerHTML = html + `</tbody>`;
   }
@@ -1884,7 +1948,7 @@
       code, name, subjects, exemptNightWeekdays: exemptDays, satEngTutorial: false,
       chemWeeklyCap: electives.includes("chem") ? 3 : 0,
       minYearGlobal: 2014, hiddenYearsGlobal: [], trackingStartDate: getTodayISO(),
-      cheerMsg: `${name}加油！跟實時間表逐日 100% 達標，衝高一至兩級！`,
+      cheerMsg: `${name}加油！時間表由今日正式啟動，逐日 100% 達標！`,
       papers: {}, dailyChecks: {}, makeupDays: {}, lastActive: new Date().toISOString()
     });
     currentStudentCode = code;
@@ -1913,7 +1977,7 @@
       await saveStudentData(stu.code, stu);
       closeModal("resetModal");
       renderAll();
-      showToast(`🧹 已清空 ${stu.name} 的測試紀錄`);
+      showToast(`🧹 已清空 ${stu.name} 的測試紀錄並由今日重新起計`);
     } else {
       localStorage.removeItem("hoyu_backup_cache");
       localStorage.setItem("hoyu_cur_stu", "S6C10");
@@ -1934,7 +1998,7 @@
       localStorage.setItem("hoyu_backup_cache", JSON.stringify(clean));
       closeModal("resetModal");
       renderAll();
-      showToast("💥 已徹底重置整個雲端資料庫！");
+      showToast("💥 已徹底重置整個雲端資料庫並由今日起計！");
     }
   }
 
@@ -1945,8 +2009,7 @@
     clearTimeout(window._t); window._t = setTimeout(() => { box.style.display = "none"; }, 3000);
   }
 
-  document.getElementById("selectedDateInput").value = getTodayISO();
-  initFirebase();
+  bootApp();
 </script>
 </body>
 </html>
