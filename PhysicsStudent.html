@@ -11,6 +11,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="./selfStudy.js"></script>
 <style>
   body{font-family:"Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
   .mono{font-family:ui-monospace,Menlo,monospace}
@@ -2594,6 +2596,7 @@ function RankBoardView({ student, maps, cohortPeers, peerScores }) {
 function StudentShell({ student, onLogout, teacherPreview }) {
   const [tab, setTab] = useState("home");
   const [aiSource, setAiSource] = useState("hw");
+  const [practiceTopicKey, setPracticeTopicKey] = useState("");
   const [loading, setLoading] = useState(true);
   const [refreshTick, setRefreshTick] = useState(0);
   const [maps, setMaps] = useState({ homework: {}, quiz: {}, exam: {}, pastpaper: {} });
@@ -2662,13 +2665,16 @@ function StudentShell({ student, onLogout, teacherPreview }) {
     return () => { cancelled = true; };
   }, [student.id, refreshTick]);
 
-  const tabs = [
+    const tabs = [
     { id: "home", label: "總覽" },
     { id: "school", label: "校內進度" },
     { id: "pp", label: "歷屆試題" },
+    { id: "notes", label: "課題筆記" },
+    { id: "practice", label: "課題操練" },
     { id: "ai", label: "AI 溫習" },
     { id: "rank", label: "英雄榜" }
   ];
+
 
   return (
     <div className="min-h-screen bg-[#f1f5f9]">
@@ -2728,12 +2734,40 @@ function StudentShell({ student, onLogout, teacherPreview }) {
         {!loading && tab === "rank" && (
           <RankBoardView student={student} maps={maps} cohortPeers={cohortPeers} peerScores={peerScores} />
         )}
-        {!loading && tab !== "home" && tab !== "school" && tab !== "pp" && tab !== "ai" && tab !== "rank" && (
+                {!loading && tab === "notes" && window.SelfStudyStudentNotesView && (
+          <window.SelfStudyStudentNotesView
+            student={student}
+            db={db}
+            refreshTick={refreshTick}
+            onGoPractice={(tKey) => { setPracticeTopicKey(tKey || ""); setTab("practice"); }}
+          />
+        )}
+        {!loading && tab === "practice" && window.SelfStudyStudentPracticeView && (
+          <window.SelfStudyStudentPracticeView
+            student={student}
+            db={db}
+            refreshTick={refreshTick}
+            initialTopicKey={practiceTopicKey}
+            awardPoints={awardCrossSubjectPracticePoints}
+            onPointsUpdated={(res) => {
+              if (res && typeof res.points === "number") {
+                setGameProfile(prev => ({
+                  ...(prev || {}),
+                  points: res.points,
+                  dailyRewardCount: res.dailyRewardCount ?? prev?.dailyRewardCount ?? 0
+                }));
+              }
+            }}
+          />
+        )}
+        {!loading && !["home", "school", "pp", "notes", "practice", "ai", "rank"].includes(tab) && (
           <div className="bg-white rounded-3xl border p-12 text-center text-slate-400">
             <div className="text-lg font-bold text-slate-600 mb-2">{tabs.find(x => x.id === tab)?.label}</div>
             功能開發中
           </div>
         )}
+
+        
       </main>
     </div>
   );
