@@ -38,10 +38,203 @@ const db = firebase.firestore();
 const SS_SID = "physics_student_id";
 const LS_LAST_SID = "physics_student_last_sid";
 const SS_ADMIN = "physics_student_admin";
+const SUBJECT_CODE = "PHY";
+
+// ========== Phase 0：跨科 RPG 積分中心（Game Hub）與快取層 ==========
+const DEFAULT_GAME_HUB_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
+const CACHE_TTL_MS = 20 * 60 * 1000; // 20 分鐘 sessionStorage 快取，防止學生狂按 F5 重複消耗讀取
+const __memCache = new Map();
+
+function readSessionCache(key, ttlMs = CACHE_TTL_MS) {
+  const fullKey = `phy_p0_${key}`;
+  if (__memCache.has(fullKey)) {
+    const item = __memCache.get(fullKey);
+    if (Date.now() - item.ts < ttlMs) return item.data;
+  }
+  try {
+    const raw = sessionStorage.getItem(fullKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && (Date.now() - (parsed.ts || 0) < ttlMs)) {
+      __memCache.set(fullKey, parsed);
+      return parsed.data;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function writeSessionCache(key, data) {
+  const fullKey = `phy_p0_${key}`;
+  const payload = { ts: Date.now(), data };
+  __memCache.set(fullKey, payload);
+  try {
+    sessionStorage.setItem(fullKey, JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function clearAllPhase0Cache() {
+  __memCache.clear();
+  __summaryCache.clear();
+  try {
+    Object.keys(sessionStorage).forEach(k => {
+      if (k.startsWith("phy_p0_")) sessionStorage.removeItem(k);
+    });
+  } catch (e) {}
+}
+
+/** 香港時區日期字串 YYYY-MM-DD（確保每日 3 次積分上限於香港午夜 00:00 準時重置） */
+function getHkDateString() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const y = parts.find(p => p.type === "year")?.value;
+    const m = parts.find(p => p.type === "month")?.value;
+    const d = parts.find(p => p.type === "day")?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch (e) {}
+  const hk = new Date(Date.now() + 8 * 3600 * 1000);
+  return hk.toISOString().slice(0, 10);
+}
+
+let __gameDb = null;
+let __gameHubInitPromise = null;
+
+async function getGameHubDb() {
+  if (__gameDb) return __gameDb;
+  if (__gameHubInitPromise) return __gameHubInitPromise;
+  __gameHubInitPromise = (async () => {
+    try {
+      let cfg = DEFAULT_GAME_HUB_CONFIG;
+      if (!cfg || !cfg.projectId || !cfg.apiKey) {
+        let remoteCfg = readSessionCache("gameHubConfig", 60 * 60 * 1000);
+        if (remoteCfg === null) {
+          const snap = await db.collection("meta").doc("gameHubConfig").get();
+          remoteCfg = snap.exists ? (snap.data()?.config || {}) : {};
+          writeSessionCache("gameHubConfig", remoteCfg);
+        }
+        if (remoteCfg && remoteCfg.projectId && remoteCfg.apiKey) cfg = remoteCfg;
+      }
+      if (!cfg || !cfg.projectId || !cfg.apiKey) return null;
+      const existing = firebase.apps.find(a => a.name === "hoyuGameHub");
+      const app = existing || firebase.initializeApp(cfg, "hoyuGameHub");
+      __gameDb = app.firestore();
+      return __gameDb;
+    } catch (e) {
+      console.warn("GameHub 尚未啟用或設定錯誤:", e);
+      return null;
+    }
+  })();
+  return __gameHubInitPromise;
+}
+
+/** 讀取跨科共用玩家檔案（Physics + Chem 共用同一 studentId 與每日 3 次上限） */
+async function loadCrossSubjectPlayer(student) {
+  if (!student?.id) return null;
+  const gDb = await getGameHubDb();
+  if (!gDb) return null;
+  try {
+    const today = getHkDateString();
+    const ref = gDb.collection("players").doc(String(student.id));
+    const snap = await ref.get();
+    if (!snap.exists) {
+      return {
+        studentId: student.id,
+        name: student.name || "",
+        class: student.class || "",
+        num: student.num ?? "",
+        cohort: student.cohort || "",
+        points: 0,
+        totalPointsEarned: 0,
+        gold: 0,
+        dailyDate: today,
+        dailyRewardCount: 0,
+        dailyBySubject: { PHY: 0, CHEM: 0 }
+      };
+    }
+    const data = snap.data() || {};
+    const isToday = data.dailyDate === today;
+    return {
+      ...data,
+      studentId: student.id,
+      points: Number(data.points) || 0,
+      gold: Number(data.gold) || 0,
+      dailyDate: today,
+      dailyRewardCount: isToday ? (Number(data.dailyRewardCount) || 0) : 0,
+      dailyBySubject: isToday ? (data.dailyBySubject || { PHY: 0, CHEM: 0 }) : { PHY: 0, CHEM: 0 }
+    };
+  } catch (e) {
+    console.warn("讀取跨科積分失敗:", e);
+    return null;
+  }
+}
+
+/** 跨科共用派發自習積分（供 Phase 1 課題操練呼叫：每次 5 分，Physics + Chem 合計每日最多取分 3 次） */
+async function awardCrossSubjectPracticePoints(student, rawPoints = 5, metaInfo = {}) {
+  const gDb = await getGameHubDb();
+  if (!gDb || !student?.id) return { awarded: 0, reason: "NO_GAME_HUB", dailyRewardCount: 0, points: 0 };
+  const sid = String(student.id);
+  const today = getHkDateString();
+  const playerRef = gDb.collection("players").doc(sid);
+
+  return await gDb.runTransaction(async (tx) => {
+    const snap = await tx.get(playerRef);
+    const prev = snap.exists ? (snap.data() || {}) : {};
+    const isToday = prev.dailyDate === today;
+    const usedCount = isToday ? (Number(prev.dailyRewardCount) || 0) : 0;
+    const bySub = isToday && prev.dailyBySubject ? { ...prev.dailyBySubject } : { PHY: 0, CHEM: 0 };
+    const curPoints = Number(prev.points) || 0;
+    const totalEarned = Number(prev.totalPointsEarned) || 0;
+
+    if (usedCount >= 3) {
+      return { awarded: 0, reason: "DAILY_LIMIT_REACHED", dailyRewardCount: usedCount, points: curPoints };
+    }
+    const addPts = Math.max(0, Number(rawPoints) || 0);
+    const nextCount = usedCount + 1;
+    bySub[SUBJECT_CODE] = (Number(bySub[SUBJECT_CODE]) || 0) + 1;
+
+    const payload = {
+      studentId: sid,
+      name: student.name || prev.name || "",
+      class: student.class || prev.class || "",
+      num: student.num ?? prev.num ?? "",
+      cohort: student.cohort || prev.cohort || "",
+      lang: student.lang || prev.lang || "",
+      points: curPoints + addPts,
+      totalPointsEarned: totalEarned + addPts,
+      gold: Number(prev.gold) || 0,
+      dailyDate: today,
+      dailyRewardCount: nextCount,
+      dailyBySubject: bySub,
+      lastPracticeAt: new Date().toISOString(),
+      lastPracticeMeta: { subject: SUBJECT_CODE, ...metaInfo },
+      updatedAt: new Date().toISOString()
+    };
+    if (!prev.rpg) {
+      payload.rpg = {
+        job: null, level: 1, exp: 0, unspentStatPoints: 0, maxUnlockedFloor: 1,
+        baseStats: { hp: 100, mp: 30, str: 10, vit: 10, agi: 10, int: 10, spr: 10, luk: 10 },
+        equipment: { weapon: null, armor: null, accessory: null },
+        inventory: [], skills: []
+      };
+    }
+    tx.set(playerRef, payload, { merge: true });
+    return { awarded: addPts, reason: "OK", dailyRewardCount: nextCount, points: curPoints + addPts };
+  });
+}
 
 // ---------- helpers ----------
 function hasPin(stu) {
-  return stu && stu.pin != null && String(stu.pin).trim() !== "";
+  return stu && (stu.hasPin === true || (stu.pin != null && String(stu.pin).trim() !== ""));
 }
 function labelStudent(s) {
   return `${s.class || ""}-${s.num != null ? s.num : ""} ${s.name || ""}`;
@@ -155,16 +348,26 @@ const DOMAIN_LABELS = {
   "E3": "能量", "E4": "醫學"
 };
 let SYLLABUS_TOPICS = {};
-async function loadSyllabusTopics() {
+async function loadSyllabusTopics(force = false) {
+  if (!force) {
+    const cached = readSessionCache("syllabus_topics");
+    if (cached && Object.keys(cached).length) {
+      SYLLABUS_TOPICS = cached;
+      return SYLLABUS_TOPICS;
+    }
+  }
   try {
+    const nextTopics = {};
     const snap = await db.collection("syllabus").get();
     snap.forEach(d => {
       const data = d.data() || {};
       const topics = data.data || data.topics || data;
       if (topics && typeof topics === "object") {
-        Object.assign(SYLLABUS_TOPICS, topics.data && typeof topics.data === "object" ? topics.data : topics);
+        Object.assign(nextTopics, topics.data && typeof topics.data === "object" ? topics.data : topics);
       }
     });
+    SYLLABUS_TOPICS = nextTopics;
+    writeSessionCache("syllabus_topics", SYLLABUS_TOPICS);
   } catch (e) { console.warn(e); }
   return SYLLABUS_TOPICS;
 }
@@ -199,55 +402,130 @@ function estimateDseLevel(pct01) {
   return { level: "U", color: "bg-rose-100 text-rose-800 border-rose-300" };
 }
 
-async function loadAllStudents() {
+/** Phase 0 優化：優先讀取單一文件 meta/studentRoster（1 次讀取取代 150+ 次讀取，且不暴露他人 PIN） */
+async function loadAllStudents(force = false) {
+  if (!force) {
+    const cached = readSessionCache("student_roster");
+    if (Array.isArray(cached) && cached.length) return cached;
+  }
+  try {
+    const metaSnap = await db.collection("meta").doc("studentRoster").get();
+    if (metaSnap.exists) {
+      const mapObj = (metaSnap.data() || {}).students || {};
+      const list = Object.values(mapObj).filter(s => s && s.id && s.active !== false);
+      if (list.length) {
+        list.sort((a, b) => String(a.class || "").localeCompare(String(b.class || "")) || (Number(a.num) || 0) - (Number(b.num) || 0));
+        writeSessionCache("student_roster", list);
+        return list;
+      }
+    }
+  } catch (e) { console.warn("meta/studentRoster fallback:", e); }
+
   const snap = await db.collection("students").get();
   const list = [];
   snap.forEach(d => {
     const data = d.data() || {};
     if (data.active === false) return;
-    list.push({ ...data, id: d.id });
+    list.push({
+      id: d.id,
+      class: data.class || "",
+      num: data.num ?? "",
+      name: data.name || "",
+      cohort: data.cohort || "",
+      lang: data.lang || "",
+      active: true,
+      hasPin: hasPin(data)
+    });
   });
   list.sort((a, b) => String(a.class || "").localeCompare(String(b.class || "")) || (Number(a.num) || 0) - (Number(b.num) || 0));
+  writeSessionCache("student_roster", list);
   return list;
 }
+
 async function loadStudent(id) {
   const snap = await db.collection("students").doc(id).get();
   return snap.exists ? { ...snap.data(), id: snap.id } : null;
 }
-async function loadCollectionMaps(col) {
+
+async function loadCollectionMaps(col, force = false) {
+  const cacheKey = `maps_${col}`;
+  if (!force) {
+    const cached = readSessionCache(cacheKey);
+    if (cached && typeof cached === "object") return cached;
+  }
   const snap = await db.collection(col).get();
   const out = {};
   snap.forEach(d => { out[d.id] = { ...d.data(), _id: d.id }; });
+  writeSessionCache(cacheKey, out);
   return out;
 }
+
 async function savePastpaperScore(studentId, paperId, record) {
   await db.collection("scores").doc(studentId).collection("pastpapers").doc(String(paperId)).set({
     ...record,
     updatedAt: new Date().toISOString()
   }, { merge: true });
 }
-async function loadMakeupCollection(col) {
+
+async function loadMakeupCollection(col, force = false) {
+  const cacheKey = `makeup_${col}`;
+  if (!force) {
+    const cached = readSessionCache(cacheKey);
+    if (cached && typeof cached === "object") return cached;
+  }
   const out = {};
   try {
     const snap = await db.collection(col).get();
     snap.forEach(d => {
       out[d.id] = (d.data() || {}).students || {};
     });
+    writeSessionCache(cacheKey, out);
   } catch (e) { console.warn(e); }
   return out;
 }
+
 const __summaryCache = new Map();
 function quizRecHasAnyScore(rec) {
   if (!rec || typeof rec !== "object") return false;
   return Object.keys(rec).some(k => !["updatedAt", "_id", "value"].includes(k) && rec[k] !== "" && rec[k] != null);
 }
 
-/** 群組內至少一人有分的小測 ID（未教的不顯示；自己缺席仍顯示未測） */
-async function loadTaughtQuizIds(studentIds, quizIds) {
+/** Phase 0 核心修復：消除雙層迴圈讀取災難（原本每次開頁 150~300 次讀取 ➔ 現在只需 1 次讀取 meta/taughtQuizzes！） */
+async function loadTaughtQuizIds(studentIds, quizIds, myQuizzes = null, force = false) {
   const taught = new Set();
-  if (!studentIds?.length || !quizIds?.length) return taught;
-  for (const qid of quizIds) {
-    for (const sid of studentIds) {
+  if (!quizIds?.length) return taught;
+
+  if (myQuizzes && typeof myQuizzes === "object") {
+    quizIds.forEach(qid => {
+      if (quizRecHasAnyScore(myQuizzes[qid])) taught.add(String(qid));
+    });
+  }
+
+  try {
+    let metaIds = !force ? readSessionCache("taught_quizzes") : null;
+    if (!Array.isArray(metaIds)) {
+      const metaSnap = await db.collection("meta").doc("taughtQuizzes").get();
+      if (metaSnap.exists) {
+        const d = metaSnap.data() || {};
+        if (Array.isArray(d.ids)) {
+          metaIds = d.ids.map(String);
+          writeSessionCache("taught_quizzes", metaIds);
+        }
+      }
+    }
+    if (Array.isArray(metaIds)) {
+      const metaSet = new Set(metaIds.map(String));
+      quizIds.forEach(qid => {
+        if (metaSet.has(String(qid))) taught.add(String(qid));
+      });
+      return taught;
+    }
+  } catch (e) { console.warn("meta/taughtQuizzes fallback:", e); }
+
+  const sampleIds = (studentIds || []).slice(0, 4);
+  const unknownQids = quizIds.filter(qid => !taught.has(String(qid)));
+  for (const qid of unknownQids) {
+    for (const sid of sampleIds) {
       try {
         const snap = await db.collection("scores").doc(sid).collection("quizzes").doc(String(qid)).get();
         if (snap.exists && quizRecHasAnyScore(snap.data())) {
@@ -260,12 +538,58 @@ async function loadTaughtQuizIds(studentIds, quizIds) {
   return taught;
 }
 
-async function loadScoreSummaries(studentIds) {
-
+/** Phase 0 優化：同級排名摘要優先讀取單一彙總文件 meta/cohortSummaries（1 次讀取取代 30~60 次逐人讀取） */
+async function loadScoreSummaries(studentIds, cohort = "", force = false) {
   const out = {};
+  if (!studentIds?.length) return out;
+
+  if (!force) {
+    const allCached = studentIds.every(sid => __summaryCache.has(sid));
+    if (allCached) {
+      studentIds.forEach(sid => { out[sid] = __summaryCache.get(sid); });
+      return out;
+    }
+  }
+
+  try {
+    let bundle = !force ? readSessionCache("cohort_summaries") : null;
+    if (!bundle) {
+      const snap = await db.collection("meta").doc("cohortSummaries").get();
+      if (snap.exists && snap.data()?.summaries) {
+        bundle = snap.data().summaries;
+        writeSessionCache("cohort_summaries", bundle);
+      }
+    }
+    if (bundle && typeof bundle === "object") {
+      studentIds.forEach(sid => {
+        const val = bundle[sid] || null;
+        out[sid] = val;
+        __summaryCache.set(sid, val);
+      });
+      return out;
+    }
+  } catch (e) { console.warn("meta/cohortSummaries fallback:", e); }
+
+  if (cohort) {
+    try {
+      const qSnap = await db.collection("scoreSummary").where("cohort", "==", cohort).get();
+      if (!qSnap.empty) {
+        const foundMap = {};
+        qSnap.forEach(d => { foundMap[d.id] = d.data(); });
+        studentIds.forEach(sid => {
+          const val = foundMap[sid] || null;
+          out[sid] = val;
+          __summaryCache.set(sid, val);
+        });
+        writeSessionCache("cohort_summaries", foundMap);
+        return out;
+      }
+    } catch (e) {}
+  }
+
   const need = [];
   studentIds.forEach(sid => {
-    if (__summaryCache.has(sid)) out[sid] = __summaryCache.get(sid);
+    if (!force && __summaryCache.has(sid)) out[sid] = __summaryCache.get(sid);
     else need.push(sid);
   });
   for (let i = 0; i < need.length; i += 20) {
@@ -483,15 +807,26 @@ function LoginView({ onLogin }) {
   const submit = async () => {
     setErr("");
     if (!sid) return setErr("請選擇學生");
-    const stu = students.find(s => s.id === sid) || await loadStudent(sid);
+    const stu = await loadStudent(sid);
     if (!stu) return setErr("找不到學生");
     if (mode === "setup") {
       if (!/^\d{4}$/.test(pin)) return setErr("PIN 須為 4 位數字");
       if (pin !== pin2) return setErr("兩次 PIN 不一致");
-      await db.collection("students").doc(sid).set({ pin, updatedAt: new Date().toISOString() }, { merge: true });
+      const nowIso = new Date().toISOString();
+      await db.collection("students").doc(sid).set({ pin, updatedAt: nowIso }, { merge: true });
+      db.collection("meta").doc("studentRoster").set({
+        students: {
+          [sid]: {
+            id: sid, class: stu.class || "", num: stu.num ?? "", name: stu.name || "",
+            cohort: stu.cohort || "", lang: stu.lang || "", active: stu.active !== false, hasPin: true
+          }
+        },
+        updatedAt: nowIso
+      }, { merge: true }).catch(() => {});
+      clearAllPhase0Cache();
       sessionStorage.setItem(SS_SID, sid);
       try { localStorage.setItem(LS_LAST_SID, sid); } catch (e) {}
-      onLogin({ ...stu, pin });
+      onLogin({ ...stu, pin, hasPin: true });
       return;
     }
     if (!hasPin(stu)) {
@@ -2260,26 +2595,30 @@ function StudentShell({ student, onLogout, teacherPreview }) {
   const [tab, setTab] = useState("home");
   const [aiSource, setAiSource] = useState("hw");
   const [loading, setLoading] = useState(true);
+  const [refreshTick, setRefreshTick] = useState(0);
   const [maps, setMaps] = useState({ homework: {}, quiz: {}, exam: {}, pastpaper: {} });
   const [scores, setScores] = useState({ homeworks: {}, quizzes: {}, exams: {}, pastpapers: {} });
   const [makeup, setMakeup] = useState({ quiz: {}, exam: {} });
   const [taughtQuizzes, setTaughtQuizzes] = useState(null); // Set of quiz ids taught in cohort
   const [cohortPeers, setCohortPeers] = useState([]);
   const [peerScores, setPeerScores] = useState(null);
+  const [gameProfile, setGameProfile] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
+    const force = refreshTick > 0;
     (async () => {
       setLoading(true);
       try {
-        await loadSyllabusTopics();
-        const [hw, quiz, exam, pp, qMk, eMk] = await Promise.all([
-          loadCollectionMaps("homeworkMaps"),
-          loadCollectionMaps("quizMaps"),
-          loadCollectionMaps("examMaps"),
-          loadCollectionMaps("pastpaperMaps"),
-          loadMakeupCollection("quizMakeup"),
-          loadMakeupCollection("examMakeup")
+        await loadSyllabusTopics(force);
+        const [hw, quiz, exam, pp, qMk, eMk, allStu] = await Promise.all([
+          loadCollectionMaps("homeworkMaps", force),
+          loadCollectionMaps("quizMaps", force),
+          loadCollectionMaps("examMaps", force),
+          loadCollectionMaps("pastpaperMaps", force),
+          loadMakeupCollection("quizMakeup", force),
+          loadMakeupCollection("examMakeup", force),
+          loadAllStudents(force)
         ]);
         const [hws, qzs, exs, pps] = await Promise.all([
           loadSubScores(student.id, "homeworks"),
@@ -2291,37 +2630,37 @@ function StudentShell({ student, onLogout, teacherPreview }) {
         setMaps({ homework: hw, quiz, exam, pastpaper: pp });
         setScores({ homeworks: hws, quizzes: qzs, exams: exs, pastpapers: pps });
         setMakeup({ quiz: qMk, exam: eMk });
-        // 全班已測小測（自己+同群組）
+
+        const peers = (allStu || []).filter(s => s.cohort && s.cohort === student.cohort);
+        const peerIds = peers.length ? peers.map(s => s.id) : [student.id];
+        setCohortPeers(peers);
+
         try {
-          const allStu = await loadAllStudents();
-          const peers = allStu.filter(s => s.cohort && s.cohort === student.cohort).map(s => s.id);
-          const ids = peers.length ? peers : [student.id];
           const qids = Object.keys(quiz || {}).filter(id => {
             const m = quiz[id];
             if (!m) return false;
             if (!m.cohort || m.cohort === "" || m.cohort === "所有學生") return true;
             return m.cohort === student.cohort;
           });
-          const taught = await loadTaughtQuizIds(ids, qids);
+          const taught = await loadTaughtQuizIds(peerIds, qids, qzs, force);
           if (!cancelled) setTaughtQuizzes(taught);
         } catch (e) {
           console.warn(e);
           if (!cancelled) setTaughtQuizzes(new Set());
         }
 
-        // cohort peers for ranking (lightweight overall)
-        const all = await loadAllStudents();
-        const peers = all.filter(s => s.cohort && s.cohort === student.cohort);
-        setCohortPeers(peers);
-        // 只用 scoreSummary（約 N 次讀），不再拉全組成績樹
-        const peerOut = await loadScoreSummaries(peers.map(s => s.id));
+        const peerOut = await loadScoreSummaries(peers.map(s => s.id), student.cohort || "", force);
         if (!cancelled) setPeerScores(peerOut);
+
+        loadCrossSubjectPlayer(student).then(prof => {
+          if (!cancelled && prof) setGameProfile(prof);
+        }).catch(() => {});
 
       } catch (e) { alert(e.message); }
       if (!cancelled) setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [student.id]);
+  }, [student.id, refreshTick]);
 
   const tabs = [
     { id: "home", label: "總覽" },
@@ -2349,7 +2688,17 @@ function StudentShell({ student, onLogout, teacherPreview }) {
               <div className="text-[11px] text-blue-200">{student.cohort || ""} · {student.class}-{student.num}</div>
             </div>
           </div>
-          <button className="text-sm font-bold text-blue-100 hover:text-white border border-white/20 rounded-lg px-3 py-1.5" onClick={onLogout}>{teacherPreview ? "結束預覽" : "登出"}</button>
+          <div className="flex flex-wrap items-center gap-2">
+            {gameProfile && (
+              <div className="text-xs font-black bg-amber-400/20 text-amber-200 border border-amber-300/30 rounded-lg px-2.5 py-1.5 flex items-center gap-2">
+                <span>💎 積分 {gameProfile.points}</span>
+                <span className="text-blue-200 font-semibold">今日獎勵 {gameProfile.dailyRewardCount}/3</span>
+              </div>
+            )}
+            <button type="button" title="強制從雲端同步最新資料" className="text-xs font-bold text-blue-100 hover:text-white border border-white/20 rounded-lg px-2.5 py-1.5"
+              onClick={() => { clearAllPhase0Cache(); setRefreshTick(t => t + 1); }}>↻ 更新</button>
+            <button className="text-sm font-bold text-blue-100 hover:text-white border border-white/20 rounded-lg px-3 py-1.5" onClick={() => { clearAllPhase0Cache(); onLogout(); }}>{teacherPreview ? "結束預覽" : "登出"}</button>
+          </div>
         </div>
         <div className="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto">
           {tabs.map(tb => (
