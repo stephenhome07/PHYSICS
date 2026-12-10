@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "PHY",
+  "topicId": "heat_01",
+  "topicName": {
+    "zh": "溫度、熱與內能",
+    "en": "Temperature, Heat and Internal Energy"
+  },
+  "updatedAt": "2026-12-10",
+  "questions": [
+    {
+      "id": "phy_heat01_e01",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "比熱容（specific heat capacity）的國際單位制（SI unit）是什麼？",
+        "en": "What is the SI unit of specific heat capacity?"
+      },
+      "options": [
+        { "id": "A", "zh": "J kg⁻¹ °C⁻¹", "en": "J kg⁻¹ °C⁻¹" },
+        { "id": "B", "zh": "J °C⁻¹", "en": "J °C⁻¹" },
+        { "id": "C", "zh": "J kg⁻¹", "en": "J kg⁻¹" },
+        { "id": "D", "zh": "W kg⁻¹ °C⁻¹", "en": "W kg⁻¹ °C⁻¹" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "由 E = mcΔT 可知 c = E / (mΔT)，因此比熱容的單位為 J kg⁻¹ °C⁻¹（或 J kg⁻¹ K⁻¹）。J °C⁻¹ 是熱容量（heat capacity）的單位。",
+        "en": "From E = mcΔT, c = E / (mΔT), so the unit of specific heat capacity is J kg⁻¹ °C⁻¹ (or J kg⁻¹ K⁻¹). J °C⁻¹ is the unit of heat capacity."
+      }
+    },
+    {
+      "id": "phy_heat01_m01",
+      "difficulty": "MEDIUM",
+      "stem": {
+        "zh": "把一個功率為 500 W 的電熱器浸入 2 kg 的水中加熱 3 分鐘。假設沒有能量散失至四周，水的溫度上升了多少？（水的比熱容 = 4200 J kg⁻¹ °C⁻¹）",
+        "en": "A 500 W immersion heater is used to heat 2 kg of water for 3 minutes. Assuming no heat loss to the surroundings, what is the temperature rise of the water? (Specific heat capacity of water = 4200 J kg⁻¹ °C⁻¹)"
+      },
+      "options": [
+        { "id": "A", "zh": "10.7 °C", "en": "10.7 °C" },
+        { "id": "B", "zh": "0.18 °C", "en": "0.18 °C" },
+        { "id": "C", "zh": "21.4 °C", "en": "21.4 °C" },
+        { "id": "D", "zh": "35.7 °C", "en": "35.7 °C" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "提供的能量 E = Pt = 500 × (3 × 60) = 90000 J。由 E = mcΔT，ΔT = 90000 / (2 × 4200) ≈ 10.7 °C。",
+        "en": "Energy supplied E = Pt = 500 × (3 × 60) = 90000 J. By E = mcΔT, ΔT = 90000 / (2 × 4200) ≈ 10.7 °C."
+      }
+    },
+    {
+      "id": "phy_heat01_h01",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "下列有關兩個處於熱平衡（thermal equilibrium）物體的敘述，哪些是正確的？\n(1) 它們具有相同的溫度。\n(2) 它們之間沒有淨熱傳遞。\n(3) 它們具有相同的內能。",
+        "en": "Which of the following statements about two objects in thermal equilibrium are correct?\n(1) They have the same temperature.\n(2) There is no net heat flow between them.\n(3) They have the same internal energy."
+      },
+      "options": [
+        { "id": "A", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" },
+        { "id": "B", "zh": "只有 (1) 和 (3)", "en": "(1) and (3) only" },
+        { "id": "C", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "D", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "熱平衡代表兩物體溫度相同，且兩者之間沒有淨熱傳遞；但內能還取決於物體的質量與物質種類，因此內能不一定相同。",
+        "en": "Thermal equilibrium means both objects have the same temperature and zero net heat flow between them. However, internal energy also depends on mass and material, so their internal energies need not be equal."
+      }
+    },
+    {
+      "id": "phy_heat01_x01",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "在測定水比熱容的實驗中，若學生忘記在停止加熱後繼續攪拌並讀取「最高溫度」，而是立即讀數，且實驗過程中有熱散失至環境。這兩個因素會如何影響所測得的比熱容數值？",
+        "en": "In an experiment to measure the specific heat capacity of water, a student forgets to keep stirring to record the maximum temperature reached after switching off the heater (reading immediately instead), while heat is also lost to the surroundings. How do these two factors affect the measured specific heat capacity?"
+      },
+      "options": [
+        { "id": "A", "zh": "兩者皆令測得數值偏高", "en": "Both make the measured value larger than actual" },
+        { "id": "B", "zh": "兩者皆令測得數值偏低", "en": "Both make the measured value smaller than actual" },
+        { "id": "C", "zh": "立即讀數令數值偏高；熱散失令數值偏低", "en": "Immediate reading makes it larger; heat loss makes it smaller" },
+        { "id": "D", "zh": "立即讀數令數值偏低；熱散失令數值偏高", "en": "Immediate reading makes it smaller; heat loss makes it larger" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "電熱器剛關閉時餘熱仍未完全傳給水，立即讀數會令記錄的 ΔT 偏小；而熱散失至環境亦令水的 ΔT 偏小。由 c = E / (mΔT)，分母 ΔT 偏小會導致計算出的比熱容 c 偏高。",
+        "en": "Reading immediately before residual heat transfers from the heater makes recorded ΔT smaller; heat loss to surroundings also makes ΔT smaller. Since c = E / (mΔT), a smaller ΔT results in an overestimated c in both cases."
+      }
+    }
+  ]
+}
