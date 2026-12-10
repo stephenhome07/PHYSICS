@@ -11,9 +11,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="./selfStudy.js"></script>
-
 <style>
   /* 教師版字體約 1.2 倍 */
   html { font-size: 120%; }
@@ -1190,12 +1189,6 @@ function Sidebar({ view, setView, cohort, setCohort, cohorts, reload, loading })
         <div className="text-[10px] font-black text-slate-400 uppercase mb-1">排行</div>
         <Item id="ranking" label="群組戰力排行榜" />
       </div>
-
-            <div>
-        <div className="text-[10px] font-black text-indigo-500 uppercase mb-1">自習系統</div>
-        <Item id="selfStudy" label="自習與題庫管理" />
-      </div>
-      
       <div>
         <div className="text-[10px] font-black text-slate-400 uppercase mb-1">日常功課</div>
         <Item id="hwGrade" label="批改與狀態追蹤" />
@@ -1203,6 +1196,9 @@ function Sidebar({ view, setView, cohort, setCohort, cohorts, reload, loading })
         <Item id="hwSummary" label="成績總表與快速編輯" />
         <Item id="hwChase" label="追欠交及改正區" />
       </div>
+
+
+
       <div>
         <div className="text-[10px] font-black text-slate-400 uppercase mb-1">小測</div>
         <Item id="quizInput" label="小測成績輸入及分析" />
@@ -1235,6 +1231,11 @@ function Sidebar({ view, setView, cohort, setCohort, cohorts, reload, loading })
         <Item id="idMap" label="學生 ID 對照補齊" />
         <Item id="pins" label="學生與 PIN" />
         <Item id="studentMode" label="學生模式檢視" />
+      </div>
+
+        <div>
+        <div className="text-[10px] font-black text-indigo-500 uppercase mb-1">自習系統</div>
+        <Item id="selfStudy" label="自習與題庫管理" />
       </div>
     </aside>
   );
@@ -7542,13 +7543,6 @@ function ClassRankingView({ activeStudents, currentCohort, homeworkMaps, quizMap
         {loading && <p className="text-xs text-slate-400 mt-1">載入全組成績中…</p>}
       </div>
 
-      <div>
-        <div className="text-[10px] font-black text-slate-400 uppercase mb-1">排行</div>
-        <Item id="ranking" label="群組戰力排行榜" />
-      </div>
-
-
-
       <div className="bg-white rounded-2xl border shadow-sm overflow-hidden">
         <div className="p-4 border-b flex flex-wrap gap-2 items-center">
           {[
@@ -9085,9 +9079,6 @@ function App() {
       <main className="flex-1 p-6 overflow-auto">
         {loading && <div className="text-xs text-slate-400 mb-2">載入中…</div>}
         {view==="ranking" && <ClassRankingView activeStudents={activeStudents} currentCohort={cohort} homeworkMaps={homeworkMaps} quizMaps={quizMaps} examMaps={examMaps} pastpaperMaps={pastpaperMaps} />}
-        {view === "selfStudy" && window.SelfStudyTeacherView && (
-  <window.SelfStudyTeacherView db={db} />
-)}
         {view==="students" && <StudentsManageView students={students} onReload={reload} />}
         {view==="langSettings" && <LanguageSettingsView students={students} onReload={reload} currentCohort={cohort} />}
         {view==="promotion" && <StudentPromotionView students={students} onReload={reload} />}
@@ -9113,6 +9104,10 @@ function App() {
         {view==="ppInput" && <PastpaperInputAnalysisView activeStudents={activeStudents} pastpaperMaps={pastpaperMaps} pastpaperScores={pastpaperScores} setPastpaperScores={setPastpaperScores} />}
         {view==="ppPersonal" && <PastpaperPersonalAnalysisView activeStudents={activeStudents} pastpaperMaps={pastpaperMaps} />}
         {view==="ppSettings" && <PastpaperSettingsView pastpaperMaps={pastpaperMaps} setPastpaperMaps={setPastpaperMaps} />}
+        {view === "selfStudy" && window.SelfStudyTeacherView && (
+  <window.SelfStudyTeacherView db={db} />
+)}
+
       </main>
       </div>
     </div>
