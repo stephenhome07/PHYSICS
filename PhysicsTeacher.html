@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Physics TeacherV5.04</title>
+<title>Physics TeacherV5.05</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
@@ -1109,8 +1109,117 @@ function Sidebar({ view, setView, cohort, setCohort, cohorts, reload, loading })
         <Item id="import" label="匯入 Sheet / 概況" />
         <Item id="idMap" label="學生 ID 對照補齊" />
         <Item id="pins" label="學生與 PIN" />
+        <Item id="studentMode" label="學生模式檢視" />
       </div>
     </aside>
+  );
+}
+
+
+function resolveStudentAppUrl(sid) {
+  try {
+    const u = new URL(location.href);
+    let path = u.pathname || "";
+    if (/Teacher\.html/i.test(path)) path = path.replace(/Teacher\.html/i, "Student.html");
+    else path = path.replace(/[^/]+$/, "PhysicsStudent.html");
+    const out = new URL(path, u.origin);
+    out.search = "";
+    out.searchParams.set("teacherView", "1");
+    out.searchParams.set("sid", sid);
+    return out.toString();
+  } catch (e) {
+    return "PhysicsStudent.html?teacherView=1&sid=" + encodeURIComponent(sid);
+  }
+}
+
+function StudentModeView({ students, currentCohort }) {
+  const cohorts = useMemo(
+    () => Array.from(new Set((students || []).map(s => s.cohort).filter(Boolean))).sort(),
+    [students]
+  );
+  const [selCohort, setSelCohort] = useState(
+    currentCohort && currentCohort !== "所有學生" ? currentCohort : (cohorts[0] || "")
+  );
+  const [sid, setSid] = useState("");
+  const [embed, setEmbed] = useState(true);
+  const [q, setQ] = useState("");
+
+  useEffect(() => {
+    if (currentCohort && currentCohort !== "所有學生") setSelCohort(currentCohort);
+  }, [currentCohort]);
+
+  const list = useMemo(() => {
+    return (students || [])
+      .filter(s => s.active !== false)
+      .filter(s => !selCohort || s.cohort === selCohort)
+      .filter(s => {
+        if (!q) return true;
+        const hay = `${s.class} ${s.num} ${s.name} ${s.id}`.toLowerCase();
+        return hay.includes(q.toLowerCase());
+      })
+      .sort((a, b) => String(a.class||"").localeCompare(String(b.class||"")) || (Number(a.num)||0)-(Number(b.num)||0));
+  }, [students, selCohort, q]);
+
+  useEffect(() => {
+    if (sid && !list.find(s => s.id === sid)) setSid(list[0]?.id || "");
+    if (!sid && list.length) setSid(list[0].id);
+  }, [list, sid]);
+
+  const url = sid ? resolveStudentAppUrl(sid) : "";
+  const chosen = list.find(s => s.id === sid);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap justify-between gap-3 items-start">
+        <div>
+          <h2 className="font-bold text-xl text-indigo-900">學生模式檢視</h2>
+          <p className="text-sm text-slate-500">以學生介面檢視（無需 PIN）。不會改寫學生端程式，只開啟對應 Student 頁並帶預覽參數。</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" disabled={!url} className="bg-indigo-600 text-white font-bold text-sm px-4 py-2 rounded-xl disabled:opacity-40"
+            onClick={() => url && window.open(url, "_blank", "noopener,noreferrer")}>開新分頁</button>
+          <button type="button" disabled={!url} className="border font-bold text-sm px-4 py-2 rounded-xl disabled:opacity-40"
+            onClick={() => setEmbed(e => !e)}>{embed ? "隱藏內嵌" : "顯示內嵌"}</button>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border p-4 flex flex-wrap gap-3 items-end">
+        <label className="text-xs font-bold">群組
+          <select className="mt-1 block border-2 rounded-lg px-3 py-1.5 text-sm font-bold min-w-[160px]" value={selCohort} onChange={e => setSelCohort(e.target.value)}>
+            {cohorts.map(c => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </label>
+        <label className="text-xs font-bold flex-1 min-w-[160px]">搜尋
+          <input className="mt-1 w-full border rounded-lg px-2 py-1.5 text-sm" placeholder="班 / 號 / 姓名" value={q} onChange={e => setQ(e.target.value)} />
+        </label>
+        <label className="text-xs font-bold flex-1 min-w-[220px]">學生
+          <select className="mt-1 w-full border-2 rounded-lg px-3 py-1.5 text-sm font-bold" value={sid} onChange={e => setSid(e.target.value)}>
+            {!list.length && <option value="">（此群組無學生）</option>}
+            {list.map(s => (
+              <option key={s.id} value={s.id}>{s.class}-{s.num} {s.name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      {chosen && (
+        <div className="text-sm text-slate-600">
+          目前預覽：<b className="text-indigo-800">{chosen.class}-{chosen.num} {chosen.name}</b>
+          <span className="text-slate-400 mono text-xs ml-2">{chosen.id}</span>
+        </div>
+      )}
+
+      {embed && url && (
+        <div className="bg-white rounded-2xl border overflow-hidden shadow-sm">
+          <div className="bg-slate-50 border-b px-3 py-2 text-xs text-slate-500 flex justify-between items-center">
+            <span>內嵌學生介面（與獨立分頁相同）</span>
+            <a className="text-indigo-600 font-bold" href={url} target="_blank" rel="noopener noreferrer">重新整理／開新頁</a>
+          </div>
+          <iframe key={url} src={url} title="student-preview" className="w-full border-0 bg-white" style={{ height: "78vh" }} />
+        </div>
+      )}
+      {!url && <div className="p-8 text-center text-slate-400 border border-dashed rounded-2xl">請先選擇學生</div>}
+    </div>
   );
 }
 
@@ -8725,6 +8834,7 @@ function App() {
         {view==="import" && <ImportView onReload={reload} />}
         {view==="idMap" && <IdMapView students={students} onReload={reload} />}
         {view==="pins" && <PinsView students={students} onReload={reload} />}
+        {view==="studentMode" && <StudentModeView students={students} currentCohort={cohort} />}
         {view==="hwSettings" && <HwSettingsView students={students} homeworkMaps={homeworkMaps} setHomeworkMaps={setHomeworkMaps} currentCohort={cohort==="所有學生"?(cohorts[1]||""):cohort} />}
         {view==="hwGrade" && <HwGradeView activeStudents={activeStudents} homeworkMaps={homeworkMaps} homeworkScores={homeworkScores} setHomeworkScores={setHomeworkScores} currentCohort={cohort==="所有學生"?"":cohort} />}
         {view==="hwSummary" && <HwSummaryView activeStudents={activeStudents} homeworkMaps={homeworkMaps} homeworkScores={homeworkScores} setHomeworkScores={setHomeworkScores} currentCohort={cohort==="所有學生"?"":cohort} />}
