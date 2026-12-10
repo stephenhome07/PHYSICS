@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRL 1 加熱曲線模擬器 | Heating Curve Simulator</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #e2e8f0; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px;
+  }
+  h1 { text-align: center; font-size: 1.3rem; margin-bottom: 3px; color: var(--accent); }
+  .subtitle { text-align: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+  .layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 12px;
+    border: 1px solid #334155;
+  }
+  .card h2 { font-size: 0.92rem; margin-bottom: 6px; color: var(--accent); }
+  canvas { width: 100%; background: #0b1220; border-radius: 8px; display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; align-items: center; }
+  button {
+    background: #334155; color: var(--text); border: none;
+    padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+  }
+  button:hover { background: #475569; }
+  button.active { background: var(--accent); color: #0f172a; font-weight: 600; }
+  .slider-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 0.82rem; }
+  input[type=range] { flex: 1; }
+  .info-box {
+    background: #0b1220; border-radius: 8px; padding: 9px;
+    margin-top: 7px; font-size: 0.84rem; line-height: 1.4; min-height: 78px;
+  }
+  .info-box .stage { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+  .ke-pe { display: flex; gap: 10px; margin-top: 6px; }
+  .bar-wrap { flex: 1; text-align: center; }
+  .bar-label { font-size: 0.75rem; margin-bottom: 3px; color: var(--muted); }
+  .bar-track {
+    height: 88px; background: #1e293b; border-radius: 8px;
+    position: relative; overflow: hidden; border: 1px solid #334155;
+  }
+  .bar-fill { position: absolute; bottom: 0; left: 0; right: 0; transition: height 0.1s ease; border-radius: 0 0 6px 6px; }
+  .bar-fill.ke { background: linear-gradient(to top, #0ea5e9, #38bdf8); }
+  .bar-fill.pe { background: linear-gradient(to top, #7c3aed, #a78bfa); }
+  .bar-value { font-size: 0.8rem; margin-top: 2px; font-weight: 600; }
+  .legend { display: flex; gap: 10px; font-size: 0.72rem; margin-top: 5px; color: var(--muted); flex-wrap: wrap; }
+  .legend span::before {
+    content: ""; display: inline-block; width: 9px; height: 9px;
+    border-radius: 2px; margin-right: 3px; vertical-align: middle;
+  }
+  .leg-solid::before { background: #60a5fa; }
+  .leg-melt::before { background: #4ade80; }
+  .leg-liquid::before { background: #38bdf8; }
+  .leg-boil::before { background: #f97316; }
+  .leg-steam::before { background: #a78bfa; }
+  .lang-toggle { position: fixed; top: 8px; right: 8px; z-index: 10; }
+  .particles-wrap { margin-top: 6px; }
+  .speed-readout {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; margin-bottom: 3px; color: var(--muted);
+  }
+  .speed-readout strong { color: #fbbf24; font-size: 0.95rem; }
+  .speed-hint { font-size: 0.7rem; color: #64748b; margin-bottom: 3px; }
+  .particles {
+    height: 130px; background: #0b1220; border-radius: 8px;
+    position: relative; overflow: hidden; border: 1px solid #334155;
+  }
+  /* container floor for liquid */
+  .floor {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: #475569; opacity: 0.6;
+  }
+  .particle {
+    position: absolute; width: 11px; height: 11px; border-radius: 50%;
+    background: #38bdf8; opacity: 0.92;
+    margin-left: -5.5px; margin-top: -5.5px;
+  }
+  .particle .spd {
+    position: absolute; left: 50%; top: -13px; transform: translateX(-50%);
+    font-size: 9px; color: #fbbf24; white-space: nowrap; font-weight: 600;
+    text-shadow: 0 0 3px #000;
+  }
+</style>
+</head>
+<body>
+  <button class="lang-toggle" onclick="toggleLang()">EN / 中</button>
+  <h1 id="title">SRL 1 加熱曲線模擬器</h1>
+  <p class="subtitle" id="subtitle">觀察水吸熱 / 放熱時溫度與分子能量的變化</p>
+
+  <div class="layout">
+    <div class="card">
+      <h2 id="h-graph">溫度–時間 曲線</h2>
+      <canvas id="graph" width="500" height="250"></canvas>
+      <div class="legend">
+        <span class="leg-solid" id="leg1">固體升溫</span>
+        <span class="leg-melt" id="leg2">熔解平台</span>
+        <span class="leg-liquid" id="leg3">液體升溫</span>
+        <span class="leg-boil" id="leg4">沸騰平台</span>
+        <span class="leg-steam" id="leg5">蒸汽升溫</span>
+      </div>
+      <div class="controls">
+        <button id="btnHeat" class="active" onclick="setMode('heat')">🔥 <span id="t-heat">加熱</span></button>
+        <button id="btnCool" onclick="setMode('cool')">❄️ <span id="t-cool">冷卻</span></button>
+        <button onclick="resetSim()">↺ <span id="t-reset">重設</span></button>
+        <button id="btnPlay" onclick="togglePlay()">▶ <span id="t-play">播放</span></button>
+      </div>
+      <div class="slider-row">
+        <span id="t-speed">速度</span>
+        <input type="range" id="speed" min="0.3" max="3" step="0.1" value="1">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="h-energy">分子能量與運動</h2>
+      <div class="ke-pe">
+        <div class="bar-wrap">
+          <div class="bar-label" id="lab-ke">動能 (KE)</div>
+          <div class="bar-track"><div class="bar-fill ke" id="barKE" style="height:20%"></div></div>
+          <div class="bar-value" id="valKE">—</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-label" id="lab-pe">勢能 (PE)</div>
+          <div class="bar-track"><div class="bar-fill pe" id="barPE" style="height:10%"></div></div>
+          <div class="bar-value" id="valPE">—</div>
+        </div>
+      </div>
+
+      <div class="particles-wrap">
+        <div class="speed-readout">
+          <span id="lab-avgspd">平均運動快慢</span>
+          <strong id="avgSpeedVal">0.00</strong>
+        </div>
+        <div class="speed-hint" id="speedHint">運動快慢應為：冰 < 水 < 蒸汽；平台時數字不變（動能不變）</div>
+        <div class="particles" id="particles"><div class="floor"></div></div>
+      </div>
+
+      <div class="info-box">
+        <div class="stage" id="stageName">準備開始</div>
+        <div id="stageDesc">按「播放」或拖動時間，觀察溫度與粒子行為。</div>
+      </div>
+      <div class="slider-row">
+        <span id="t-time">時間</span>
+        <input type="range" id="timeSlider" min="0" max="1000" value="0">
+        <span id="tempDisplay" style="min-width:70px;text-align:right;font-weight:600;color:var(--accent)">−10 °C</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+const stages = [
+  { t0: 0,   t1: 150, T0: -10, T1: 0,   key: 'solid',  ke0: 0.15, pe0: 0.05, dKE: 0.20, dPE: 0 },
+  { t0: 150, t1: 350, T0: 0,   T1: 0,   key: 'melt',   ke0: 0.35, pe0: 0.05, dKE: 0,    dPE: 0.35 },
+  { t0: 350, t1: 550, T0: 0,   T1: 100, key: 'liquid', ke0: 0.35, pe0: 0.40, dKE: 0.30, dPE: 0 },
+  { t0: 550, t1: 850, T0: 100, T1: 100, key: 'boil',   ke0: 0.65, pe0: 0.40, dKE: 0,    dPE: 0.45 },
+  { t0: 850, t1: 1000,T0: 100, T1: 140, key: 'steam',  ke0: 0.65, pe0: 0.85, dKE: 0.20, dPE: 0 },
+];
+
+let t = 0, playing = false, mode = 'heat', speed = 1, lang = 'zh', rafId = null;
+let particles = [];
+let phaseTime = 0; // for oscillation
+
+const texts = {
+  zh: {
+    title: 'SRL 1 加熱曲線模擬器',
+    subtitle: '觀察水吸熱 / 放熱時溫度與分子能量的變化',
+    hGraph: '溫度–時間 曲線', hEnergy: '分子能量與運動',
+    heat: '加熱', cool: '冷卻', reset: '重設', play: '播放', pause: '暫停',
+    speed: '速度', time: '時間', labKE: '動能 (KE)', labPE: '勢能 (PE)',
+    labAvg: '平均運動快慢',
+    speedHint: '運動快慢應為：冰 < 水 < 蒸汽；平台時數字不變（動能不變）',
+    leg1: '固體升溫', leg2: '熔解平台', leg3: '液體升溫', leg4: '沸騰平台', leg5: '蒸汽升溫',
+    stages: {
+      solid: { name: '固體升溫（冰）', desc: '粒子固定在晶格位置，只在原位振動。吸熱 → 振幅越來越大（動能上升）→ 溫度上升。勢能幾乎不變。' },
+      melt:  { name: '熔解平台（0 °C）', desc: '溫度不變。振動振幅維持不變（動能不變），但粒子之間距離逐漸拉大（勢能上升），晶格瓦解成液體。' },
+      liquid:{ name: '液體升溫（水）', desc: '粒子可在容器底部自由移動。吸熱 → 移動越來越快（動能上升）→ 溫度上升。勢能幾乎不變。' },
+      boil:  { name: '沸騰平台（100 °C）', desc: '溫度不變。粒子移動快慢維持不變（動能不變），但彼此距離再拉大（勢能大幅上升），逐漸變成氣體。' },
+      steam: { name: '蒸汽升溫', desc: '粒子在整個空間快速自由移動。吸熱 → 移動更快（動能上升）→ 溫度上升。' },
+    },
+    ready: '準備開始', readyDesc: '按「播放」或拖動時間滑桿，觀察各階段粒子行為差異。',
+  },
+  en: {
+    title: 'SRL 1 Heating Curve Simulator',
+    subtitle: 'Observe temperature and molecular motion when water absorbs / releases heat',
+    hGraph: 'Temperature–Time Graph', hEnergy: 'Molecular Energy & Motion',
+    heat: 'Heat', cool: 'Cool', reset: 'Reset', play: 'Play', pause: 'Pause',
+    speed: 'Speed', time: 'Time', labKE: 'Kinetic Energy (KE)', labPE: 'Potential Energy (PE)',
+    labAvg: 'Average motion intensity',
+    speedHint: 'Motion intensity: ice < water < steam; on plateau the number stays constant (KE constant)',
+    leg1: 'Solid heating', leg2: 'Melting plateau', leg3: 'Liquid heating', leg4: 'Boiling plateau', leg5: 'Steam heating',
+    stages: {
+      solid: { name: 'Solid heating (ice)', desc: 'Particles fixed on lattice sites, vibrating in place. Heat → larger amplitude (KE↑) → temperature rises. PE almost unchanged.' },
+      melt:  { name: 'Melting plateau (0 °C)', desc: 'T constant. Vibration amplitude stays the same (KE constant), but spacing between particles increases (PE↑) as lattice breaks into liquid.' },
+      liquid:{ name: 'Liquid heating (water)', desc: 'Particles move freely along the container bottom. Heat → move faster (KE↑) → temperature rises. PE almost unchanged.' },
+      boil:  { name: 'Boiling plateau (100 °C)', desc: 'T constant. Speed stays the same (KE constant), but particles spread further apart (PE↑ a lot) as they become gas.' },
+      steam: { name: 'Steam heating', desc: 'Particles move freely and fast in the whole space. Heat → even faster (KE↑) → temperature rises.' },
+    },
+    ready: 'Ready', readyDesc: 'Press Play or drag the time slider to observe particle behaviour in each stage.',
+  }
+};
+function tr(k) { return texts[lang][k]; }
+
+function setPlayButton(isPlaying) {
+  const btn = document.getElementById('btnPlay');
+  btn.innerHTML = (isPlaying ? '⏸ ' : '▶ ') + '<span id="t-play">' + (isPlaying ? tr('pause') : tr('play')) + '</span>';
+}
+
+function toggleLang() {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  document.getElementById('title').textContent = tr('title');
+  document.getElementById('subtitle').textContent = tr('subtitle');
+  document.getElementById('h-graph').textContent = tr('hGraph');
+  document.getElementById('h-energy').textContent = tr('hEnergy');
+  document.getElementById('t-heat').textContent = tr('heat');
+  document.getElementById('t-cool').textContent = tr('cool');
+  document.getElementById('t-reset').textContent = tr('reset');
+  setPlayButton(playing);
+  document.getElementById('t-speed').textContent = tr('speed');
+  document.getElementById('t-time').textContent = tr('time');
+  document.getElementById('lab-ke').textContent = tr('labKE');
+  document.getElementById('lab-pe').textContent = tr('labPE');
+  document.getElementById('lab-avgspd').textContent = tr('labAvg');
+  document.getElementById('speedHint').textContent = tr('speedHint');
+  ['leg1','leg2','leg3','leg4','leg5'].forEach((id,i) => {
+    document.getElementById(id).textContent = tr('leg'+(i+1));
+  });
+  updateInfo();
+}
+
+function getState(tt) {
+  for (const s of stages) {
+    if (tt >= s.t0 && tt <= s.t1) {
+      const frac = (tt - s.t0) / (s.t1 - s.t0 || 1);
+      return { T: s.T0 + frac*(s.T1-s.T0), KE: s.ke0 + frac*s.dKE, PE: s.pe0 + frac*s.dPE, key: s.key, frac };
+    }
+  }
+  const L = stages[stages.length-1];
+  return { T: L.T1, KE: L.ke0+L.dKE, PE: L.pe0+L.dPE, key: L.key, frac: 1 };
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('btnHeat').classList.toggle('active', m === 'heat');
+  document.getElementById('btnCool').classList.toggle('active', m === 'cool');
+}
+
+function stopLoop() {
+  playing = false;
+  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  setPlayButton(false);
+}
+
+function resetSim() {
+  stopLoop();
+  t = 0;
+  phaseTime = 0;
+  document.getElementById('timeSlider').value = 0;
+  initParticles();
+  updateAll();
+}
+
+function togglePlay() {
+  if (playing) stopLoop();
+  else { playing = true; setPlayButton(true); loop(); }
+}
+
+function loop() {
+  if (!playing) { rafId = null; return; }
+  if (mode === 'heat') {
+    t += 0.65 * speed;
+    if (t >= 1000) { t = 1000; document.getElementById('timeSlider').value = t; updateAll(); stopLoop(); return; }
+  } else {
+    t -= 0.65 * speed;
+    if (t <= 0) { t = 0; document.getElementById('timeSlider').value = t; updateAll(); stopLoop(); return; }
+  }
+  document.getElementById('timeSlider').value = t;
+  updateAll();
+  rafId = requestAnimationFrame(loop);
+}
+
+function updateAll() {
+  const st = getState(t);
+  document.getElementById('tempDisplay').textContent = st.T.toFixed(0) + ' °C';
+  document.getElementById('barKE').style.height = (st.KE * 100) + '%';
+  document.getElementById('barPE').style.height = (st.PE * 100) + '%';
+  document.getElementById('valKE').textContent = (st.KE * 100).toFixed(0) + '%';
+  document.getElementById('valPE').textContent = (st.PE * 100).toFixed(0) + '%';
+  updateInfo();
+  drawGraph();
+  updateParticles(st);
+}
+
+function updateInfo() {
+  const st = getState(t);
+  const s = texts[lang].stages[st.key];
+  if (!s) {
+    document.getElementById('stageName').textContent = tr('ready');
+    document.getElementById('stageDesc').textContent = tr('readyDesc');
+    return;
+  }
+  document.getElementById('stageName').textContent = s.name;
+  document.getElementById('stageDesc').textContent = s.desc;
+}
+
+function drawGraph() {
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 40, padR = 10, padT = 10, padB = 26;
+  const gW = W - padL - padR, gH = H - padT - padB;
+
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT+gH); ctx.lineTo(padL+gW, padT+gH); ctx.stroke();
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+  [-10,0,50,100,140].forEach(temp => {
+    const y = padT + gH - ((temp+10)/150)*gH;
+    ctx.fillText(temp+'°', padL-4, y+3);
+    ctx.strokeStyle = '#1e293b';
+    ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(padL+gW,y); ctx.stroke();
+  });
+  ctx.textAlign = 'center';
+  ctx.fillText(lang==='zh'?'時間':'Time', padL+gW/2, H-4);
+
+  const colors = { solid:'#60a5fa', melt:'#4ade80', liquid:'#38bdf8', boil:'#f97316', steam:'#a78bfa' };
+  ctx.lineWidth = 2.5;
+  for (const s of stages) {
+    ctx.strokeStyle = colors[s.key];
+    ctx.beginPath();
+    for (let i=0;i<=40;i++) {
+      const frac=i/40, tt=s.t0+(s.t1-s.t0)*frac, T=s.T0+frac*(s.T1-s.T0);
+      const x=padL+(tt/1000)*gW, y=padT+gH-((T+10)/150)*gH;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+  const st = getState(t);
+  const cx = padL+(t/1000)*gW, cy = padT+gH-((st.T+10)/150)*gH;
+  ctx.fillStyle = '#f472b6';
+  ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke();
+}
+
+// ========== Particle physics by stage ==========
+function initParticles() {
+  const box = document.getElementById('particles');
+  box.querySelectorAll('.particle').forEach(el => el.remove());
+  particles = [];
+  // 4x3 lattice for solid
+  const cols = 5, rows = 3;
+  let idx = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const el = document.createElement('div');
+      el.className = 'particle';
+      const spdLabel = document.createElement('span');
+      spdLabel.className = 'spd';
+      el.appendChild(spdLabel);
+      box.appendChild(el);
+      // home position in % of box (for solid lattice)
+      const homeX = 12 + c * 19;
+      const homeY = 22 + r * 28;
+      particles.push({
+        el, spdLabel,
+        homeX, homeY,
+        x: homeX, y: homeY,
+        vx: 0, vy: 0,
+        phase: Math.random() * Math.PI * 2,
+        // for liquid/gas free motion
+        freeX: 10 + Math.random() * 80,
+        freeY: 70 + Math.random() * 20, // prefer bottom for liquid
+      });
+      idx++;
+    }
+  }
+}
+
+function updateParticles(st) {
+  phaseTime += 0.08;
+  const box = document.getElementById('particles');
+  const W = box.clientWidth || 300;
+  const H = 130;
+  const colors = { solid:'#60a5fa', melt:'#4ade80', liquid:'#38bdf8', boil:'#f97316', steam:'#a78bfa' };
+  let sumMotion = 0;
+
+  // PE-based spacing 0..1
+  const spacing = Math.min(1, Math.max(0, (st.PE - 0.05) / 0.8));
+
+  // Display scale: map KE to a clear "motion intensity" students can compare
+  // solid start ~0.15 -> 0.8, solid end/melt ~0.35 -> 1.5
+  // liquid end/boil ~0.65 -> 3.2, steam end ~0.85 -> 4.5
+  const displayMotion = 0.3 + st.KE * 5.0;
+
+  particles.forEach((p, i) => {
+    let motion = 0;
+
+    if (st.key === 'solid') {
+      // Fixed lattice, small vibration; amplitude grows with KE but stays smaller than liquid travel
+      const amp = 0.6 + st.KE * 4.5; // modest amplitude in %
+      const freq = 1.6 + st.KE * 1.2;
+      const ox = Math.sin(phaseTime * freq + p.phase) * amp;
+      const oy = Math.cos(phaseTime * (freq * 1.1) + p.phase * 1.3) * amp;
+      p.x = p.homeX + ox;
+      p.y = p.homeY + oy;
+      motion = displayMotion; // use KE-mapped value for readout consistency
+      p.freeX = p.x;
+      p.freeY = Math.min(88, Math.max(60, p.y));
+
+    } else if (st.key === 'melt') {
+      // Same vibration amplitude as end of solid (KE fixed), lattice expands
+      const amp = 0.6 + 0.35 * 4.5; // fixed
+      const freq = 1.6 + 0.35 * 1.2;
+      const cx = 50, cy = 45;
+      const spreadX = p.homeX + (p.homeX - cx) * spacing * 1.0;
+      const spreadY = p.homeY + (p.homeY - cy) * spacing * 0.75;
+      const ox = Math.sin(phaseTime * freq + p.phase) * amp;
+      const oy = Math.cos(phaseTime * (freq * 1.1) + p.phase * 1.3) * amp;
+      p.x = spreadX + ox;
+      p.y = spreadY + oy;
+      motion = displayMotion; // constant on plateau
+      p.freeX = p.x;
+      p.freeY = Math.min(88, Math.max(58, p.y));
+
+    } else if (st.key === 'liquid') {
+      // Slide along bottom; clearly faster than solid vibration
+      const maxSpd = 0.55 + st.KE * 3.2; // higher than solid
+      p.vx += (Math.random() - 0.5) * 0.35;
+      p.vy += (Math.random() - 0.5) * 0.12;
+      p.vy += (78 - p.freeY) * 0.012; // stay near bottom
+      let spd = Math.hypot(p.vx, p.vy) || 0.01;
+      if (spd > maxSpd) { p.vx *= maxSpd / spd; p.vy *= maxSpd / spd; spd = maxSpd; }
+      if (spd < maxSpd * 0.75) { p.vx *= 1.08; p.vy *= 1.08; }
+      p.freeX += p.vx;
+      p.freeY += p.vy;
+      if (p.freeX < 4) { p.freeX = 4; p.vx *= -1; }
+      if (p.freeX > 96) { p.freeX = 96; p.vx *= -1; }
+      if (p.freeY < 58) { p.freeY = 58; p.vy *= -0.4; }
+      if (p.freeY > 92) { p.freeY = 92; p.vy *= -0.7; }
+      p.x = p.freeX;
+      p.y = p.freeY;
+      motion = displayMotion;
+
+    } else if (st.key === 'boil') {
+      // Speed fixed at liquid-end level; particles spread apart / upward
+      const maxSpd = 0.55 + 0.65 * 3.2; // fixed
+      p.vx += (Math.random() - 0.5) * 0.28;
+      p.vy += (Math.random() - 0.5) * 0.28;
+      const targetY = 78 - spacing * 45;
+      p.vy += (targetY - p.freeY) * 0.01;
+      let spd = Math.hypot(p.vx, p.vy) || 0.01;
+      if (spd > maxSpd) { p.vx *= maxSpd / spd; p.vy *= maxSpd / spd; }
+      if (spd < maxSpd * 0.8) { p.vx *= 1.06; p.vy *= 1.06; }
+      p.freeX += p.vx;
+      p.freeY += p.vy;
+      if (p.freeX < 3) { p.freeX = 3; p.vx *= -1; }
+      if (p.freeX > 97) { p.freeX = 97; p.vx *= -1; }
+      if (p.freeY < 8) { p.freeY = 8; p.vy *= -1; }
+      if (p.freeY > 92) { p.freeY = 92; p.vy *= -1; }
+      p.x = p.freeX;
+      p.y = p.freeY;
+      motion = displayMotion; // constant on plateau
+
+    } else { // steam - fastest
+      const maxSpd = 0.55 + st.KE * 3.8;
+      p.vx += (Math.random() - 0.5) * 0.45;
+      p.vy += (Math.random() - 0.5) * 0.45;
+      let spd = Math.hypot(p.vx, p.vy) || 0.01;
+      if (spd > maxSpd) { p.vx *= maxSpd / spd; p.vy *= maxSpd / spd; }
+      if (spd < maxSpd * 0.8) { p.vx *= 1.1; p.vy *= 1.1; }
+      p.freeX += p.vx;
+      p.freeY += p.vy;
+      if (p.freeX < 2) { p.freeX = 2; p.vx *= -1; }
+      if (p.freeX > 98) { p.freeX = 98; p.vx *= -1; }
+      if (p.freeY < 5) { p.freeY = 5; p.vy *= -1; }
+      if (p.freeY > 94) { p.freeY = 94; p.vy *= -1; }
+      p.x = p.freeX;
+      p.y = p.freeY;
+      motion = displayMotion;
+    }
+
+    p.el.style.left = (p.x / 100 * W) + 'px';
+    p.el.style.top = (p.y / 100 * H) + 'px';
+    p.el.style.background = colors[st.key] || '#38bdf8';
+    const sc = (st.key === 'solid' || st.key === 'melt') ? 0.95 : (0.9 + st.KE * 0.3);
+    p.el.style.transform = `scale(${sc})`;
+    p.spdLabel.textContent = motion.toFixed(1);
+    sumMotion += motion;
+  });
+
+  const avg = particles.length ? sumMotion / particles.length : 0;
+  document.getElementById('avgSpeedVal').textContent = avg.toFixed(2);
+}
+
+document.getElementById('speed').addEventListener('input', function(){ speed = +this.value; });
+document.getElementById('timeSlider').addEventListener('input', function(){
+  if (playing) stopLoop();
+  t = +this.value;
+  updateAll();
+});
+
+initParticles();
+updateAll();
+setInterval(() => { if (!playing) { phaseTime += 0.08; updateParticles(getState(t)); } }, 40);
+</script>
+</body>
+</html>
