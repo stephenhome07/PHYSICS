@@ -4,7 +4,7 @@
   "topicId": "heat_01",
   "topicName": {
     "zh": "溫度、熱與內能",
-    "en": "Temperature, Heat and Internal Energy"
+    "en": "Heat and internal energy"
   },
   "updatedAt": "2026-12-10",
   "questions": [
@@ -12,46 +12,274 @@
       "id": "phy_heat01_e01",
       "difficulty": "EASY",
       "stem": {
-        "zh": "比熱容（specific heat capacity）的國際單位制（SI unit）是什麼？",
-        "en": "What is the SI unit of specific heat capacity?"
+        "zh": "以下哪項是比熱容（specific heat capacity）的國際單位（SI unit）？",
+        "en": "Which of the following is the SI unit of specific heat capacity?"
       },
       "options": [
-        { "id": "A", "zh": "J kg⁻¹ °C⁻¹", "en": "J kg⁻¹ °C⁻¹" },
-        { "id": "B", "zh": "J °C⁻¹", "en": "J °C⁻¹" },
+        { "id": "A", "zh": "J kg⁻¹ K⁻¹", "en": "J kg⁻¹ K⁻¹" },
+        { "id": "B", "zh": "J K⁻¹", "en": "J K⁻¹" },
         { "id": "C", "zh": "J kg⁻¹", "en": "J kg⁻¹" },
-        { "id": "D", "zh": "W kg⁻¹ °C⁻¹", "en": "W kg⁻¹ °C⁻¹" }
+        { "id": "D", "zh": "W kg⁻¹ K⁻¹", "en": "W kg⁻¹ K⁻¹" }
       ],
       "answer": "A",
       "explanation": {
-        "zh": "由 E = mcΔT 可知 c = E / (mΔT)，因此比熱容的單位為 J kg⁻¹ °C⁻¹（或 J kg⁻¹ K⁻¹）。J °C⁻¹ 是熱容量（heat capacity）的單位。",
-        "en": "From E = mcΔT, c = E / (mΔT), so the unit of specific heat capacity is J kg⁻¹ °C⁻¹ (or J kg⁻¹ K⁻¹). J °C⁻¹ is the unit of heat capacity."
+        "zh": "根據公式 c = Q / (mΔT)，能量 Q 的單位為 J、質量 m 為 kg、溫度變化 ΔT 為 K（或 °C），故比熱容的 SI 單位為 J kg⁻¹ K⁻¹。常見迷思是與熱容量（J K⁻¹）或比潛熱（J kg⁻¹）混淆。",
+        "en": "From c = Q / (mΔT), the SI units of Q, m, and ΔT are J, kg, and K respectively, giving J kg⁻¹ K⁻¹. A common misconception is confusing it with heat capacity (J K⁻¹) or specific latent heat (J kg⁻¹)."
+      }
+    },
+    {
+      "id": "phy_heat01_e02",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "下列哪項最準確地描述一物體的「內能」（internal energy）？",
+        "en": "Which of the following best describes the internal energy of a body?"
+      },
+      "options": [
+        { "id": "A", "zh": "物體的宏觀動能與重力勢能的總和", "en": "The sum of the macroscopic kinetic energy and gravitational potential energy of the body" },
+        { "id": "B", "zh": "物體內所有分子的動能總和", "en": "The sum of the kinetic energy of all molecules in the body" },
+        { "id": "C", "zh": "物體內所有分子的無規則動能與分子勢能的總和", "en": "The sum of the random kinetic energy and potential energy of all molecules in the body" },
+        { "id": "D", "zh": "物體因溫度高於環境而向周圍釋放的能量", "en": "The energy released by the body to its surroundings because its temperature is higher than the surroundings" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "物體的內能定義為其內部所有分子的無規則動能（與溫度有關）和分子勢能（與分子間距離及物態有關）的總和。切勿遺漏分子勢能，亦不可與宏觀機械能混淆。",
+        "en": "Internal energy is defined as the sum of the random kinetic energy (related to temperature) and intermolecular potential energy (related to molecular separation and state) of all molecules in a body. Do not omit molecular potential energy or confuse it with macroscopic mechanical energy."
+      }
+    },
+    {
+      "id": "phy_heat01_e03",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "一塊質量為 2 kg 的鋁塊（比熱容為 900 J kg⁻¹ °C⁻¹）由 20 °C 加熱至 70 °C。假設沒有能量散失，鋁塊吸收了多少能量？",
+        "en": "A 2 kg aluminium block (specific heat capacity = 900 J kg⁻¹ °C⁻¹) is heated from 20 °C to 70 °C. Assuming no energy loss, how much energy is absorbed by the block?"
+      },
+      "options": [
+        { "id": "A", "zh": "36 kJ", "en": "36 kJ" },
+        { "id": "B", "zh": "90 kJ", "en": "90 kJ" },
+        { "id": "C", "zh": "126 kJ", "en": "126 kJ" },
+        { "id": "D", "zh": "180 kJ", "en": "180 kJ" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "利用公式 Q = mcΔT，其中 ΔT = 70 − 20 = 50 °C。因此 Q = 2 × 900 × 50 = 90 000 J = 90 kJ。常見錯誤是直接代入末溫 70 °C 或初溫 20 °C 計算。",
+        "en": "Using Q = mcΔT, where ΔT = 70 − 20 = 50 °C, we get Q = 2 × 900 × 50 = 90 000 J = 90 kJ. A common mistake is substituting the final temperature (70 °C) or initial temperature (20 °C) directly."
+      }
+    },
+    {
+      "id": "phy_heat01_e04",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "取 0 °C = 273 K，攝氏溫標的 27 °C 相當於開氏溫標（Kelvin scale）的多少？",
+        "en": "Taking 0 °C = 273 K, what is 27 °C on the Kelvin scale?"
+      },
+      "options": [
+        { "id": "A", "zh": "246 K", "en": "246 K" },
+        { "id": "B", "zh": "273 K", "en": "273 K" },
+        { "id": "C", "zh": "300 K", "en": "300 K" },
+        { "id": "D", "zh": "327 K", "en": "327 K" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "溫標換算公式為 T(K) = θ(°C) + 273。代入 θ = 27 °C，得 T = 27 + 273 = 300 K。注意開氏溫標不加度數符號「°」，且不可將 273 誤減 27。",
+        "en": "Using the conversion formula T(K) = θ(°C) + 273, we get T = 27 + 273 = 300 K. Note that Kelvin does not use the degree symbol (°), and do not subtract 27 from 273."
+      }
+    },
+    {
+      "id": "phy_heat01_e05",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "一個額定功率為 1500 W 的浸沒式電熱器開啟 2 分鐘，共把多少電能轉化為內能？",
+        "en": "An immersion heater rated at 1500 W is switched on for 2 minutes. How much electrical energy does it convert into internal energy?"
+      },
+      "options": [
+        { "id": "A", "zh": "3 kJ", "en": "3 kJ" },
+        { "id": "B", "zh": "12.5 kJ", "en": "12.5 kJ" },
+        { "id": "C", "zh": "90 kJ", "en": "90 kJ" },
+        { "id": "D", "zh": "180 kJ", "en": "180 kJ" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "根據公式 E = Pt，必須先把時間換算為秒：t = 2 × 60 = 120 s。因此 E = 1500 × 120 = 180 000 J = 180 kJ。常見陷阱是忘記將分鐘轉為秒（誤算為 3 kJ）。",
+        "en": "Using E = Pt, time must first be converted to seconds: t = 2 × 60 = 120 s. Thus E = 1500 × 120 = 180 000 J = 180 kJ. A common trap is forgetting to convert minutes into seconds (giving 3 kJ)."
       }
     },
     {
       "id": "phy_heat01_m01",
       "difficulty": "MEDIUM",
       "stem": {
-        "zh": "把一個功率為 500 W 的電熱器浸入 2 kg 的水中加熱 3 分鐘。假設沒有能量散失至四周，水的溫度上升了多少？（水的比熱容 = 4200 J kg⁻¹ °C⁻¹）",
-        "en": "A 500 W immersion heater is used to heat 2 kg of water for 3 minutes. Assuming no heat loss to the surroundings, what is the temperature rise of the water? (Specific heat capacity of water = 4200 J kg⁻¹ °C⁻¹)"
+        "zh": "一支未標刻度的玻管水銀溫度計，在冰點（0 °C）時水銀柱長度為 4.0 cm，在沸點（100 °C）時為 24.0 cm。當水銀柱長度為 15.0 cm 時，對應的溫度是多少？",
+        "en": "In an unmarked mercury-in-glass thermometer, the mercury thread length is 4.0 cm at the ice point (0 °C) and 24.0 cm at the steam point (100 °C). What is the temperature when the mercury thread length is 15.0 cm?"
       },
       "options": [
-        { "id": "A", "zh": "10.7 °C", "en": "10.7 °C" },
-        { "id": "B", "zh": "0.18 °C", "en": "0.18 °C" },
-        { "id": "C", "zh": "21.4 °C", "en": "21.4 °C" },
-        { "id": "D", "zh": "35.7 °C", "en": "35.7 °C" }
+        { "id": "A", "zh": "55 °C", "en": "55 °C" },
+        { "id": "B", "zh": "62.5 °C", "en": "62.5 °C" },
+        { "id": "C", "zh": "75 °C", "en": "75 °C" },
+        { "id": "D", "zh": "45 °C", "en": "45 °C" }
       ],
       "answer": "A",
       "explanation": {
-        "zh": "提供的能量 E = Pt = 500 × (3 × 60) = 90000 J。由 E = mcΔT，ΔT = 90000 / (2 × 4200) ≈ 10.7 °C。",
-        "en": "Energy supplied E = Pt = 500 × (3 × 60) = 90000 J. By E = mcΔT, ΔT = 90000 / (2 × 4200) ≈ 10.7 °C."
+        "zh": "假設水銀柱長度與溫度呈線性關係，利用校準公式：θ = [(l − l₀) / (l₁₀₀ − l₀)] × 100 °C = [(15.0 − 4.0) / (24.0 − 4.0)] × 100 = (11.0 / 20.0) × 100 = 55 °C。切勿忘記減去冰點長度 4.0 cm。",
+        "en": "Assuming linear expansion, θ = [(l − l₀) / (l₁₀₀ − l₀)] × 100 °C = [(15.0 − 4.0) / (24.0 − 4.0)] × 100 = (11.0 / 20.0) × 100 = 55 °C. Do not forget to subtract the ice-point length of 4.0 cm."
+      }
+    },
+    {
+      "id": "phy_heat01_m02",
+      "difficulty": "MEDIUM",
+      "stem": {
+        "zh": "把 0.5 kg、80 °C 的熱水與 1.5 kg、20 °C 的冷水在絕熱容器內混合。假設沒有熱量散失至容器及環境，混合後的最終平衡溫度是多少？",
+        "en": "0.5 kg of hot water at 80 °C is mixed with 1.5 kg of cold water at 20 °C in an insulated container. Assuming no heat loss to the container and surroundings, what is the final equilibrium temperature?"
+      },
+      "options": [
+        { "id": "A", "zh": "30 °C", "en": "30 °C" },
+        { "id": "B", "zh": "35 °C", "en": "35 °C" },
+        { "id": "C", "zh": "50 °C", "en": "50 °C" },
+        { "id": "D", "zh": "65 °C", "en": "65 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "根據能量守恆（熱水放熱 = 冷水吸熱）：m₁c(80 − T) = m₂c(T − 20)。約去比熱容 c，得 0.5(80 − T) = 1.5(T − 20)，即 80 − T = 3T − 60，解得 4T = 140，T = 35 °C。因冷水質量較大，最終溫度必然較接近 20 °C（非平均值 50 °C）。",
+        "en": "By conservation of energy (heat lost by hot water = heat gained by cold water): 0.5c(80 − T) = 1.5c(T − 20). Cancelling c gives 80 − T = 3T − 60, so 4T = 140 and T = 35 °C. Since there is more cold water, the final temperature is closer to 20 °C (not the simple average 50 °C)."
+      }
+    },
+    {
+      "id": "phy_heat01_m03",
+      "difficulty": "MEDIUM",
+      "stem": {
+        "zh": "兩個實心金屬塊 X 和 Y 由相同金屬製成，X 的質量是 Y 的兩倍。若以相同的電熱器對兩者加熱相同時間，且沒有能量散失，以下哪項敘述正確？",
+        "en": "Two solid metal blocks X and Y are made of the same metal. The mass of X is twice that of Y. Both blocks are heated by identical heaters for the same duration with no energy loss. Which of the following statements is correct?"
+      },
+      "options": [
+        { "id": "A", "zh": "X 的比熱容是 Y 的兩倍", "en": "The specific heat capacity of X is twice that of Y" },
+        { "id": "B", "zh": "X 的溫度升幅是 Y 的兩倍", "en": "The temperature rise of X is twice that of Y" },
+        { "id": "C", "zh": "X 的熱容量是 Y 的兩倍，且其溫度升幅是 Y 的一半", "en": "The heat capacity of X is twice that of Y, and its temperature rise is half that of Y" },
+        { "id": "D", "zh": "X 與 Y 的熱容量相同，但 X 吸收的能量較多", "en": "X and Y have the same heat capacity, but X absorbs more energy" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "比熱容 c 是物質的固有性質，相同金屬故 c_X = c_Y。熱容量 C = mc，因 m_X = 2m_Y，故 C_X = 2C_Y。吸收相同能量 Q = CΔT 時，ΔT 與 C 成反比，因此 X 的溫度升幅是 Y 的一半。",
+        "en": "Specific heat capacity c depends only on the material, so c_X = c_Y. Heat capacity C = mc, so m_X = 2m_Y implies C_X = 2C_Y. With the same energy Q = CΔT supplied, ΔT is inversely proportional to C, so X has half the temperature rise of Y."
+      }
+    },
+    {
+      "id": "phy_heat01_m04",
+      "difficulty": "MEDIUM",
+      "stem": {
+        "zh": "一個 200 W 的浸沒式電熱器用來加熱 0.8 kg 的油，油的溫度在 3 分鐘內由 25 °C 上升至 50 °C。假設沒有能量散失，這種油的比熱容是多少？",
+        "en": "A 200 W immersion heater is used to heat 0.8 kg of oil. The temperature of the oil rises from 25 °C to 50 °C in 3 minutes. Assuming no energy loss to the surroundings, what is the specific heat capacity of the oil?"
+      },
+      "options": [
+        { "id": "A", "zh": "30 J kg⁻¹ °C⁻¹", "en": "30 J kg⁻¹ °C⁻¹" },
+        { "id": "B", "zh": "900 J kg⁻¹ °C⁻¹", "en": "900 J kg⁻¹ °C⁻¹" },
+        { "id": "C", "zh": "1440 J kg⁻¹ °C⁻¹", "en": "1440 J kg⁻¹ °C⁻¹" },
+        { "id": "D", "zh": "1800 J kg⁻¹ °C⁻¹", "en": "1800 J kg⁻¹ °C⁻¹" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "利用 Pt = mcΔT，其中 t = 3 × 60 = 180 s，ΔT = 50 − 25 = 25 °C。代入得 c = (200 × 180) / (0.8 × 25) = 36 000 / 20 = 1800 J kg⁻¹ °C⁻¹。常見錯誤為忘記將分鐘轉為秒（誤得 30）。",
+        "en": "Using Pt = mcΔT, with t = 3 × 60 = 180 s and ΔT = 50 − 25 = 25 °C, we obtain c = (200 × 180) / (0.8 × 25) = 36 000 / 20 = 1800 J kg⁻¹ °C⁻¹. Forgetting to convert minutes to seconds leads to the distractor 30."
+      }
+    },
+    {
+      "id": "phy_heat01_m05",
+      "difficulty": "MEDIUM",
+      "stem": {
+        "zh": "把一顆 90 °C 的小鐵釘投入一大桶 30 °C 的水中。剛接觸時，關於兩者之間的能量傳遞，以下哪項描述正確？",
+        "en": "A small iron nail at 90 °C is dropped into a large bucket of water at 30 °C. Which of the following descriptions about the energy transfer immediately after contact is correct?"
+      },
+      "options": [
+        { "id": "A", "zh": "淨熱量由鐵釘傳至水，因為鐵釘的溫度高於水", "en": "Net heat flows from the iron nail to the water because the iron nail has a higher temperature than the water" },
+        { "id": "B", "zh": "淨熱量由水傳至鐵釘，因為水的總內能遠大於鐵釘", "en": "Net heat flows from the water to the iron nail because the water has much greater total internal energy than the iron nail" },
+        { "id": "C", "zh": "淨熱量由鐵釘傳至水，因為鐵釘的總內能大於水", "en": "Net heat flows from the iron nail to the water because the iron nail has greater total internal energy than the water" },
+        { "id": "D", "zh": "兩者之間沒有淨熱傳遞，因為水的比熱容遠大於鐵", "en": "There is no net heat transfer between them because water has a much higher specific heat capacity than iron" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "淨熱傳遞的方向只取決於溫度差，必然由高溫物體（90 °C 鐵釘）流向低溫物體（30 °C 水）。即使一大桶水的總內能遠高於小鐵釘，這亦不會改變淨熱流方向。",
+        "en": "The direction of net heat flow depends solely on temperature difference: it always flows from the hotter body (90 °C nail) to the colder body (30 °C water), regardless of the fact that the large bucket of water possesses much more total internal energy."
       }
     },
     {
       "id": "phy_heat01_h01",
       "difficulty": "HARD",
       "stem": {
-        "zh": "下列有關兩個處於熱平衡（thermal equilibrium）物體的敘述，哪些是正確的？\n(1) 它們具有相同的溫度。\n(2) 它們之間沒有淨熱傳遞。\n(3) 它們具有相同的內能。",
-        "en": "Which of the following statements about two objects in thermal equilibrium are correct?\n(1) They have the same temperature.\n(2) There is no net heat flow between them.\n(3) They have the same internal energy."
+        "zh": "一個熱容量為 160 J °C⁻¹ 的銅製量熱器盛有 0.2 kg、20 °C 的水（水的比熱容 = 4200 J kg⁻¹ °C⁻¹）。現將一塊質量為 0.5 kg、130 °C 的熱金屬塊放入水中，最終平衡溫度為 30 °C。假設沒有熱量散失至周圍環境，該金屬塊的比熱容是多少？",
+        "en": "A copper calorimeter of heat capacity 160 J °C⁻¹ contains 0.2 kg of water (specific heat capacity = 4200 J kg⁻¹ °C⁻¹) at 20 °C. A 0.5 kg hot metal block at 130 °C is lowered into the water, and the final equilibrium temperature is 30 °C. Assuming no heat loss to the surroundings, what is the specific heat capacity of the metal block?"
+      },
+      "options": [
+        { "id": "A", "zh": "168 J kg⁻¹ °C⁻¹", "en": "168 J kg⁻¹ °C⁻¹" },
+        { "id": "B", "zh": "200 J kg⁻¹ °C⁻¹", "en": "200 J kg⁻¹ °C⁻¹" },
+        { "id": "C", "zh": "250 J kg⁻¹ °C⁻¹", "en": "250 J kg⁻¹ °C⁻¹" },
+        { "id": "D", "zh": "400 J kg⁻¹ °C⁻¹", "en": "400 J kg⁻¹ °C⁻¹" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "水與量熱器共同吸收的能量 = (m_w c_w + C_cal)ΔT₁ = (0.2 × 4200 + 160)(30 − 20) = (840 + 160) × 10 = 10 000 J。金屬塊放出的能量 = 0.5 × c_m × (130 − 30) = 50 c_m。由此得 c_m = 10 000 / 50 = 200 J kg⁻¹ °C⁻¹。常見錯誤是遺漏量熱器的吸熱（誤得 168）。",
+        "en": "Energy gained by water and calorimeter = (0.2 × 4200 + 160)(30 − 20) = 1000 × 10 = 10 000 J. Energy lost by metal = 0.5 × c_m × (130 − 30) = 50 c_m. Equating them gives c_m = 200 J kg⁻¹ °C⁻¹. Omitting the calorimeter's heat capacity yields the distractor 168."
+      }
+    },
+    {
+      "id": "phy_heat01_h02",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "兩種液體 P（質量 1 kg）與 Q（質量 2 kg）分別以功率為 300 W 及 200 W 的電熱器加熱。假設沒有熱量散失，兩者的溫度－時間關係線圖皆為直線，斜率分別為 0.5 °C s⁻¹ 及 0.25 °C s⁻¹。求 P 與 Q 的比熱容之比（c_P : c_Q）。",
+        "en": "Two liquids P (mass 1 kg) and Q (mass 2 kg) are heated separately by heaters of powers 300 W and 200 W respectively. Assuming no heat loss, their temperature–time graphs are straight lines with slopes 0.5 °C s⁻¹ and 0.25 °C s⁻¹ respectively. What is the ratio of the specific heat capacity of P to that of Q (c_P : c_Q)?"
+      },
+      "options": [
+        { "id": "A", "zh": "2 : 3", "en": "2 : 3" },
+        { "id": "B", "zh": "3 : 4", "en": "3 : 4" },
+        { "id": "C", "zh": "3 : 2", "en": "3 : 2" },
+        { "id": "D", "zh": "3 : 1", "en": "3 : 1" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "溫度－時間線圖的斜率 s = ΔT / Δt = P / (mc)，故 c = P / (ms)。代入數據得 c_P = 300 / (1 × 0.5) = 600 J kg⁻¹ °C⁻¹，c_Q = 200 / (2 × 0.25) = 400 J kg⁻¹ °C⁻¹，因此 c_P : c_Q = 600 : 400 = 3 : 2。",
+        "en": "The slope of a temperature–time graph is s = ΔT / Δt = P / (mc), so c = P / (ms). Thus c_P = 300 / (1 × 0.5) = 600 J kg⁻¹ °C⁻¹ and c_Q = 200 / (2 × 0.25) = 400 J kg⁻¹ °C⁻¹, giving c_P : c_Q = 3 : 2."
+      }
+    },
+    {
+      "id": "phy_heat01_h03",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "關於溫度、熱與內能，以下哪些敘述是正確的？\n(1) 兩個溫度相同的物體必定具有相同的內能。\n(2) 當某物質被加熱且沒有發生狀態轉變時，其分子的平均動能會增加。\n(3) 熱是因溫度差異而由一個物體傳遞至另一個物體的能量。",
+        "en": "Which of the following statements about temperature, heat and internal energy is/are correct?\n(1) Two objects at the same temperature must have the same internal energy.\n(2) When a substance is heated without changing its state, the average kinetic energy of its molecules increases.\n(3) Heat is the energy transferred from one body to another due to a temperature difference."
+      },
+      "options": [
+        { "id": "A", "zh": "只有 (1)", "en": "(1) only" },
+        { "id": "B", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "C", "zh": "只有 (1) 和 (3)", "en": "(1) and (3) only" },
+        { "id": "D", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "(1) 錯誤：內能亦取決於質量、物質種類及物態，同溫物體內能不一定相同。(2) 正確：無物態轉變下加熱會令溫度上升，分子平均動能隨溫度增加。(3) 正確：此為「熱」在物理學中的標準定義。",
+        "en": "(1) is incorrect: internal energy also depends on mass, material, and state. (2) is correct: heating without a change of state raises temperature, increasing average molecular kinetic energy. (3) is correct: this is the standard physical definition of heat."
+      }
+    },
+    {
+      "id": "phy_heat01_h04",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一部即熱式電熱水器的額定功率為 6300 W，效率為 80%。水（比熱容 = 4200 J kg⁻¹ °C⁻¹）以 20 °C 及 0.06 kg s⁻¹ 的穩定流速進入熱水器，流出時的水溫是多少？",
+        "en": "An instantaneous electric water heater has a power rating of 6300 W and an efficiency of 80%. Water (specific heat capacity = 4200 J kg⁻¹ °C⁻¹) enters the heater at 20 °C at a steady flow rate of 0.06 kg s⁻¹. What is the temperature of the water leaving the heater?"
+      },
+      "options": [
+        { "id": "A", "zh": "20 °C", "en": "20 °C" },
+        { "id": "B", "zh": "25 °C", "en": "25 °C" },
+        { "id": "C", "zh": "45 °C", "en": "45 °C" },
+        { "id": "D", "zh": "40 °C", "en": "40 °C" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "有效功率 P_useful = 6300 × 80% = 5040 W。根據 P_useful = (m/t)cΔT，得 5040 = 0.06 × 4200 × ΔT = 252ΔT，故 ΔT = 20 °C。出水溫度 = 20 + 20 = 40 °C。常見失分位是忘記乘以 80% 效率（誤得 45 °C）或忘記加上初溫 20 °C。",
+        "en": "Useful power P_useful = 6300 × 0.80 = 5040 W. From P_useful = (m/t)cΔT, 5040 = 0.06 × 4200 × ΔT = 252ΔT, so ΔT = 20 °C. Final temperature = 20 + 20 = 40 °C. Common traps are ignoring the 80% efficiency (giving 45 °C) or forgetting to add the initial 20 °C."
+      }
+    },
+    {
+      "id": "phy_heat01_h05",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "水具有非常高的比熱容（4200 J kg⁻¹ °C⁻¹）。以下哪些現象或應用主要是由水的高比熱容所解釋？\n(1) 沿海地區的日溫差一般較內陸地區小。\n(2) 水被用作汽車引擎的冷卻劑。\n(3) 天氣炎熱時，出汗有助人體散熱降溫。",
+        "en": "Water has a very high specific heat capacity (4200 J kg⁻¹ °C⁻¹). Which of the following phenomena or applications is/are mainly explained by this property?\n(1) Coastal areas generally have a smaller daily temperature range than inland areas.\n(2) Water is used as a coolant in car engines.\n(3) Sweating helps cool down the human body on a hot day."
       },
       "options": [
         { "id": "A", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" },
@@ -61,27 +289,103 @@
       ],
       "answer": "A",
       "explanation": {
-        "zh": "熱平衡代表兩物體溫度相同，且兩者之間沒有淨熱傳遞；但內能還取決於物體的質量與物質種類，因此內能不一定相同。",
-        "en": "Thermal equilibrium means both objects have the same temperature and zero net heat flow between them. However, internal energy also depends on mass and material, so their internal energies need not be equal."
+        "zh": "(1) 和 (2) 正確：水吸收或放出大量熱量時溫度變化小，故能調節沿海氣候及作為高效冷卻劑。(3) 錯誤：出汗降溫主要是因為汗水蒸發吸收大量「汽化比潛熱」，而非高比熱容，這是 HKDSE 極常見的概念陷阱。",
+        "en": "(1) and (2) are correct: water absorbs or releases a large amount of energy with a small temperature change, moderating coastal climates and serving as an effective coolant. (3) is incorrect: sweating cools the body mainly due to the high specific latent heat of vaporization during evaporation—a classic HKDSE trap."
       }
     },
     {
       "id": "phy_heat01_x01",
       "difficulty": "HELL",
       "stem": {
-        "zh": "在測定水比熱容的實驗中，若學生忘記在停止加熱後繼續攪拌並讀取「最高溫度」，而是立即讀數，且實驗過程中有熱散失至環境。這兩個因素會如何影響所測得的比熱容數值？",
-        "en": "In an experiment to measure the specific heat capacity of water, a student forgets to keep stirring to record the maximum temperature reached after switching off the heater (reading immediately instead), while heat is also lost to the surroundings. How do these two factors affect the measured specific heat capacity?"
+        "zh": "在利用電熱器及焦耳計測定金屬塊比熱容的實驗中，學生利用公式 c = E / [m(T_max − T₀)] 計算結果。以下哪些因素會導致測得的比熱容數值「大於」標準值？\n(1) 加熱過程中，金屬塊有部分能量散失至周圍環境。\n(2) 學生在關掉電熱器的一刻立即讀取最終溫度，未有等待溫度計升至最高讀數。\n(3) 學生在開啟電熱器 10 秒後，才誤將焦耳計啟動記錄能量。",
+        "en": "In an experiment to measure the specific heat capacity of a metal block using an electrical heater and a joulemeter, a student calculates c = E / [m(T_max − T₀)]. Which of the following factors will cause the measured value of c to be LARGER than the standard value?\n(1) Some energy is lost from the metal block to the surroundings during heating.\n(2) The student records the final temperature immediately upon switching off the heater, instead of waiting for the maximum thermometer reading.\n(3) The joulemeter is mistakenly switched on 10 seconds after the heater has started heating the block."
       },
       "options": [
-        { "id": "A", "zh": "兩者皆令測得數值偏高", "en": "Both make the measured value larger than actual" },
-        { "id": "B", "zh": "兩者皆令測得數值偏低", "en": "Both make the measured value smaller than actual" },
-        { "id": "C", "zh": "立即讀數令數值偏高；熱散失令數值偏低", "en": "Immediate reading makes it larger; heat loss makes it smaller" },
-        { "id": "D", "zh": "立即讀數令數值偏低；熱散失令數值偏高", "en": "Immediate reading makes it smaller; heat loss makes it larger" }
+        { "id": "A", "zh": "只有 (1)", "en": "(1) only" },
+        { "id": "B", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" },
+        { "id": "C", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "D", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "分析公式 c = E / (mΔT)：(1) 散熱令相同 E 下實際 ΔT 偏小，分母減小故 c 偏大；(2) 未等熱量均勻傳導至溫度計便讀數，記錄的 ΔT 偏小，故 c 偏大；(3) 焦耳計遲開導致記錄的 E 少於實際供給能量，分子減小故 c 反而「偏小」。",
+        "en": "From c = E / (mΔT): (1) Heat loss reduces ΔT for a given E, making the measured c larger. (2) Reading the temperature too early underestimates ΔT, also making c larger. (3) Starting the joulemeter late underestimates E, which makes the measured c SMALLER."
+      }
+    },
+    {
+      "id": "phy_heat01_x02",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "以功率為 400 W 的浸沒式電熱器加熱 1.0 kg 某液體，在某溫度附近其溫度上升率為 0.16 °C s⁻¹。在該溫度下關掉電熱器後，液體的冷卻率為 0.04 °C s⁻¹。假設在該溫度下加熱與冷卻過程中的散熱率相同，該液體的比熱容是多少？",
+        "en": "A 1.0 kg liquid is heated by a 400 W immersion heater. Near a certain temperature, its temperature rises at a rate of 0.16 °C s⁻¹. When the heater is switched off at that temperature, the liquid cools down at a rate of 0.04 °C s⁻¹. Assuming the rate of heat loss to the surroundings is the same during heating and cooling at that temperature, what is the specific heat capacity of the liquid?"
+      },
+      "options": [
+        { "id": "A", "zh": "1600 J kg⁻¹ °C⁻¹", "en": "1600 J kg⁻¹ °C⁻¹" },
+        { "id": "B", "zh": "2500 J kg⁻¹ °C⁻¹", "en": "2500 J kg⁻¹ °C⁻¹" },
+        { "id": "C", "zh": "3333 J kg⁻¹ °C⁻¹", "en": "3333 J kg⁻¹ °C⁻¹" },
+        { "id": "D", "zh": "2000 J kg⁻¹ °C⁻¹", "en": "2000 J kg⁻¹ °C⁻¹" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "加熱時：P − P_loss = mc(0.16)；冷卻時：P_loss = mc(0.04)。兩式相加消去散熱率 P_loss，得 P = mc(0.16 + 0.04) = 0.20mc。代入 400 = 0.20 × 1.0 × c，解得 c = 2000 J kg⁻¹ °C⁻¹。Lv 5** 常見陷阱為誤把兩斜率相減（得出 3333）或忽略散熱（得出 2500）。",
+        "en": "During heating: P − P_loss = mc(0.16). During cooling: P_loss = mc(0.04). Adding the two equations eliminates P_loss: P = mc(0.16 + 0.04) = 0.20mc. Substituting 400 = 0.20 × 1.0 × c gives c = 2000 J kg⁻¹ °C⁻¹. Subtracting the rates (3333) or ignoring heat loss (2500) are common traps."
+      }
+    },
+    {
+      "id": "phy_heat01_x03",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "某電阻溫度計在 0 °C 時電阻為 100 Ω，在 100 °C 時為 140 Ω。事實上，其電阻 R 與真實攝氏溫度的關係並非線性，在真實溫度為 50 °C 時其電阻為 122 Ω。若學生誤以為電阻在 0 °C 至 100 °C 之間隨溫度線性變化並以此校準，當該溫度計置於真實溫度為 50 °C 的水中時，學生會讀得甚麼溫度？",
+        "en": "A resistance thermometer has a resistance of 100 Ω at 0 °C and 140 Ω at 100 °C. In reality, its resistance varies non-linearly with true Celsius temperature, having a resistance of 122 Ω at a true temperature of 50 °C. If a student assumes a linear variation between 0 °C and 100 °C to calibrate it, what temperature reading will the student obtain in water at a true temperature of 50 °C?"
+      },
+      "options": [
+        { "id": "A", "zh": "45 °C", "en": "45 °C" },
+        { "id": "B", "zh": "50 °C", "en": "50 °C" },
+        { "id": "C", "zh": "55 °C", "en": "55 °C" },
+        { "id": "D", "zh": "61 °C", "en": "61 °C" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "學生按線性假設計算：θ_read = [(R − R₀) / (R₁₀₀ − R₀)] × 100 °C = [(122 − 100) / (140 − 100)] × 100 = (22 / 40) × 100 = 55 °C。即使於兩個定點（0 °C 和 100 °C）準確校準，非線性溫度計在中間溫度仍會出現系統誤差。",
+        "en": "Under the linear assumption, θ_read = [(R − R₀) / (R₁₀₀ − R₀)] × 100 °C = [(122 − 100) / (140 − 100)] × 100 = (22 / 40) × 100 = 55 °C. Even when calibrated accurately at the two fixed points, a non-linear thermometric property produces systematic errors at intermediate temperatures."
+      }
+    },
+    {
+      "id": "phy_heat01_x04",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "一顆質量為 20 g 的鉛彈（比熱容 = 130 J kg⁻¹ °C⁻¹）以 260 m s⁻¹ 的水平速率射入一塊固定木塊並停留在內。若鉛彈原有動能的 60% 轉化為鉛彈自身的內能，且鉛彈沒有熔化，鉛彈的溫度上升了多少？",
+        "en": "A 20 g lead bullet (specific heat capacity = 130 J kg⁻¹ °C⁻¹) travelling horizontally at 260 m s⁻¹ strikes a fixed wooden block and comes to rest inside it. If 60% of the bullet's initial kinetic energy is converted into the internal energy of the bullet itself and it does not melt, what is the temperature rise of the bullet?"
+      },
+      "options": [
+        { "id": "A", "zh": "156 °C", "en": "156 °C" },
+        { "id": "B", "zh": "104 °C", "en": "104 °C" },
+        { "id": "C", "zh": "260 °C", "en": "260 °C" },
+        { "id": "D", "zh": "312 °C", "en": "312 °C" }
       ],
       "answer": "A",
       "explanation": {
-        "zh": "電熱器剛關閉時餘熱仍未完全傳給水，立即讀數會令記錄的 ΔT 偏小；而熱散失至環境亦令水的 ΔT 偏小。由 c = E / (mΔT)，分母 ΔT 偏小會導致計算出的比熱容 c 偏高。",
-        "en": "Reading immediately before residual heat transfers from the heater makes recorded ΔT smaller; heat loss to surroundings also makes ΔT smaller. Since c = E / (mΔT), a smaller ΔT results in an overestimated c in both cases."
+        "zh": "跨課題能量轉換：0.60 × (1/2)mv² = mcΔT。注意質量 m 可在等式兩邊約去（無需代入 20 g），故 ΔT = (0.30 × 260²) / 130 = 0.30 × 260 × 2 = 156 °C。常見錯誤為忘記動能公式中的 1/2（誤得 312 °C）或漏乘 60%（誤得 260 °C）。",
+        "en": "By energy conversion: 0.60 × (1/2)mv² = mcΔT. Notice that mass m cancels out, giving ΔT = (0.30 × 260²) / 130 = 156 °C. Common mistakes include omitting the factor of 1/2 in kinetic energy (312 °C) or ignoring the 60% efficiency (260 °C)."
+      }
+    },
+    {
+      "id": "phy_heat01_x05",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "三種液體 X、Y 及 Z 的初溫分別為 10 °C、40 °C 及 70 °C。它們的質量之比為 m_X : m_Y : m_Z = 3 : 2 : 1，比熱容之比為 c_X : c_Y : c_Z = 2 : 1 : 2。把三種液體在絕熱容器內混合，假設沒有熱量散失、化學反應或狀態轉變，混合後的最終平衡溫度是多少？",
+        "en": "Three liquids X, Y, and Z have initial temperatures of 10 °C, 40 °C, and 70 °C respectively. Their masses are in the ratio m_X : m_Y : m_Z = 3 : 2 : 1, and their specific heat capacities are in the ratio c_X : c_Y : c_Z = 2 : 1 : 2. If all three liquids are mixed in an insulated container with no heat loss, chemical reaction, or change of state, what is the final equilibrium temperature?"
+      },
+      "options": [
+        { "id": "A", "zh": "30 °C", "en": "30 °C" },
+        { "id": "B", "zh": "28 °C", "en": "28 °C" },
+        { "id": "C", "zh": "36 °C", "en": "36 °C" },
+        { "id": "D", "zh": "40 °C", "en": "40 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "先求三者的熱容量之比 C = mc：C_X : C_Y : C_Z = (3×2) : (2×1) : (1×2) = 6 : 2 : 2。根據能量守恆（總熱容量加權平均）：T = (6×10 + 2×40 + 2×70) / (6 + 2 + 2) = 280 / 10 = 28 °C。若誤只按質量加權會得 30 °C，直接取算術平均則會誤得 40 °C。",
+        "en": "First find the ratio of heat capacities C = mc: C_X : C_Y : C_Z = (3×2) : (2×1) : (1×2) = 6 : 2 : 2. By conservation of energy (weighted average by heat capacity): T = (6×10 + 2×40 + 2×70) / (6 + 2 + 2) = 280 / 10 = 28 °C. Weighting only by mass gives 30 °C, while a simple average gives 40 °C."
       }
     }
   ]
