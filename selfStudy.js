@@ -1,7 +1,8 @@
 /**
  * Hoyu Physics / Chemistry Self-Study Module (Phase 1)
- * Step 2: Teacher Management View (meta/selfStudyIndex + Static GitHub sims/ & questionBank/)
- * Step 3 & 4 (Student Notes & Practice Views) will be appended below in next steps.
+ * - Step 2: SelfStudyTeacherView (meta/selfStudyIndex + Static GitHub sims/ & questionBank/)
+ * - Step 3: SelfStudyStudentNotesView (1-read cached index + Bilingual Sim/HTML Notes Viewer)
+ * - Step 4: SelfStudyStudentPracticeView (Placeholder ready -> Full Quiz & Points in Step 4)
  */
 (function () {
   "use strict";
@@ -16,6 +17,52 @@
     HARD: { label: "HARD 進階", cls: "bg-amber-50 text-amber-700 border-amber-200" },
     HELL: { label: "HELL 星級挑戰", cls: "bg-rose-50 text-rose-700 border-rose-200" }
   };
+
+  // =========================================================================
+  // 共用快取與工具層（20 分鐘 sessionStorage + 記憶體雙層快取，對齊 phy_p0_ 前綴）
+  // =========================================================================
+  const INDEX_TTL_MS = 20 * 60 * 1000;
+  let __memIndexCache = null; // { ts, data }
+
+  async function loadSelfStudyIndex(db, force = false, cacheKey = "phy_p0_selfStudyIndex") {
+    if (!force && __memIndexCache && Date.now() - __memIndexCache.ts < INDEX_TTL_MS) {
+      return __memIndexCache.data;
+    }
+    if (!force) {
+      try {
+        const raw = sessionStorage.getItem(cacheKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.data && Date.now() - (parsed.ts || 0) < INDEX_TTL_MS) {
+            __memIndexCache = parsed;
+            return parsed.data;
+          }
+        }
+      } catch (_) {}
+    }
+    if (!db) return { topics: {} };
+    const snap = await db.collection("meta").doc("selfStudyIndex").get();
+    const data = snap.exists ? (snap.data() || { topics: {} }) : { topics: {} };
+    const payload = { ts: Date.now(), data };
+    __memIndexCache = payload;
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify(payload));
+    } catch (_) {}
+    return data;
+  }
+
+  function detectDefaultLang(student) {
+    const raw = String(student?.lang || "").trim().toLowerCase();
+    if (raw === "en" || raw === "eng" || raw.includes("english") || raw.includes("英")) {
+      return "en";
+    }
+    return "zh";
+  }
+
+  function pickBilingual(zhText, enText, lang) {
+    if (lang === "en") return (enText && String(enText).trim()) ? enText : (zhText || "");
+    return (zhText && String(zhText).trim()) ? zhText : (enText || "");
+  }
 
   function getDomainLabel(tid) {
     if (!tid) return "其他／自訂單元";
@@ -89,7 +136,7 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
   }
 
   // =========================================================================
-  // 教師端元件：SelfStudyTeacherView
+  // Step 2 教師端元件：SelfStudyTeacherView
   // =========================================================================
   function SelfStudyTeacherView(props) {
     const db = props?.db || (window.firebase ? window.firebase.firestore() : null);
@@ -102,17 +149,15 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
     const [selectedKey, setSelectedKey] = useState("");
     const [searchText, setSearchText] = useState("");
 
-    // 新增課題彈窗／區塊狀態
-    const [newMode, setNewMode] = useState("syllabus"); // syllabus | custom
+    const [newMode, setNewMode] = useState("syllabus");
     const [pickedSylId, setPickedSylId] = useState("");
     const [customKey, setCustomKey] = useState("");
     const [customZh, setCustomZh] = useState("");
     const [customEn, setCustomEn] = useState("");
 
-    // 預覽與題庫檢測狀態
     const [previewUrl, setPreviewUrl] = useState("");
     const [previewTitle, setPreviewTitle] = useState("");
-    const [bankCheck, setBankCheck] = useState(null); // { status, msg, counts, sampleQuestions }
+    const [bankCheck, setBankCheck] = useState(null);
     const [showBankPreview, setShowBankPreview] = useState(false);
 
     useEffect(() => {
@@ -121,7 +166,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
       (async () => {
         setLoading(true);
         try {
-          // 1. 讀取 syllabus 集合供老師快速選用（僅教師打開本頁時執行）
           const sylSnap = await db.collection("syllabus").get();
           const mergedSyl = {};
           sylSnap.forEach(doc => {
@@ -135,7 +179,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
             }
           });
 
-          // 2. 讀取 meta/selfStudyIndex（全校自習總目錄）
           const idxSnap = await db.collection("meta").doc("selfStudyIndex").get();
           const idxData = idxSnap.exists ? (idxSnap.data() || {}) : {};
           const existingTopics = idxData.topics || {};
@@ -163,7 +206,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
       return () => { cancelled = true; };
     }, [db]);
 
-    // 切換課題時清空題庫測試快取
     useEffect(() => {
       setBankCheck(null);
       setShowBankPreview(false);
@@ -203,7 +245,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
       setSaveMsg("＊尚有未儲存變更");
     };
 
-    // 新增課題至目錄
     const handleAddTopic = () => {
       if (newMode === "syllabus") {
         if (!pickedSylId) return alert("請先選擇 Syllabus 課題編號");
@@ -268,12 +309,11 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
       setSaveMsg("＊已移除課題（請記得按右上角「儲存並發布」）");
     };
 
-    // 管理筆記 / 模擬器列
     const addNoteRow = () => {
       const list = Array.isArray(currentTopic?.notes) ? [...currentTopic.notes] : [];
       list.push({
         id: "n_" + Date.now(),
-        type: "sim", // sim | note
+        type: "sim",
         titleZh: "",
         titleEn: "",
         url: "./sims/"
@@ -294,7 +334,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
       updateCurrentTopic({ notes: list });
     };
 
-    // 測試並統計 GitHub 靜態題庫 JSON（0 Firebase 讀取）
     const handleVerifyQuestionBank = async () => {
       const url = (currentTopic?.questionBankUrl || "").trim();
       if (!url) return alert("請先填寫題庫 JSON 相對路徑（例如 ./questionBank/heat_01_temp_heat.json）");
@@ -324,7 +363,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
           }
         });
 
-        // 同步更新題數統計與雙語名稱（若尚未填寫）
         const patch = { counts };
         if (!currentTopic.titleZh && data.topicName?.zh) patch.titleZh = data.topicName.zh;
         if (!currentTopic.titleEn && data.topicName?.en) patch.titleEn = data.topicName.en;
@@ -348,7 +386,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
       }
     };
 
-    // 儲存整個目錄至 Firestore meta/selfStudyIndex（僅 1 次寫入！）
     const handleSaveIndex = async () => {
       if (!db) return alert("找不到 Firestore 連線");
       setSaving(true);
@@ -360,6 +397,7 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
           topics: topicsObj
         };
         await db.collection("meta").doc("selfStudyIndex").set(payload);
+        __memIndexCache = null;
         try {
           sessionStorage.removeItem("phy_p0_selfStudyIndex");
         } catch (_) {}
@@ -389,7 +427,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
     const sylOptions = Object.keys(syllabusMap).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
     return h("div", { className: "space-y-5" },
-      // 頂部標題與一鍵發布列
       h("div", { className: "bg-white rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-4" },
         h("div", null,
           h("div", { className: "flex items-center gap-2" },
@@ -412,7 +449,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
         )
       ),
 
-      // 新增課題區塊
       h("div", { className: "bg-white rounded-2xl border p-5 space-y-3" },
         h("div", { className: "flex flex-wrap items-center justify-between gap-2" },
           h("div", { className: "font-bold text-sm text-slate-800" }, "➕ 新增自習課題／單元"),
@@ -475,12 +511,10 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
             )
       ),
 
-      // 主工作區：左側課題清單 + 右側詳細設定
       h("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" },
-        // 左欄：已建立的課題清單
         h("div", { className: "lg:col-span-4 bg-white rounded-2xl border p-4 space-y-3" },
           h("div", { className: "flex items-center justify-between" },
-            h("span", { className: "font-bold text-sm text-slate-700" }, `已設定課題（${Object.keys(topicsObj).length}）`),
+            h("span", { className: "font-bold text-sm text-slate-700" }, `已設定課題（${Object.keys(topicsObj).length}）`)
           ),
           h("input", {
             placeholder: "搜尋課題編號或名稱…",
@@ -520,12 +554,10 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
               )
         ),
 
-        // 右欄：選中課題編輯器
         h("div", { className: "lg:col-span-8 space-y-4" },
           !currentTopic
             ? h("div", { className: "bg-white rounded-2xl border p-10 text-center text-slate-400 text-sm" }, "請在左側點選或上方新增一個課題開始設定。")
             : h(React.Fragment, null,
-                // 1. 基本資料卡
                 h("div", { className: "bg-white rounded-2xl border p-5 space-y-4" },
                   h("div", { className: "flex flex-wrap items-center justify-between gap-2 border-b pb-3" },
                     h("div", { className: "flex items-center gap-2" },
@@ -574,7 +606,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
                   )
                 ),
 
-                // 2. HTML 筆記與物理模擬器綁定卡
                 h("div", { className: "bg-white rounded-2xl border p-5 space-y-4" },
                   h("div", { className: "flex flex-wrap items-center justify-between gap-2" },
                     h("div", null,
@@ -645,7 +676,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
                       )
                 ),
 
-                // 3. 雙語題庫 JSON 綁定、驗證與 AI Prompt 生成器
                 h("div", { className: "bg-white rounded-2xl border p-5 space-y-4" },
                   h("div", { className: "flex flex-wrap items-center justify-between gap-2" },
                     h("div", null,
@@ -671,7 +701,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
                     }, "🔍 測試讀取並統計題數")
                   ),
 
-                  // 四個難度題數徽章顯示
                   h("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-2" },
                     DIFFICULTIES.map(d => {
                       const cnt = Number(currentTopic.counts?.[d]) || 0;
@@ -685,7 +714,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
                     })
                   ),
 
-                  // 驗證結果反饋區
                   bankCheck && h("div", {
                     className: "rounded-xl border p-3.5 text-xs space-y-2 " +
                       (bankCheck.status === "ok" ? "bg-emerald-50 border-emerald-200 text-emerald-800"
@@ -733,7 +761,6 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
         )
       ),
 
-      // 內嵌模擬器／HTML 筆記預覽彈窗
       previewUrl && h("div", { className: "fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" },
         h("div", { className: "bg-white rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden shadow-2xl" },
           h("div", { className: "px-4 py-3 border-b flex items-center justify-between bg-slate-50" },
@@ -761,5 +788,280 @@ ${desc ? `- 課程學習要求參考: ${desc}` : ""}
     );
   }
 
+  // =========================================================================
+  // Step 3 學生端元件：SelfStudyStudentNotesView（課題筆記與物理模擬器瀏覽）
+  // =========================================================================
+  function SelfStudyStudentNotesView(props) {
+    const { student, refreshTick, onGoPractice } = props || {};
+    const db = props?.db || (window.firebase ? window.firebase.firestore() : null);
+
+    const [lang, setLang] = useState(() => detectDefaultLang(student));
+    const [loading, setLoading] = useState(true);
+    const [indexData, setIndexData] = useState({ topics: {} });
+    const [domainFilter, setDomainFilter] = useState("ALL");
+    const [search, setSearch] = useState("");
+    const [activeNote, setActiveNote] = useState(null); // { title, url, topicKey }
+
+    useEffect(() => {
+      setLang(detectDefaultLang(student));
+    }, [student?.lang]);
+
+    useEffect(() => {
+      let cancelled = false;
+      (async () => {
+        setLoading(true);
+        try {
+          const force = (refreshTick || 0) > 0;
+          const data = await loadSelfStudyIndex(db, force, "phy_p0_selfStudyIndex");
+          if (!cancelled) setIndexData(data || { topics: {} });
+        } catch (err) {
+          console.warn("讀取自習目錄失敗:", err);
+        } finally {
+          if (!cancelled) setLoading(false);
+        }
+      })();
+      return () => { cancelled = true; };
+    }, [db, refreshTick]);
+
+    const visibleTopics = useMemo(() => {
+      const rawTopics = indexData?.topics || {};
+      return Object.entries(rawTopics)
+        .filter(([, t]) => t && t.enabled !== false)
+        .map(([key, t]) => {
+          const notes = (Array.isArray(t.notes) ? t.notes : []).filter(n => n && n.url && String(n.url).trim() !== "" && String(n.url).trim() !== "./sims/");
+          const totalQ = DIFFICULTIES.reduce((s, d) => s + (Number(t.counts?.[d]) || 0), 0);
+          return {
+            key,
+            ...t,
+            domainLabel: t.domain || getDomainLabel(key),
+            validNotes: notes,
+            totalQ
+          };
+        })
+        .sort((a, b) => {
+          const oa = Number(a.order ?? 999);
+          const ob = Number(b.order ?? 999);
+          if (oa !== ob) return oa - ob;
+          return String(a.key).localeCompare(String(b.key), undefined, { numeric: true });
+        });
+    }, [indexData]);
+
+    const domains = useMemo(() => {
+      const set = new Set();
+      visibleTopics.forEach(t => set.add(t.domainLabel));
+      return Array.from(set);
+    }, [visibleTopics]);
+
+    const filteredTopics = useMemo(() => {
+      return visibleTopics.filter(t => {
+        if (domainFilter !== "ALL" && t.domainLabel !== domainFilter) return false;
+        if (search.trim()) {
+          const q = search.trim().toLowerCase();
+          const matchTopic =
+            t.key.toLowerCase().includes(q) ||
+            String(t.titleZh || "").toLowerCase().includes(q) ||
+            String(t.titleEn || "").toLowerCase().includes(q);
+          const matchNote = t.validNotes.some(n =>
+            String(n.titleZh || "").toLowerCase().includes(q) ||
+            String(n.titleEn || "").toLowerCase().includes(q)
+          );
+          if (!matchTopic && !matchNote) return false;
+        }
+        return true;
+      });
+    }, [visibleTopics, domainFilter, search]);
+
+    if (loading) {
+      return h("div", { className: "bg-white rounded-3xl border p-12 text-center text-slate-400 font-bold" },
+        lang === "en" ? "Loading self-study notes & simulators..." : "正在載入課題筆記與物理模擬器…"
+      );
+    }
+
+    return h("div", { className: "space-y-5" },
+      // 頂部標題與語言切換
+      h("div", { className: "flex flex-wrap items-start justify-between gap-3" },
+        h("div", null,
+          h("h2", { className: "text-2xl font-black text-slate-800" },
+            lang === "en" ? "🔬 Topic Notes & Simulators" : "🔬 課題筆記與物理模擬器"
+          ),
+          h("p", { className: "text-sm text-slate-500 mt-1" },
+            lang === "en"
+              ? "Explore interactive physics simulations and bilingual revision notes at your own pace."
+              : "互動物理模擬器與重點溫習筆記，支援頁內直接操作或全螢幕開啟。"
+          )
+        ),
+        h("div", { className: "flex items-center gap-1 bg-white border rounded-2xl p-1 shadow-sm" },
+          h("button", {
+            type: "button",
+            onClick: () => setLang("zh"),
+            className: "px-3.5 py-1.5 rounded-xl text-xs font-black transition " +
+              (lang === "zh" ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100")
+          }, "繁體中文"),
+          h("button", {
+            type: "button",
+            onClick: () => setLang("en"),
+            className: "px-3.5 py-1.5 rounded-xl text-xs font-black transition " +
+              (lang === "en" ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100")
+          }, "English")
+        )
+      ),
+
+      // 範疇篩選與搜尋列
+      h("div", { className: "bg-white rounded-3xl border p-4 shadow-sm space-y-3" },
+        h("div", { className: "flex flex-wrap gap-2" },
+          h("button", {
+            type: "button",
+            onClick: () => setDomainFilter("ALL"),
+            className: "px-3.5 py-1.5 rounded-full text-xs font-black border transition " +
+              (domainFilter === "ALL" ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100")
+          }, lang === "en" ? "All Topics" : "全部範疇"),
+          domains.map(dom =>
+            h("button", {
+              key: dom,
+              type: "button",
+              onClick: () => setDomainFilter(dom),
+              className: "px-3.5 py-1.5 rounded-full text-xs font-black border transition " +
+                (domainFilter === dom ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100")
+            }, dom)
+          )
+        ),
+        h("input", {
+          value: search,
+          onChange: e => setSearch(e.target.value),
+          placeholder: lang === "en" ? "Search topic code, title or simulator..." : "搜尋課題編號、課題名稱或模擬器關鍵字…",
+          className: "w-full border rounded-2xl px-4 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-300"
+        })
+      ),
+
+      // 課題卡片列表
+      filteredTopics.length === 0
+        ? h("div", { className: "bg-white rounded-3xl border p-12 text-center text-slate-400" },
+            lang === "en" ? "No published notes or simulators found." : "目前尚無已公開的課題筆記或模擬器。"
+          )
+        : h("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" },
+            filteredTopics.map(t => {
+              const displayTitle = pickBilingual(t.titleZh, t.titleEn, lang) || t.key;
+              const subTitle = lang === "en" ? t.titleZh : t.titleEn;
+              return h("div", {
+                key: t.key,
+                className: "bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between space-y-4"
+              },
+                h("div", { className: "space-y-2" },
+                  h("div", { className: "flex items-center justify-between gap-2" },
+                    h("span", { className: "px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-black mono" }, t.key),
+                    h("span", { className: "text-xs font-bold text-slate-400" }, t.domainLabel)
+                  ),
+                  h("div", { className: "text-lg font-black text-slate-800 leading-snug" }, displayTitle),
+                  subTitle && subTitle !== displayTitle && h("div", { className: "text-xs text-slate-400 font-medium" }, subTitle),
+
+                  // 筆記與模擬器清單
+                  t.validNotes.length === 0
+                    ? h("div", { className: "text-xs text-slate-400 bg-slate-50 rounded-2xl p-3.5 text-center mt-2" },
+                        lang === "en" ? "Notes / Simulator coming soon" : "此課題暫未掛載筆記／模擬器"
+                      )
+                    : h("div", { className: "space-y-2 pt-2" },
+                        t.validNotes.map((n, idx) => {
+                          const isSim = (n.type || "sim") === "sim";
+                          const nTitle = pickBilingual(n.titleZh, n.titleEn, lang) || (isSim ? "Physics Simulator" : "Revision Note");
+                          return h("div", {
+                            key: n.id || idx,
+                            className: "rounded-2xl border border-slate-200 bg-slate-50/70 p-3 flex flex-wrap items-center justify-between gap-2"
+                          },
+                            h("div", { className: "flex items-center gap-2 min-w-0 flex-1" },
+                              h("span", {
+                                className: "text-[11px] font-black px-2 py-0.5 rounded-lg shrink-0 " +
+                                  (isSim ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800")
+                              }, isSim ? (lang === "en" ? "⚡ SIM" : "⚡ 模擬器") : (lang === "en" ? "📖 NOTE" : "📖 筆記")),
+                              h("span", { className: "text-sm font-bold text-slate-800 truncate" }, nTitle)
+                            ),
+                            h("div", { className: "flex items-center gap-1.5 shrink-0" },
+                              h("button", {
+                                type: "button",
+                                onClick: () => setActiveNote({ title: nTitle, url: n.url, topicKey: t.key }),
+                                className: "px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-sm"
+                              }, lang === "en" ? "Open" : "頁內開啟"),
+                              h("a", {
+                                href: n.url,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                title: lang === "en" ? "Open in new tab" : "新分頁全螢幕開啟",
+                                className: "px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-black"
+                              }, "↗")
+                            )
+                          );
+                        })
+                      )
+                ),
+
+                // 底部一鍵前往課題操練按鈕
+                t.totalQ > 0 && onGoPractice && h("div", { className: "pt-2 border-t border-slate-100 flex items-center justify-between" },
+                  h("span", { className: "text-xs font-bold text-slate-400" },
+                    lang === "en" ? `${t.totalQ} practice MCQs available` : `已備有 ${t.totalQ} 題雙語練習`
+                  ),
+                  h("button", {
+                    type: "button",
+                    onClick: () => onGoPractice(t.key),
+                    className: "text-xs font-black text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-xl transition"
+                  }, lang === "en" ? "🎯 Practice This Topic →" : "🎯 操練此課題 →")
+                )
+              );
+            })
+          ),
+
+      // 沉浸式模擬器／HTML 筆記頁內檢視彈窗
+      activeNote && h("div", { className: "fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4" },
+        h("div", { className: "bg-white rounded-3xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden shadow-2xl border" },
+          h("div", { className: "px-4 py-3 border-b bg-slate-50 flex flex-wrap items-center justify-between gap-2" },
+            h("div", { className: "flex items-center gap-2 min-w-0" },
+              h("span", { className: "px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-black mono shrink-0" }, activeNote.topicKey),
+              h("span", { className: "font-black text-sm text-slate-800 truncate" }, activeNote.title)
+            ),
+            h("div", { className: "flex items-center gap-2 shrink-0" },
+              onGoPractice && h("button", {
+                type: "button",
+                onClick: () => {
+                  const tk = activeNote.topicKey;
+                  setActiveNote(null);
+                  onGoPractice(tk);
+                },
+                className: "text-xs font-black px-3 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700"
+              }, lang === "en" ? "🎯 Go Practice" : "🎯 做題操練"),
+              h("a", {
+                href: activeNote.url,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                className: "text-xs font-bold px-3 py-1.5 rounded-xl border bg-white text-slate-700 hover:bg-slate-100"
+              }, lang === "en" ? "↗ Fullscreen Tab" : "↗ 全螢幕新分頁"),
+              h("button", {
+                type: "button",
+                onClick: () => setActiveNote(null),
+                className: "text-xs font-black px-3.5 py-1.5 rounded-xl bg-rose-600 text-white hover:bg-rose-700"
+              }, lang === "en" ? "Close ✕" : "關閉 ✕")
+            )
+          ),
+          h("iframe", {
+            src: activeNote.url,
+            title: activeNote.title,
+            allow: "fullscreen",
+            className: "w-full flex-1 border-0 bg-white"
+          })
+        )
+      )
+    );
+  }
+
+  // =========================================================================
+  // Step 4 預留元件（下一步即升級為完整 5 題洗牌抽題 + 跨科積分結算）
+  // =========================================================================
+  function SelfStudyStudentPracticeView(props) {
+    const topicHint = props?.initialTopicKey ? `（已預選課題：${props.initialTopicKey}）` : "";
+    return h("div", { className: "bg-white rounded-3xl border p-12 text-center space-y-2" },
+      h("div", { className: "text-xl font-black text-indigo-700" }, `🎯 課題操練模組已就緒 ${topicHint}`),
+      h("p", { className: "text-sm text-slate-500" }, "Step 3 掛載測試成功！下一步（Step 4）只需更新 selfStudy.js 即可啟用隨機抽 5 題與跨科積分派發。")
+    );
+  }
+
   window.SelfStudyTeacherView = SelfStudyTeacherView;
+  window.SelfStudyStudentNotesView = SelfStudyStudentNotesView;
+  window.SelfStudyStudentPracticeView = SelfStudyStudentPracticeView;
 })();
