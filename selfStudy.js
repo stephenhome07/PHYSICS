@@ -14,7 +14,7 @@
   // 核心獎分與防亂撞門檻設定（老師可隨時微調）
   // =========================================================================
   // 最低答對率門檻：0 = 完成全部題目即獲分；如改為 0.6 = 須答對至少 60%（如 3/5 題）才獲發該次獎分
-  const MIN_PASS_RATIO = 0;
+  const MIN_PASS_RATIO = 0.8;
 
   // 自動偵測物理或化學環境（支援日後零修改複製至 ChemTeacher / ChemStudent）
   const IS_CHEM = /chem/i.test(window.SUBJECT_CODE || "") || /chem/i.test(location.pathname || "") || /chem/i.test(document.title || "");
