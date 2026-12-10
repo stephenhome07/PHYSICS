@@ -2256,7 +2256,7 @@ function RankBoardView({ student, maps, cohortPeers, peerScores }) {
 }
 
 
-function StudentShell({ student, onLogout }) {
+function StudentShell({ student, onLogout, teacherPreview }) {
   const [tab, setTab] = useState("home");
   const [aiSource, setAiSource] = useState("hw");
   const [loading, setLoading] = useState(true);
@@ -2333,6 +2333,11 @@ function StudentShell({ student, onLogout }) {
 
   return (
     <div className="min-h-screen bg-[#f1f5f9]">
+      {teacherPreview && (
+        <div className="bg-amber-500 text-amber-950 text-center text-sm font-black py-2 px-3 sticky top-0 z-50 shadow">
+          老師預覽模式 · 無需 PIN · 正在以「{student.class}-{student.num} {student.name}」檢視學生介面
+        </div>
+      )}
       <header className="bg-[#1e3a8a] text-white shadow-md">
         <div className="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -2340,11 +2345,11 @@ function StudentShell({ student, onLogout }) {
               {(student.name || "?").charAt(0)}
             </div>
             <div>
-              <div className="font-black leading-tight">{student.name}</div>
+              <div className="font-black leading-tight">{student.name}{teacherPreview ? "（預覽）" : ""}</div>
               <div className="text-[11px] text-blue-200">{student.cohort || ""} · {student.class}-{student.num}</div>
             </div>
           </div>
-          <button className="text-sm font-bold text-blue-100 hover:text-white border border-white/20 rounded-lg px-3 py-1.5" onClick={onLogout}>登出</button>
+          <button className="text-sm font-bold text-blue-100 hover:text-white border border-white/20 rounded-lg px-3 py-1.5" onClick={onLogout}>{teacherPreview ? "結束預覽" : "登出"}</button>
         </div>
         <div className="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto">
           {tabs.map(tb => (
@@ -2388,29 +2393,65 @@ function StudentShell({ student, onLogout }) {
 function App() {
   const [student, setStudent] = useState(null);
   const [booting, setBooting] = useState(true);
+  const [teacherPreview, setTeacherPreview] = useState(false);
 
   useEffect(() => {
     (async () => {
-      const sid = sessionStorage.getItem(SS_SID);
-      if (sid) {
-        try {
+      try {
+        const params = new URLSearchParams(location.search || "");
+        const tv = params.get("teacherView") === "1" || params.get("admin") === "1";
+        const qSid = (params.get("sid") || "").trim();
+        if (tv && qSid) {
+          const s = await loadStudent(qSid);
+          if (s) {
+            sessionStorage.setItem(SS_SID, qSid);
+            sessionStorage.setItem(SS_ADMIN, "1");
+            setTeacherPreview(true);
+            setStudent(s);
+          }
+          setBooting(false);
+          return;
+        }
+        const sid = sessionStorage.getItem(SS_SID);
+        const isAdmin = sessionStorage.getItem(SS_ADMIN) === "1";
+        if (sid) {
           const s = await loadStudent(sid);
-          if (s && hasPin(s)) setStudent(s);
-          else sessionStorage.removeItem(SS_SID);
-        } catch (e) {}
-      }
+          if (s && (hasPin(s) || isAdmin)) {
+            setTeacherPreview(isAdmin);
+            setStudent(s);
+          } else {
+            sessionStorage.removeItem(SS_SID);
+            sessionStorage.removeItem(SS_ADMIN);
+          }
+        }
+      } catch (e) {}
       setBooting(false);
     })();
   }, []);
 
   if (booting) return <div className="min-h-screen flex items-center justify-center text-slate-400">啟動中…</div>;
-  if (!student) return <LoginView onLogin={setStudent} />;
+  if (!student) return <LoginView onLogin={(s) => {
+    sessionStorage.removeItem(SS_ADMIN);
+    setTeacherPreview(false);
+    setStudent(s);
+  }} />;
   return (
     <StudentShell
       student={student}
+      teacherPreview={teacherPreview}
       onLogout={() => {
         sessionStorage.removeItem(SS_SID);
+        sessionStorage.removeItem(SS_ADMIN);
+        setTeacherPreview(false);
         setStudent(null);
+        // 清除 URL 參數，避免重新載入又進預覽
+        try {
+          const u = new URL(location.href);
+          u.searchParams.delete("teacherView");
+          u.searchParams.delete("admin");
+          u.searchParams.delete("sid");
+          history.replaceState({}, "", u.pathname + (u.search || ""));
+        } catch (e) {}
       }}
     />
   );
