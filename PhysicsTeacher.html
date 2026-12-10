@@ -1190,6 +1190,12 @@ function Sidebar({ view, setView, cohort, setCohort, cohorts, reload, loading })
         <div className="text-[10px] font-black text-slate-400 uppercase mb-1">排行</div>
         <Item id="ranking" label="群組戰力排行榜" />
       </div>
+
+            <div>
+        <div className="text-[10px] font-black text-indigo-500 uppercase mb-1">自習系統</div>
+        <Item id="selfStudy" label="自習與題庫管理" />
+      </div>
+      
       <div>
         <div className="text-[10px] font-black text-slate-400 uppercase mb-1">日常功課</div>
         <Item id="hwGrade" label="批改與狀態追蹤" />
@@ -7540,10 +7546,7 @@ function ClassRankingView({ activeStudents, currentCohort, homeworkMaps, quizMap
         <div className="text-[10px] font-black text-slate-400 uppercase mb-1">排行</div>
         <Item id="ranking" label="群組戰力排行榜" />
       </div>
-      <div>
-        <div className="text-[10px] font-black text-indigo-500 uppercase mb-1">自習系統</div>
-        <Item id="selfStudy" label="自習與題庫管理" />
-      </div>
+
 
 
       <div className="bg-white rounded-2xl border shadow-sm overflow-hidden">
