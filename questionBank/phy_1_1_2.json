@@ -387,6 +387,387 @@
         "zh": "代入線性公式得 T_Q = [(aT − bT²) / (100a − 10000b)] × 100 = (aT − bT²) / (a − 100b)。計算差值：T_Q − T = [b T (100 − T)] / (a − 100b)。因 X 在 0–100 °C 單調遞增，斜率 a − 200b ≥ 0，故分母 a − 100b > 0；而二次項 T(100 − T) 恆為正（代表曲線向上拱起高於直線弦，故 T_Q > T），並在對稱中點 T = 50 °C 時達到最大值！",
         "en": "Linear calibration gives T_Q = (aT − bT²) / (a − 100b), so T_Q − T = b T(100 − T) / (a − 100b). Since X increases monotonically up to 100 °C, a − 200b ≥ 0 so a − 100b > 0. Because T(100 − T) > 0 on (0, 100) and peaks at T = 50 °C, the discrepancy is maximum at 50 °C with T_Q > 50 °C."
       }
+    },
+        {
+      "id": "phy_112_e06",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "在攝氏溫標上，某天甲地的氣溫為 −15 °C，乙地的氣溫為 −5 °C。下列哪項比較是正確的？",
+        "en": "On the Celsius temperature scale, the air temperature at Place A is −15 °C and at Place B is −5 °C. Which of the following comparisons is correct?"
+      },
+      "options": [
+        { "id": "A", "zh": "甲地比乙地溫暖，兩地溫差為 10 °C", "en": "Place A is warmer than Place B, with a temperature difference of 10 °C" },
+        { "id": "B", "zh": "乙地比甲地溫暖，兩地溫差為 10 °C", "en": "Place B is warmer than Place A, with a temperature difference of 10 °C" },
+        { "id": "C", "zh": "甲地比乙地溫暖，兩地溫差為 20 °C", "en": "Place A is warmer than Place B, with a temperature difference of 20 °C" },
+        { "id": "D", "zh": "乙地比甲地溫暖，兩地溫差為 20 °C", "en": "Place B is warmer than Place A, with a temperature difference of 20 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "在數線上 −5 高於 −15，代表乙地（−5 °C）比甲地（−15 °C）溫暖；兩地溫差為 (−5) − (−15) = 10 °C。",
+        "en": "Since −5 is greater than −15, Place B (−5 °C) is warmer than Place A (−15 °C), and the temperature difference is (−5) − (−15) = 10 °C."
+      }
+    },
+    {
+      "id": "phy_112_e07",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "一支標準攝氏溫度計在 0 °C 刻線與 100 °C 刻線之間的總距離為 20.0 cm。在這支溫度計上，每 1 °C 的刻度間距是多少？",
+        "en": "On a standard Celsius thermometer, the total distance between the 0 °C mark and the 100 °C mark is 20.0 cm. What is the spacing per 1 °C division on this thermometer?"
+      },
+      "options": [
+        { "id": "A", "zh": "0.05 cm", "en": "0.05 cm" },
+        { "id": "B", "zh": "0.10 cm", "en": "0.10 cm" },
+        { "id": "C", "zh": "0.20 cm", "en": "0.20 cm" },
+        { "id": "D", "zh": "2.0 cm", "en": "2.0 cm" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "0 °C 與 100 °C 之間平均分為 100 等格，故每 1 °C 佔 20.0 cm / 100 = 0.20 cm（即 2.0 mm）。",
+        "en": "There are 100 equal divisions between 0 °C and 100 °C, so each 1 °C division has a spacing of 20.0 cm / 100 = 0.20 cm."
+      }
+    },
+    {
+      "id": "phy_112_e08",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "在實驗室校準攝氏溫標的冰點（0 °C）時，通常把純碎冰放在漏斗中，待冰塊表面開始自然熔化並有水滴下時才讀取液面位置。這樣做的主要原因是甚麼？",
+        "en": "When calibrating the ice point (0 °C) in the laboratory, pure crushed ice is placed in a funnel and the meniscus position is marked only when the ice is melting with water dripping down. What is the main reason for this?"
+      },
+      "options": [
+        { "id": "A", "zh": "確保純冰正處於熔解狀態，溫度穩定在 0 °C", "en": "To ensure the pure ice is actively melting so its temperature is steadily at 0 °C" },
+        { "id": "B", "zh": "加快碎冰完全消失的速度以縮短實驗時間", "en": "To speed up the complete disappearance of ice and shorten experiment time" },
+        { "id": "C", "zh": "使漏斗內的氣壓升高至標準大氣壓的兩倍", "en": "To double the air pressure inside the funnel" },
+        { "id": "D", "zh": "將碎冰的溫度進一步冷卻至 −10 °C", "en": "To cool the crushed ice further down to −10 °C" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "未熔解的冰溫度可能低於 0 °C；當見到純冰持續熔化滴水，代表冰與水正處於固液共存的熔解狀態，在標準大氣壓下溫度必定穩定在 0 °C。",
+        "en": "Unmelted ice from a freezer may be colder than 0 °C. Dripping meltwater confirms that the pure ice is actively melting in equilibrium at 0 °C."
+      }
+    },
+    {
+      "id": "phy_112_e09",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "某電子感溫器在 0 °C 時讀數為 0 單位，在 100 °C 時讀數為 250 單位，且讀數與攝氏溫度成正比。當攝氏溫度為 40 °C 時，該感溫器的讀數是多少？",
+        "en": "An electronic sensor gives a reading of 0 units at 0 °C and 250 units at 100 °C, with its reading directly proportional to Celsius temperature. What is the reading at 40 °C?"
+      },
+      "options": [
+        { "id": "A", "zh": "62.5 單位", "en": "62.5 units" },
+        { "id": "B", "zh": "80 單位", "en": "80 units" },
+        { "id": "C", "zh": "125 單位", "en": "125 units" },
+        { "id": "D", "zh": "100 單位", "en": "100 units" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "每 1 °C 對應 250 / 100 = 2.5 單位，因此在 40 °C 時讀數 = 40 × 2.5 = 100 單位。",
+        "en": "Since 100 °C corresponds to 250 units (2.5 units per °C), at 40 °C the reading is 40 × 2.5 = 100 units."
+      }
+    },
+    {
+      "id": "phy_112_e10",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "在標準大氣壓下，有關純水在不同攝氏溫度下的物態描述，下列哪一項是正確的？",
+        "en": "At normal atmospheric pressure, which of the following statements about the physical state of pure water at different Celsius temperatures is correct?"
+      },
+      "options": [
+        { "id": "A", "zh": "在 25 °C 室溫下，純水完全處於沸騰氣態", "en": "At 25 °C, pure water exists entirely as boiling steam" },
+        { "id": "B", "zh": "在 −10 °C 穩態下，純水保持液態而不結冰", "en": "At steady −10 °C, pure water remains liquid without freezing" },
+        { "id": "C", "zh": "在 0 °C 時，固態純冰與液態純水可以熱平衡共存", "en": "At 0 °C, solid pure ice and liquid pure water can coexist in thermal equilibrium" },
+        { "id": "D", "zh": "在 100 °C 時，液態純水開始凝固成冰", "en": "At 100 °C, liquid pure water starts freezing into ice" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "在標準大氣壓下，0 °C 是純水的冰點（熔點／凝固點），固態純冰與液態純水可在 0 °C 下穩定共存；−10 °C 為固態冰，25 °C 為液態水，100 °C 則為沸點（液氣共存）。",
+        "en": "At normal atmospheric pressure, 0 °C is the melting/freezing point where pure ice and liquid water coexist in thermal equilibrium."
+      }
+    },
+    {
+      "id": "phy_112_n06",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "某半導體感溫元件兩端的正向電壓 V 隨攝氏溫度線性減小：在 0 °C 時 V = 680 mV，在 100 °C 時 V = 480 mV。當測得 V = 610 mV 時，對應的攝氏溫度是多少？",
+        "en": "The forward voltage V across a semiconductor temperature sensor decreases linearly with Celsius temperature: V = 680 mV at 0 °C and V = 480 mV at 100 °C. What is the Celsius temperature when V = 610 mV?"
+      },
+      "options": [
+        { "id": "A", "zh": "35 °C", "en": "35 °C" },
+        { "id": "B", "zh": "65 °C", "en": "65 °C" },
+        { "id": "C", "zh": "28 °C", "en": "28 °C" },
+        { "id": "D", "zh": "70 °C", "en": "70 °C" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "即使測溫性質隨溫度減小，攝氏溫標線性公式依然適用：T = [(V_T − V_0) / (V_100 − V_0)] × 100 °C = [(610 − 680) / (480 − 680)] × 100 °C = (−70 / −200) × 100 °C = 35 °C。",
+        "en": "Applying the linear Celsius formula even for a decreasing property: T = [(610 − 680) / (480 − 680)] × 100 °C = (−70 / −200) × 100 °C = 35 °C."
+      }
+    },
+    {
+      "id": "phy_112_n07",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "在實驗室利用沸水蒸汽裝置校準攝氏溫標的上定點（100 °C）時，下列哪些陳述是正確的？\n(1) 應使用純水（蒸餾水）並把玻璃泡置於沸水正上方的水蒸氣中，避免接觸沸水或容器底壁\n(2) 裝置的排氣管必須保持暢通與外界相連，確保內部氣壓等於外界大氣壓強\n(3) 把本生燈火焰調至最大猛烈加熱，可將標準大氣壓下純沸水的溫度推高至 110 °C 以上",
+        "en": "When calibrating the upper fixed point (100 °C) using a steam-point apparatus in the laboratory, which of the following statements are correct?\n(1) Pure (distilled) water should be used with the bulb placed in the steam above the boiling water, avoiding contact with the water or hot vessel walls\n(2) The vent tube must remain open to the atmosphere so internal pressure equals external atmospheric pressure\n(3) Turning the Bunsen flame up to maximum raises the temperature of pure boiling water at normal atmospheric pressure above 110 °C"
+      },
+      "options": [
+        { "id": "A", "zh": "只有 (1) 和 (3)", "en": "(1) and (3) only" },
+        { "id": "B", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "C", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" },
+        { "id": "D", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "(1) 和 (2) 均為標準校準守則。(3) 錯誤：在標準大氣壓下，純水沸騰期間溫度會保持在 100 °C 不變；加大火焰只會加快水沸騰轉化為水蒸氣的速率，並不會令水或蒸汽溫度升破 100 °C。",
+        "en": "(1) and (2) are essential calibration precautions. (3) is wrong: at normal atmospheric pressure, boiling pure water remains at 100 °C; a stronger flame only increases the rate of vaporization, not the boiling temperature."
+      }
+    },
+    {
+      "id": "phy_112_n08",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "某自製水銀溫度計在 0 °C 時液柱長 4.2 cm，在 100 °C 時液柱長 28.2 cm。學生想在玻璃管上「每隔 5 °C」畫一條刻度線，相鄰兩條刻度線之間的距離應為多少 mm？",
+        "en": "A homemade mercury thermometer has a column length of 4.2 cm at 0 °C and 28.2 cm at 100 °C. A student wants to draw scale marks at intervals of 5 °C along the stem. What should be the distance in mm between two adjacent marks?"
+      },
+      "options": [
+        { "id": "A", "zh": "1.2 mm", "en": "1.2 mm" },
+        { "id": "B", "zh": "2.4 mm", "en": "2.4 mm" },
+        { "id": "C", "zh": "16.2 mm", "en": "16.2 mm" },
+        { "id": "D", "zh": "12.0 mm", "en": "12.0 mm" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "0 °C 至 100 °C 的液柱長度差為 28.2 − 4.2 = 24.0 cm = 240 mm。每 1 °C 的間距為 240 mm / 100 = 2.4 mm；因此每隔 5 °C 畫一條線，相鄰兩線間距 = 5 × 2.4 mm = 12.0 mm（注意單位由 cm 轉為 mm）。",
+        "en": "The span from 0 °C to 100 °C is 28.2 − 4.2 = 24.0 cm = 240 mm (2.4 mm per 1 °C). For 5 °C intervals, the spacing between adjacent marks is 5 × 2.4 mm = 12.0 mm."
+      }
+    },
+    {
+      "id": "phy_112_n09",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "一支已按攝氏溫標準確校準的均勻毛細管液體溫度計，在 0 °C 時液柱長度為 6.0 cm。當溫度為 30 °C 時液柱總長為 L_1；當溫度為 60 °C 時液柱總長為 L_2。下列哪條關係式必定正確？",
+        "en": "An accurately calibrated uniform-bore liquid-in-glass thermometer has a column length of 6.0 cm at 0 °C. Its total column length is L_1 at 30 °C and L_2 at 60 °C. Which of the following equations must hold?"
+      },
+      "options": [
+        { "id": "A", "zh": "L_2 = 2 L_1", "en": "L_2 = 2 L_1" },
+        { "id": "B", "zh": "L_2 − 6.0 cm = 2 (L_1 − 6.0 cm)", "en": "L_2 − 6.0 cm = 2 (L_1 − 6.0 cm)" },
+        { "id": "C", "zh": "L_2 + 6.0 cm = 2 L_1", "en": "L_2 + 6.0 cm = 2 L_1" },
+        { "id": "D", "zh": "L_2 / L_1 = (60 + 273) / (30 + 273)", "en": "L_2 / L_1 = (60 + 273) / (30 + 273)" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "與攝氏溫度 T 成正比的是「高於 0 °C 刻線的液柱增長量 (L − 6.0 cm)」，而非總長度 L 本身！因為 60 °C 是 30 °C 的 2 倍，故 (L_2 − 6.0 cm) = 2 (L_1 − 6.0 cm)（展開為 L_2 = 2 L_1 − 6.0 cm，故 A 和 C 均錯）。",
+        "en": "It is the column increase above the 0 °C mark, (L − 6.0 cm), rather than total length L, that is directly proportional to Celsius temperature T. Since 60 °C is twice 30 °C, (L_2 − 6.0 cm) = 2 (L_1 − 6.0 cm)."
+      }
+    },
+    {
+      "id": "phy_112_n10",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "在標準大氣壓下，攝氏溫標的冰點與汽點分別定為 0 °C 和 100 °C。若改以開氏溫標（取 0 °C = 273 K）表示，純水的冰點與汽點分別是多少？兩定點之間的開氏溫差又是多少？",
+        "en": "At normal atmospheric pressure, the ice point and steam point are 0 °C and 100 °C on the Celsius scale. Expressed on the Kelvin scale (take 0 °C = 273 K), what are the ice point, the steam point, and the temperature interval between them?"
+      },
+      "options": [
+        { "id": "A", "zh": "冰點 273 K、汽點 373 K；兩定點溫差為 100 K", "en": "Ice point 273 K, steam point 373 K; interval = 100 K" },
+        { "id": "B", "zh": "冰點 273 K、汽點 373 K；兩定點溫差為 373 K", "en": "Ice point 273 K, steam point 373 K; interval = 373 K" },
+        { "id": "C", "zh": "冰點 0 K、汽點 100 K；兩定點溫差為 100 K", "en": "Ice point 0 K, steam point 100 K; interval = 100 K" },
+        { "id": "D", "zh": "冰點 −273 K、汽點 −173 K；兩定點溫差為 100 K", "en": "Ice point −273 K, steam point −173 K; interval = 100 K" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "冰點 0 °C = 0 + 273 = 273 K；汽點 100 °C = 100 + 273 = 373 K。兩定點之間的溫差 ΔT = 373 K − 273 K = 100 K（與攝氏跨度 100 °C 數值相同）。",
+        "en": "Ice point = 0 + 273 = 273 K; steam point = 100 + 273 = 373 K. The temperature interval between them is 373 K − 273 K = 100 K."
+      }
+    },
+    {
+      "id": "phy_112_h06",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "在同一幅「液柱長度 L（縱軸）對攝氏溫度 T（橫軸）」關係圖上，繪出甲、乙兩支均勻毛細管溫度計的校準直線：\n• 直線甲通過 (0 °C, 8.0 cm) 及 (100 °C, 20.0 cm)\n• 直線乙通過 (0 °C, 2.0 cm) 及 (100 °C, 26.0 cm)\n下列哪項有關這兩支溫度計的描述是正確的？",
+        "en": "On the same graph of column length L (vertical axis) against Celsius temperature T (horizontal axis), the calibration lines of two uniform-bore thermometers A and B are plotted:\n• Line A passes through (0 °C, 8.0 cm) and (100 °C, 20.0 cm)\n• Line B passes through (0 °C, 2.0 cm) and (100 °C, 26.0 cm)\nWhich statement about the two thermometers is correct?"
+      },
+      "options": [
+        { "id": "A", "zh": "兩條直線在 40 °C 處相交，且甲每 1 °C 的刻度間距是乙的 2 倍", "en": "The two lines intersect at 40 °C, and A's division spacing per 1 °C is twice that of B" },
+        { "id": "B", "zh": "兩條直線在 50 °C 處相交，且乙每 1 °C 的刻度間距是甲的 2 倍", "en": "The two lines intersect at 50 °C, and B's division spacing per 1 °C is twice that of A" },
+        { "id": "C", "zh": "兩條直線在 50 °C 處相交，說明兩支溫度計只有在 50 °C 時讀數才準確一致", "en": "The two lines intersect at 50 °C, meaning the two thermometers give the same temperature reading only at 50 °C" },
+        { "id": "D", "zh": "在 0 °C 時甲的液柱是乙的 4 倍長，故在任何正攝氏溫度下甲的液柱都比乙長", "en": "Since A's column is 4 times as long as B's at 0 °C, A's column is longer than B's at all positive Celsius temperatures" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "甲的斜率 = (20.0 − 8.0) / 100 = 0.12 cm/°C（L_甲 = 8.0 + 0.12T）；乙的斜率 = (26.0 − 2.0) / 100 = 0.24 cm/°C（L_乙 = 2.0 + 0.24T），故乙每 1 °C 的刻度間距（靈敏度）是甲的 2 倍。令 8.0 + 0.12T = 2.0 + 0.24T，解得 T = 50 °C（兩者液柱同為 14.0 cm；注意兩支均已準確校準，在任何溫度下溫度讀數都一致，只是 50 °C 時液柱長度剛好相等）。",
+        "en": "Slope of A = 0.12 cm/°C (L_A = 8.0 + 0.12T) and slope of B = 0.24 cm/°C (L_B = 2.0 + 0.24T), so B's spacing per °C is twice A's. Setting 8.0 + 0.12T = 2.0 + 0.24T gives T = 50 °C (both columns are 14.0 cm long; above 50 °C, B's column exceeds A's)."
+      }
+    },
+    {
+      "id": "phy_112_h07",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "1742 年瑞典天文學家攝爾修斯（Anders Celsius）最初設計的溫標與現代相反：他在標準大氣壓下將純沸水汽點定為「0 度」，而將純熔冰冰點定為「100 度」，兩者之間同樣均分為 100 等份（設此歷史溫標單位為 °C_舊）。當現代攝氏溫標為 35 °C 時，對應的歷史溫標讀數是多少？而在哪個現代攝氏溫度下，新舊兩種溫標的數字讀數會完全相等？",
+        "en": "In 1742, Anders Celsius originally proposed an inverted scale: setting the steam point at '0 degrees' and the ice point at '100 degrees' with 100 equal divisions between them (denote this historical unit as °C_old). When the modern Celsius temperature is 35 °C, what is the reading in °C_old, and at what modern Celsius temperature do both scales show the exact same number?"
+      },
+      "options": [
+        { "id": "A", "zh": "65 °C_舊；在 50 °C 時新舊讀數相等", "en": "65 °C_old; both scales read the same at 50 °C" },
+        { "id": "B", "zh": "−35 °C_舊；在 0 °C 時新舊讀數相等", "en": "−35 °C_old; both scales read the same at 0 °C" },
+        { "id": "C", "zh": "65 °C_舊；在 0 °C 時新舊讀數相等", "en": "65 °C_old; both scales read the same at 0 °C" },
+        { "id": "D", "zh": "−65 °C_舊；在 −50 °C 時新舊讀數相等", "en": "−65 °C_old; both scales read the same at −50 °C" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "由線性定點對映：(T_現 − 0) / (100 − 0) = (T_舊 − 100) / (0 − 100)，化簡得 T_舊 = 100 − T_現。當 T_現 = 35 °C 時，T_舊 = 100 − 35 = 65 °C_舊。令 x = 100 − x，解得 x = 50 °C 時新舊讀數同為 50。",
+        "en": "Linear mapping gives (T_mod − 0) / 100 = (T_old − 100) / (−100), so T_old = 100 − T_mod. At T_mod = 35 °C, T_old = 65 °C_old. Setting x = 100 − x gives x = 50 °C."
+      }
+    },
+    {
+      "id": "phy_112_h08",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "某線性溫度計在 0 °C、T °C 及 100 °C 時的測溫性質讀數分別為 X_0、X_T 及 X_100（其中 0 < T < 100，且 X 隨溫度上升而增大）。若已知差值之比 (X_100 − X_T) : (X_T − X_0) = 3 : 2，求未知攝氏溫度 T 的值。",
+        "en": "A linear thermometer records thermometric property values X_0, X_T and X_100 at 0 °C, T °C and 100 °C respectively (with 0 < T < 100 and X increasing with T). Given the ratio (X_100 − X_T) : (X_T − X_0) = 3 : 2, find the Celsius temperature T."
+      },
+      "options": [
+        { "id": "A", "zh": "60 °C", "en": "60 °C" },
+        { "id": "B", "zh": "66.7 °C", "en": "66.7 °C" },
+        { "id": "C", "zh": "33.3 °C", "en": "33.3 °C" },
+        { "id": "D", "zh": "40 °C", "en": "40 °C" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "看清比例次序！(X_100 − X_T) 對應上半段溫差 (100 − T)，而 (X_T − X_0) 對應下半段溫差 (T − 0)。因此 (100 − T) : T = 3 : 2 ⇒ 2(100 − T) = 3T ⇒ 200 = 5T ⇒ T = 40 °C（切勿顛倒比例誤選 60 °C！）。",
+        "en": "Note the order of terms carefully: (X_100 − X_T) is proportional to (100 − T), while (X_T − X_0) is proportional to (T − 0). Thus (100 − T) / T = 3 / 2 ⇒ 200 − 2T = 3T ⇒ T = 40 °C."
+      }
+    },
+    {
+      "id": "phy_112_h09",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一支刻度間距均勻的不準確攝氏溫度計，在真實 0.0 °C 時讀數為 −1.0 °C，在真實 100.0 °C 時讀數為 104.0 °C。當被測液體的真實攝氏溫度為多少時，這支溫度計的讀數會剛好比真實溫度「高出 2.0 °C」？",
+        "en": "A uniformly graduated faulty Celsius thermometer reads −1.0 °C at true 0.0 °C and 104.0 °C at true 100.0 °C. At what true Celsius temperature will the reading of this thermometer be exactly 2.0 °C HIGHER than the true temperature?"
+      },
+      "options": [
+        { "id": "A", "zh": "20.0 °C", "en": "20.0 °C" },
+        { "id": "B", "zh": "40.0 °C", "en": "40.0 °C" },
+        { "id": "C", "zh": "60.0 °C", "en": "60.0 °C" },
+        { "id": "D", "zh": "80.0 °C", "en": "80.0 °C" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "設真實溫度為 T，該溫度計讀數 R = −1.0 + [(104.0 − (−1.0)) / 100] T = −1.0 + 1.05 T。題目要求讀數比真實溫度高出 2.0 °C，即 R − T = +2.0：代入得 (−1.0 + 1.05 T) − T = 2.0 ⇒ 0.05 T = 3.0 ⇒ T = 60.0 °C（此時讀數為 62.0 °C）。",
+        "en": "At true temperature T, reading R = −1.0 + [(104.0 − (−1.0)) / 100] T = −1.0 + 1.05 T. Requiring R − T = +2.0 gives −1.0 + 0.05 T = 2.0 ⇒ 0.05 T = 3.0 ⇒ T = 60.0 °C (where R = 62.0 °C)."
+      }
+    },
+    {
+      "id": "phy_112_h10",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "比較攝氏溫標（°C）與開氏溫標（K），下列哪些陳述是正確的？\n(1) 兩個溫標的「每 1 度間距大小」完全相同，即物體升溫 1 °C 等同升溫 1 K\n(2) 攝氏溫標的零點（0 °C）是人為選定的相對零點，可出現負數溫度；開氏溫標的零點（0 K）是分子熱運動的最低極限，不存在負開氏溫度\n(3) 將一杯水由 20 °C 加熱至 80 °C，其攝氏讀數變為 4 倍，故其開氏溫度亦變為 4 倍",
+        "en": "Comparing the Celsius scale (°C) and the Kelvin scale (K), which of the following statements are correct?\n(1) The size of one unit interval is identical on both scales, i.e. a temperature rise of 1 °C equals a rise of 1 K\n(2) 0 °C is an arbitrarily chosen zero allowing negative Celsius values, whereas 0 K is absolute zero with no negative Kelvin temperatures\n(3) Heating water from 20 °C to 80 °C quadruples its Celsius reading, so its Kelvin temperature is also quadrupled"
+      },
+      "options": [
+        { "id": "A", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" },
+        { "id": "B", "zh": "只有 (1) 和 (3)", "en": "(1) and (3) only" },
+        { "id": "C", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "D", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "(1) 和 (2) 正確。(3) 錯誤：20 °C = 293 K，80 °C = 353 K，開氏溫度只變為 353 / 293 ≈ 1.20 倍，遠非 4 倍。",
+        "en": "(1) and (2) are correct. (3) is wrong: 20 °C = 293 K and 80 °C = 353 K, so the Kelvin temperature increases by a factor of only 353 / 293 ≈ 1.20, not 4."
+      }
+    },
+    {
+      "id": "phy_112_x06",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "標準大氣壓相當於 760 mmHg，此時純水沸點為 100.0 °C。已知在標準大氣壓附近，外界氣壓每下降 27 mmHg，純水沸點便下降 1.0 °C（冰點變化極微可忽略，仍視為 0.0 °C）。某天颱風迫近，實驗室氣壓跌至 706 mmHg；學生未查閱氣壓計，仍把當天純沸水蒸汽處的液面標記為「100.0 °C」，並與準確的「0.0 °C」刻線間距均分為 100 等格。其後在晴天標準大氣壓下，把這支溫度計放入真實溫度為 73.5 °C 的熱水中，它的讀數是多少？",
+        "en": "Normal atmospheric pressure is 760 mmHg, at which pure water boils at 100.0 °C. Near this pressure, every 27 mmHg drop in pressure lowers water's boiling point by 1.0 °C (ice point remains 0.0 °C). On an approaching typhoon day when lab pressure drops to 706 mmHg, a student marks the steam level as '100.0 °C' without checking the barometer, dividing the span from accurate '0.0 °C' into 100 equal parts. Later, when measuring hot water at a true temperature of 73.5 °C, what does this thermometer read?"
+      },
+      "options": [
+        { "id": "A", "zh": "72.0 °C", "en": "72.0 °C" },
+        { "id": "B", "zh": "75.0 °C", "en": "75.0 °C" },
+        { "id": "C", "zh": "75.5 °C", "en": "75.5 °C" },
+        { "id": "D", "zh": "71.5 °C", "en": "71.5 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "校準當天氣壓下降了 760 − 706 = 54 mmHg，純水沸點下降 54 / 27 = 2.0 °C，即真實 98.0 °C 被誤標為「100.0」刻線。因此讀數 R 與真實溫度 T 的關係為 R = (T / 98.0) × 100。代入 T = 73.5 °C，得 R = (73.5 / 98.0) × 100 = 0.75 × 100 = 75.0 °C。",
+        "en": "Pressure dropped by 760 − 706 = 54 mmHg, lowering the boiling point by 54 / 27 = 2.0 °C to 98.0 °C. Thus true 98.0 °C was marked as 100.0. At true 73.5 °C, reading R = (73.5 / 98.0) × 100 = 0.75 × 100 = 75.0 °C."
+      }
+    },
+    {
+      "id": "phy_112_x07",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "設標準理想氣體攝氏溫度為 T（單位：°C）。甲、乙兩支自製經驗溫度計均在標準 T = 0 °C 及 T = 100 °C 準確校準為 0 與 100，並各自按測溫性質線性均分 100 格：\n• 甲的測溫性質 P 與 T 的關係為 P = P_0 + k T²（k > 0，在 T ≥ 0 °C 單調遞增）\n• 乙的測溫性質 Q 與 T 的關係為 Q = Q_0 + m √T（m > 0，在 T ≥ 0 °C 單調遞增）\n當把甲和乙同時浸入真實標準溫度 T = 25.0 °C 的恆溫水浴達熱平衡時，甲的讀數 T_甲 與乙的讀數 T_乙 分別是多少？",
+        "en": "Let T (in °C) be the standard Celsius temperature. Two empirical thermometers A and B are both accurately calibrated at T = 0 °C and T = 100 °C as 0 and 100 with 100 linear divisions:\n• A's property varies as P = P_0 + k T² (k > 0, T ≥ 0 °C)\n• B's property varies as Q = Q_0 + m √T (m > 0, T ≥ 0 °C)\nWhen both are placed in the same water bath at true standard temperature T = 25.0 °C, what are their readings T_A and T_B?"
+      },
+      "options": [
+        { "id": "A", "zh": "T_甲 = 25.0 °C；T_乙 = 25.0 °C", "en": "T_A = 25.0 °C; T_B = 25.0 °C" },
+        { "id": "B", "zh": "T_甲 = 12.5 °C；T_乙 = 50.0 °C", "en": "T_A = 12.5 °C; T_B = 50.0 °C" },
+        { "id": "C", "zh": "T_甲 = 50.0 °C；T_乙 = 6.25 °C", "en": "T_A = 50.0 °C; T_B = 6.25 °C" },
+        { "id": "D", "zh": "T_甲 = 6.25 °C；T_乙 = 50.0 °C", "en": "T_A = 6.25 °C; T_B = 50.0 °C" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "直接套用經驗攝氏溫標定義式：T_甲 = [(P(25) − P(0)) / (P(100) − P(0))] × 100 = [k(25)² / k(100)²] × 100 = (625 / 10000) × 100 = 6.25 °C；T_乙 = [(Q(25) − Q(0)) / (Q(100) − Q(0))] × 100 = [(m√25) / (m√100)] × 100 = (5 / 10) × 100 = 50.0 °C。此例清楚說明非線性測溫物質即使兩定點準確，中間讀數仍會因非線性而大幅偏離！",
+        "en": "By the empirical scale definition: T_A = [k(25)² / k(100)²] × 100 = (625 / 10000) × 100 = 6.25 °C, while T_B = [(m√25) / (m√100)] × 100 = (5 / 10) × 100 = 50.0 °C."
+      }
+    },
+    {
+      "id": "phy_112_x08",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "一支空白水銀溫度計的毛細管由上下兩段粗幼不同的均勻圓管接合而成：學生在純熔冰（0.0 °C）標出下定點，在純沸水蒸汽（100.0 °C）標出上定點，兩定點總距離為 20.0 cm。已知由 0.0 °C 刻線往上首 12.0 cm 為較幼管段（橫截面積為 A），緊接其上至 100.0 °C 刻線的 8.0 cm 為較粗管段（橫截面積為 2A）。學生不知內徑有變，仍把 20.0 cm 總長平均劃分為 100 等格建立攝氏刻度。當真實溫度為 50.0 °C 時（假設水銀體積隨真實溫度線性膨脹，忽略玻璃膨脹），這支溫度計的讀數是多少？",
+        "en": "An unmarked mercury thermometer has a two-section bore between its experimentally marked 0.0 °C and 100.0 °C lines (total distance = 20.0 cm): the lower 12.0 cm has cross-sectional area A, while the upper 8.0 cm up to the 100.0 °C mark has cross-sectional area 2A. Unaware of the step change in bore, a student divides the 20.0 cm length evenly into 100 divisions. Assuming mercury volume expands linearly with true temperature, what does this thermometer read at a true temperature of 50.0 °C?"
+      },
+      "options": [
+        { "id": "A", "zh": "55.0 °C", "en": "55.0 °C" },
+        { "id": "B", "zh": "60.0 °C", "en": "60.0 °C" },
+        { "id": "C", "zh": "65.0 °C", "en": "65.0 °C" },
+        { "id": "D", "zh": "70.0 °C", "en": "70.0 °C" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "先算 0 °C 至 100 °C 之間毛細管容納的總膨脹體積：V_總 = (12.0 cm)(A) + (8.0 cm)(2A) = 12.0 A + 16.0 A = 28.0 A（單位：cm·A）。當真實溫度為 50.0 °C 時，水銀膨脹體積剛好為一半，即 14.0 A。其中首 12.0 A 完全填滿下方 12.0 cm 較幼管段；餘下的 14.0 A − 12.0 A = 2.0 A 進入上方較粗管段（截面積 2A），再上升 (2.0 A) / (2A) = 1.0 cm。故液面距離 0 °C 刻線共 12.0 + 1.0 = 13.0 cm，在 20.0 cm 均分 100 格的刻度上讀數為 (13.0 / 20.0) × 100 = 65.0 °C！",
+        "en": "Total expansion volume from 0 °C to 100 °C is V_tot = 12.0(A) + 8.0(2A) = 28.0 A. At true 50.0 °C, mercury expands by half this volume: 14.0 A. Filling the entire lower 12.0 cm takes 12.0 A, leaving 2.0 A to enter the upper 2A section and rise by 2.0A / 2A = 1.0 cm. Total height = 12.0 + 1.0 = 13.0 cm out of 20.0 cm, giving a reading of (13.0 / 20.0) × 100 = 65.0 °C."
+      }
+    },
+    {
+      "id": "phy_112_x09",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "將某金屬塊由正攝氏初溫 T_1 加熱至末溫 T_2。已知末態攝氏溫度讀數是初態攝氏溫度讀數的 5 倍（即 T_2 = 5 T_1），而末態開氏溫度則是初態開氏溫度的 2 倍。取 0 °C = 273 K，求金屬塊的初溫 T_1 及加熱過程中的溫升 ΔT。",
+        "en": "A metal block is heated from a positive initial Celsius temperature T_1 to a final Celsius temperature T_2. Its final Celsius reading is 5 times its initial Celsius reading (T_2 = 5 T_1), while its final Kelvin temperature is 2 times its initial Kelvin temperature. Taking 0 °C = 273 K, find T_1 and the temperature rise ΔT."
+      },
+      "options": [
+        { "id": "A", "zh": "T_1 = 91 °C；ΔT = 364 °C", "en": "T_1 = 91 °C; ΔT = 364 °C" },
+        { "id": "B", "zh": "T_1 = 91 °C；ΔT = 455 °C", "en": "T_1 = 91 °C; ΔT = 455 °C" },
+        { "id": "C", "zh": "T_1 = 68.3 °C；ΔT = 273 °C", "en": "T_1 = 68.3 °C; ΔT = 273 °C" },
+        { "id": "D", "zh": "T_1 = 54.6 °C；ΔT = 218.4 °C", "en": "T_1 = 54.6 °C; ΔT = 218.4 °C" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "依題意列開氏溫度倍數方程：(5 T_1 + 273) = 2 (T_1 + 273) ⇒ 5 T_1 + 273 = 2 T_1 + 546 ⇒ 3 T_1 = 273 ⇒ T_1 = 91 °C。末溫 T_2 = 5 × 91 = 455 °C（注意題目問的是溫升 ΔT 而非末溫 T_2！），故溫升 ΔT = T_2 − T_1 = 455 − 91 = 364 °C。",
+        "en": "Setting up the Kelvin relation: 5 T_1 + 273 = 2 (T_1 + 273) ⇒ 3 T_1 = 273 ⇒ T_1 = 91 °C, and T_2 = 455 °C. Watch carefully that the question asks for temperature rise ΔT = T_2 − T_1 = 455 − 91 = 364 °C."
+      }
+    },
+    {
+      "id": "phy_112_x10",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "現有甲、乙兩支刻度間距均勻但校準失誤的水銀溫度計。當同時浸入純熔冰（真實 0.0 °C）時，甲讀得 +4.0 °C，乙讀得 −5.0 °C；當同時浸入某杯恆溫溫水時，甲和乙的讀數剛好同為 28.0 °C；當同時置於標準大氣壓下純沸水蒸汽（真實 100.0 °C）中時，甲讀得 84.0 °C。求此時乙在純沸水蒸汽中的讀數。",
+        "en": "Two uniformly graduated faulty mercury thermometers A and B are tested together: in pure melting ice (true 0.0 °C), A reads +4.0 °C and B reads −5.0 °C; in a certain warm water bath, both A and B read 28.0 °C; in steam over pure boiling water (true 100.0 °C), A reads 84.0 °C. What does B read in the steam?"
+      },
+      "options": [
+        { "id": "A", "zh": "95.0 °C", "en": "95.0 °C" },
+        { "id": "B", "zh": "105.0 °C", "en": "105.0 °C" },
+        { "id": "C", "zh": "112.9 °C", "en": "112.9 °C" },
+        { "id": "D", "zh": "75.0 °C", "en": "75.0 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "第一步先由甲求出溫水佔總定點跨度的比例：(28.0 − 4.0) / (84.0 − 4.0) = 24.0 / 80.0 = 0.30（即該杯溫水真實溫度為 30.0 °C）。第二步對乙套用相同比例：[28.0 − (−5.0)] / [R_乙(100) − (−5.0)] = 0.30 ⇒ 33.0 / [R_乙(100) + 5.0] = 0.30 ⇒ R_乙(100) + 5.0 = 110.0 ⇒ R_乙(100) = 105.0 °C。",
+        "en": "From A, the fractional position of the warm bath between 0 °C and 100 °C is (28.0 − 4.0) / (84.0 − 4.0) = 24.0 / 80.0 = 0.30 (true bath temperature = 30.0 °C). Applying the same fraction to B: [28.0 − (−5.0)] / [R_B(100) − (−5.0)] = 0.30 ⇒ 33.0 / [R_B(100) + 5.0] = 0.30 ⇒ R_B(100) + 5.0 = 110.0 ⇒ R_B(100) = 105.0 °C."
+      }
     }
+
   ]
 }
