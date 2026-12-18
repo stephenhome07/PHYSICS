@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Physics Student · Firebase</title>
+<title>Physics Student  V2.01</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
@@ -2164,49 +2164,106 @@ function PastpaperStudentView({ student, maps, scores, setScores, onGoAi }) {
 
 
 
-function collectTopicStatsFromPapers(items) {
-  // items: [{ map, rec, label }]
-  const topicBag = {};
-  items.forEach(({ map, rec }) => {
+function collectTopicStatsFromPapers(items, groupByQuestion = false) {
+  // items: [{ id, title, map, rec }]
+  const bag = {};
+  const multiPaper = (items || []).length > 1;
+
+  (items || []).forEach(({ id: paperId, title: paperTitle, map, rec }) => {
     if (!map?.questions) return;
     const rawRec = rec || {};
+    const isPerfectHw = rawRec.remakeStatus === "PERFECT";
     // 功課成績多在 rec.scores；考試／小測／PP 多為扁平
     const body = (rawRec.scores && typeof rawRec.scores === "object")
       ? { ...rawRec, ...rawRec.scores }
       : rawRec;
-    map.questions.forEach(q => {
-      const tid = q.topicId || "（無）";
+
+    map.questions.forEach((q, qIdx) => {
+      const realTid = String(q.topicId || "").trim();
+      const sylObj = realTid && typeof SYLLABUS_TOPICS === "object" ? SYLLABUS_TOPICS[realTid] : null;
+      const sylName = typeof sylObj === "object" && sylObj ? (sylObj.topic || sylObj.name || "") : (typeof sylObj === "string" ? sylObj : "");
+      const qDesc = String(q.topicDesc || "").trim();
+      const qMax = Number(q.max) || 1;
+
       const raw = body[q.id];
-      if (raw === undefined || raw === null || String(raw).trim() === "") return;
-      const sc = quizQuestionScore(q, raw);
-      if (sc == null) return;
-      if (!topicBag[tid]) {
-        topicBag[tid] = { tid, label: q.topicDesc || tid, score: 0, max: 0, weakQs: [] };
+      const hasRaw = !(raw === undefined || raw === null || String(raw).trim() === "");
+      let sc = null;
+      if (hasRaw) {
+        sc = quizQuestionScore(q, raw);
+      } else if (isPerfectHw) {
+        sc = qMax; // 功課標記為 PERFECT 但未逐題入分時，視為滿分 100%
       }
-      topicBag[tid].score += sc;
-      topicBag[tid].max += q.max || 1;
-      if (sc < (q.max || 1)) {
-        topicBag[tid].weakQs.push({
-          id: q.id,
-          desc: q.topicDesc || "",
-          score: sc,
-          max: q.max || 1
-        });
+
+      // 決定分組鍵：逐題模式每題獨立一行；歸納模式亦按「課題編號 + 考點描述」細分，絕不胡亂覆蓋不同考點
+      const key = groupByQuestion
+        ? `q::${paperId || ""}::${q.id || qIdx}`
+        : (realTid ? `t::${realTid}::${qDesc || sylName || q.id}` : ` custom::${qDesc || `${paperId}_${q.id}`}`);
+
+      if (!bag[key]) {
+        const displayLabel = groupByQuestion
+          ? (qDesc || sylName || `題目 ${q.id}`)
+          : (qDesc || sylName || realTid || `題目 ${q.id}`);
+        bag[key] = {
+          key,
+          tid: realTid || "未分類",
+          realTopicId: realTid,
+          sylName,
+          label: displayLabel,
+          score: 0,
+          max: 0,
+          answeredCount: 0,
+          allQs: [],
+          weakQs: []
+        };
       }
-      if (q.topicDesc) topicBag[tid].label = q.topicDesc;
+
+      const qLabel = multiPaper ? `${paperId || paperTitle}:${q.id}` : String(q.id);
+      const entry = bag[key];
+      entry.allQs.push({
+        id: qLabel,
+        rawId: q.id,
+        desc: qDesc || sylName || "",
+        score: sc,
+        max: qMax,
+        answered: sc != null
+      });
+
+      if (sc != null) {
+        entry.answeredCount += 1;
+        entry.score += sc;
+        entry.max += qMax;
+        if (sc < qMax) {
+          entry.weakQs.push({
+            id: qLabel,
+            desc: qDesc || sylName || "",
+            score: sc,
+            max: qMax
+          });
+        }
+      }
     });
   });
-  return Object.values(topicBag).map(t => ({
+
+  return Object.values(bag).map(t => ({
     ...t,
-    pct: t.max > 0 ? Math.round((t.score / t.max) * 100) : null
-  })).sort((a, b) => String(a.tid).localeCompare(String(b.tid), undefined, { numeric: true }));
+    unanswered: t.answeredCount === 0,
+    pct: t.answeredCount > 0 && t.max > 0 ? Math.round((t.score / t.max) * 100) : null
+  })).sort((a, b) => {
+    if (groupByQuestion) return 0; // 逐題模式維持試卷原題號順序
+    return String(a.tid).localeCompare(String(b.tid), undefined, { numeric: true }) ||
+      String(a.label).localeCompare(String(b.label), undefined, { numeric: true });
+  });
 }
 
 function AiReviewView({ student, maps, scores, initialSource }) {
   const cohort = student.cohort || "";
+  const isChemEnv = (typeof SUBJECT_CODE !== "undefined" && /chem/i.test(SUBJECT_CODE)) || /chem/i.test(document.title || "");
+  const subjectNameZh = isChemEnv ? "化學" : "物理";
+
   const [source, setSource] = useState(initialSource || "hw"); // hw | quiz | exam | pp
   const [selectedIds, setSelectedIds] = useState([]);
-  const [selectedTopics, setSelectedTopics] = useState([]);
+  const [selectedTopics, setSelectedTopics] = useState([]); // stores item.key
+  const [displayMode, setDisplayMode] = useState("auto"); // auto | question | topic
   const [lang, setLang] = useState("繁體中文");
   const [mc, setMc] = useState(10);
   const [lq, setLq] = useState(0);
@@ -2227,8 +2284,9 @@ function AiReviewView({ student, maps, scores, initialSource }) {
     if (source === "hw") {
       Object.entries(maps.homework || {}).forEach(([id, m]) => {
         if (!homeworkVisibleForStudent(m, id, cohort, scores.homeworks)) return;
-        const sc = scoreOfRec(m, scores.homeworks?.[id]);
-        rows.push({ id, title: m.title || id, map: m, rec: scores.homeworks?.[id] || {}, sc, kind: "功課" });
+        const rec = scores.homeworks?.[id] || {};
+        const sc = scoreOfRec(m, rec);
+        rows.push({ id, title: m.title || id, map: m, rec, sc, kind: "功課" });
       });
     } else if (source === "quiz") {
       Object.entries(maps.quiz || {}).forEach(([id, m]) => {
@@ -2253,57 +2311,81 @@ function AiReviewView({ student, maps, scores, initialSource }) {
     return rows;
   }, [source, maps, scores, cohort]);
 
+  const chosenPapers = useMemo(
+    () => sourceItems.filter(r => selectedIds.includes(r.id)),
+    [sourceItems, selectedIds]
+  );
+
+  const totalQuestionCount = useMemo(
+    () => chosenPapers.reduce((sum, r) => sum + ((r.map?.questions || []).length), 0),
+    [chosenPapers]
+  );
+
+  // 20 題或以下（例如 4–5 題的小測／功課）預設逐題獨立顯示，確保 100% 同學也能看到每一題
+  const useQuestionMode = displayMode === "question" || (displayMode === "auto" && totalQuestionCount > 0 && totalQuestionCount <= 20);
+
   const topicPool = useMemo(() => {
-    const chosen = sourceItems.filter(r => selectedIds.includes(r.id));
-    return collectTopicStatsFromPapers(chosen.map(r => ({ map: r.map, rec: r.rec })));
-  }, [sourceItems, selectedIds]);
+    return collectTopicStatsFromPapers(
+      chosenPapers.map(r => ({ id: r.id, title: r.title, map: r.map, rec: r.rec })),
+      useQuestionMode
+    );
+  }, [chosenPapers, useQuestionMode]);
 
-  const weakTopics = topicPool.filter(t => t.pct == null || t.pct < 60);
-  const strongTopics = topicPool.filter(t => t.pct != null && t.pct >= 60);
+  const weakTopics = useMemo(() => topicPool.filter(t => !t.unanswered && t.pct != null && t.pct < 60), [topicPool]);
+  const strongTopics = useMemo(() => topicPool.filter(t => !t.unanswered && t.pct != null && t.pct >= 60), [topicPool]);
+  const ungradedTopics = useMemo(() => topicPool.filter(t => t.unanswered), [topicPool]);
 
-  // 選卷後：弱項預選
+  // 選卷或切換模式後：預設自動勾選 < 60% 弱項
   useEffect(() => {
-    setSelectedTopics(weakTopics.map(t => t.tid));
-  }, [selectedIds.join("|"), source, weakTopics.map(t => t.tid).join("|")]);
+    setSelectedTopics(weakTopics.map(t => t.key));
+  }, [selectedIds.join("|"), source, useQuestionMode, weakTopics.map(t => t.key).join("|")]);
 
   const toggleId = (id) => setSelectedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
-  const toggleTopic = (tid) => setSelectedTopics(prev => prev.includes(tid) ? prev.filter(x => x !== tid) : [...prev, tid]);
+  const toggleTopic = (key) => setSelectedTopics(prev => prev.includes(key) ? prev.filter(x => x !== key) : [...prev, key]);
+
+  const selectedTopicObjs = useMemo(
+    () => topicPool.filter(t => selectedTopics.includes(t.key)),
+    [topicPool, selectedTopics]
+  );
 
   const buildPrompt = () => {
-    const picked = topicPool.filter(t => selectedTopics.includes(t.tid));
+    const picked = selectedTopicObjs;
     const studentName = student.name || "同學";
     const srcLabel = { hw: "功課", quiz: "小測", exam: "考試", pp: "歷屆試題" }[source] || source;
-    const paperLines = sourceItems.filter(r => selectedIds.includes(r.id)).map(r => {
+    const paperLines = chosenPapers.map(r => {
       const score = r.weighted != null
         ? `加權 ${r.weighted.toFixed(1)}/100`
-        : (r.sc ? `${Math.round(r.sc.earned)}/${Math.round(r.sc.max)}（${Math.round(r.sc.pct * 100)}%）` : "無分");
+        : (r.sc ? `${Math.round(r.sc.earned)}/${Math.round(r.sc.max)}（${Math.round(r.sc.pct * 100)}%）` : (r.rec?.remakeStatus === "PERFECT" ? "完美 (100%)" : "無分"));
       return `- ${r.title}（${r.id}）：${score}`;
     }).join("\n");
 
-    const weakLines = picked.length
+    const focusLines = picked.length
       ? picked.map(t => {
-          const qs = (t.weakQs || []).slice(0, 6).map(q =>
-            `    · ${q.id}: ${q.desc || "概念不穩"}（${q.score}/${q.max}）`
+          const tag = t.unanswered ? "未入分／自選溫習" : (t.pct < 60 ? `弱項掌握度 ${t.pct}%` : `自選進階鞏固（掌握度 ${t.pct}%）`);
+          const qDetails = (t.weakQs.length ? t.weakQs : t.allQs).slice(0, 8).map(q =>
+            `    · ${q.id}: ${q.desc || t.label}（${q.score != null ? `${q.score}/${q.max}` : `滿分 ${q.max}`}）`
           ).join("\n");
-          return `- [${t.tid}] ${t.label}｜掌握度 ${t.pct != null ? t.pct + "%" : "—"}\n${qs || "    · （綜合薄弱）"}`;
+          return `- [${t.realTopicId || "課題"}] ${t.label}｜${tag}\n${qDetails}`;
         }).join("\n")
-      : "- （尚未指定弱項：請按已選範圍出由淺入深鞏固練習）";
+      : "- （尚未指定單一細項：請按已選範圍出由淺入深的鞏固練習）";
 
-    const syllabus = getSyllabusTableText(picked.map(t => t.tid));
+    const realTopicIds = picked.map(t => t.realTopicId).filter(Boolean);
+    const syllabus = getSyllabusTableText(realTopicIds);
     const topicObjs = picked.map(t => ({
-      id: t.tid,
-      detail: `${t.label || ""}${t.weakQs && t.weakQs.length ? "；" + t.weakQs.slice(0,3).map(q => q.desc || q.id).join("；") : ""}`,
+      id: t.realTopicId || t.tid,
+      detail: `${t.label || ""}${t.allQs && t.allQs.length ? "（相關題目：" + t.allQs.slice(0, 4).map(q => `${q.id} ${q.desc || ""}`.trim()).join("；") + "）" : ""}`,
       pct: t.pct
     }));
+
     const extras = [];
     extras.push(`【已選${srcLabel}】\n` + (paperLines || "（未選）"));
-    extras.push("【學生弱項／課題】\n" + weakLines);
+    extras.push("【學生指定溫習重點／弱項】\n" + focusLines);
     if (extra.notes) extras.push("【另請產出】溫習筆記：條列重點、公式、常見陷阱。");
     if (extra.ppt) extras.push("【另請產出】PPT 大綱 8–12 頁。");
-    if (extra.explainImg) extras.push("【另請產出】解說圖描述（每弱項一段）。");
+    if (extra.explainImg) extras.push("【另請產出】解說圖描述（每重點一段）。");
     if (lq > 0) extras.push(`【附加】測驗結束後可以文字附上 ${lq} 題短答 LQ（勿用 Canvas）。`);
     if (!extra.practice) {
-      return `【身份】你是香港 DSE 物理科老師。\n\n【任務】為【${studentName}】（${student.class}-${student.num}）設計 AI 溫習教材（不需測驗）。\n\n` + extras.join("\n\n") + `\n\n【課程大綱】\n${syllabus}`;
+      return `【身份】你是香港 DSE ${subjectNameZh}科老師。\n\n【任務】為【${studentName}】（${student.class}-${student.num}）設計 AI 溫習教材（不需測驗）。\n\n` + extras.join("\n\n") + `\n\n【課程大綱】\n${syllabus}`;
     }
     return buildGeminiNativeQuizPrompt({
       title: `${srcLabel} AI 溫習`,
@@ -2337,11 +2419,70 @@ function AiReviewView({ student, maps, scores, initialSource }) {
     { id: "pp", label: "Pastpaper" }
   ];
 
+  const renderTopicRow = (t, tone) => {
+    const checked = selectedTopics.includes(t.key);
+    const borderCls = checked
+      ? (tone === "weak" ? "border-rose-400 bg-rose-50/80 ring-1 ring-rose-200" : "border-indigo-500 bg-indigo-50/80 ring-1 ring-indigo-200")
+      : "border-slate-200 bg-white hover:bg-slate-50";
+    const badgeCls = tone === "weak"
+      ? "bg-rose-100 text-rose-800"
+      : tone === "strong"
+        ? "bg-emerald-100 text-emerald-800"
+        : "bg-slate-100 text-slate-600";
+
+    return (
+      <label key={t.key} className={`flex gap-3 items-start rounded-2xl border p-3.5 cursor-pointer transition ${borderCls}`}>
+        <input
+          type="checkbox"
+          className="mt-1 w-4 h-4 shrink-0"
+          checked={checked}
+          onChange={() => toggleTopic(t.key)}
+        />
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-bold text-sm sm:text-base text-slate-800 flex flex-wrap items-center gap-1.5">
+              {useQuestionMode && t.allQs[0] && (
+                <span className="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-black mono">
+                  {t.allQs[0].id}
+                </span>
+              )}
+              <span className={`px-2 py-0.5 rounded-md text-xs font-black mono ${tone === "weak" ? "bg-rose-100 text-rose-700" : "bg-indigo-50 text-indigo-700"}`}>
+                {t.tid}
+              </span>
+              <span>{t.label}</span>
+            </div>
+            <span className={`px-2.5 py-0.5 rounded-full text-xs font-black shrink-0 ${badgeCls}`}>
+              {t.pct != null ? `${Math.round(t.score * 10) / 10}/${t.max} · ${t.pct}%` : "未入分"}
+            </span>
+          </div>
+
+          {t.sylName && t.sylName !== t.label && (
+            <div className="text-xs text-slate-400 font-semibold">大綱課題：{t.sylName}</div>
+          )}
+
+          {!useQuestionMode && t.allQs.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {t.allQs.map(q => (
+                <span key={q.id} className={`text-[11px] font-bold px-2 py-0.5 rounded-lg border ${
+                  !q.answered ? "bg-slate-50 text-slate-500 border-slate-200"
+                  : q.score < q.max ? "bg-rose-50 text-rose-700 border-rose-200"
+                  : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                }`}>
+                  {q.id}{q.desc && q.desc !== t.label ? ` ${q.desc}` : ""}（{q.answered ? `${q.score}/${q.max}` : `/${q.max}`}）
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </label>
+    );
+  };
+
   return (
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-black text-slate-800">AI 溫習</h2>
-        <p className="text-base text-slate-500 mt-1">選範圍 → 勾弱項 → 複製 Prompt → 自動開啟 Gemini</p>
+        <p className="text-base text-slate-500 mt-1">選範圍 → 檢視預選弱項或自選題目 → 複製 Prompt → 自動開啟 Gemini</p>
       </div>
 
       {/* Step 1 source */}
@@ -2369,17 +2510,18 @@ function AiReviewView({ student, maps, scores, initialSource }) {
         <div className="grid sm:grid-cols-2 gap-2 max-h-64 overflow-auto">
           {sourceItems.map(r => {
             const on = selectedIds.includes(r.id);
-            const pct = r.weighted != null ? r.weighted : (r.sc ? r.sc.pct * 100 : null);
+            const isPerfectHw = r.rec?.remakeStatus === "PERFECT" && !r.sc;
+            const pct = r.weighted != null ? r.weighted : (r.sc ? r.sc.pct * 100 : (isPerfectHw ? 100 : null));
             const scoreTxt = r.weighted != null
               ? `${r.weighted.toFixed(1)}/100`
-              : (r.sc ? `${Math.round(r.sc.earned)}/${Math.round(r.sc.max)}` : "無分");
+              : (r.sc ? `${Math.round(r.sc.earned)}/${Math.round(r.sc.max)}` : (isPerfectHw ? "完美" : "無分"));
             const pctCls = pct == null ? "text-slate-400" : pct >= 70 ? "text-emerald-600" : pct >= 50 ? "text-amber-600" : "text-rose-600";
             return (
               <label key={r.id} className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-3 cursor-pointer ${on ? "border-indigo-500 bg-indigo-50" : "border-slate-100 bg-slate-50"}`}>
                 <input type="checkbox" checked={on} onChange={() => toggleId(r.id)} className="w-5 h-5" />
                 <div className="min-w-0 flex-1">
                   <div className="font-bold text-slate-800 truncate text-base">{r.title}</div>
-                  <div className="text-sm text-slate-500">{scoreTxt}</div>
+                  <div className="text-sm text-slate-500">{scoreTxt} · 共 {(r.map?.questions || []).length} 題</div>
                 </div>
                 <div className={`text-2xl font-black tabular-nums ${pctCls}`}>
                   {pct != null ? Math.round(pct) + "%" : "—"}
@@ -2393,41 +2535,156 @@ function AiReviewView({ student, maps, scores, initialSource }) {
 
       {/* Step 3 topics */}
       <div className="bg-white rounded-3xl border p-5 shadow-sm space-y-4">
-        <div className="text-base font-black text-slate-700">③ 課題掌握度（&lt;60% 已預選）</div>
-        {!selectedIds.length && <p className="text-slate-400">請先選擇至少一份項目</p>}
-        {!!selectedIds.length && !topicPool.length && (
-          <p className="text-slate-400">所選項目未有題目 topic 或未入分，仍可直接生成通用溫習 Prompt</p>
-        )}
-        {!!weakTopics.length && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-sm font-black text-rose-700 mb-2">弱項 &lt; 60%（預選）· {weakTopics.length}</div>
-            <div className="space-y-2 max-h-48 overflow-auto">
-              {weakTopics.map(t => (
-                <label key={t.tid} className={`flex gap-3 items-start rounded-xl border px-3 py-2 cursor-pointer ${selectedTopics.includes(t.tid) ? "border-rose-400 bg-rose-50" : "border-slate-100"}`}>
-                  <input type="checkbox" className="mt-1" checked={selectedTopics.includes(t.tid)} onChange={() => toggleTopic(t.tid)} />
-                  <div>
-                    <div className="font-bold text-base"><span className="mono text-rose-700">{t.tid}</span> {t.label} · {t.pct != null ? t.pct + "%" : "—"}</div>
-                    {(t.weakQs || []).slice(0, 3).map(q => (
-                      <div key={q.id} className="text-sm text-slate-600">· {q.id} {q.desc}（{q.score}/{q.max}）</div>
-                    ))}
+            <div className="text-base font-black text-slate-700">③ 課題掌握度（&lt;60% 已自動預選）</div>
+            {!!selectedIds.length && (
+              <p className="text-xs text-slate-500 mt-0.5">
+                已載入共 <b>{totalQuestionCount}</b> 題（顯示為 <b>{topicPool.length}</b> 個可選溫習項目）
+              </p>
+            )}
+          </div>
+          {!!topicPool.length && (
+            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-black">
+              <button
+                type="button"
+                onClick={() => setDisplayMode("question")}
+                className={`px-3 py-1.5 rounded-lg transition ${useQuestionMode ? "bg-indigo-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-200"}`}
+              >
+                📋 逐題列出（{totalQuestionCount} 題）
+              </button>
+              <button
+                type="button"
+                onClick={() => setDisplayMode("topic")}
+                className={`px-3 py-1.5 rounded-lg transition ${!useQuestionMode ? "bg-indigo-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-200"}`}
+              >
+                🗂️ 按考點歸納
+              </button>
+            </div>
+          )}
+        </div>
+
+        {!selectedIds.length && <p className="text-slate-400">請先在上方「② 選擇項目」勾選至少一份卷目</p>}
+
+        {!!selectedIds.length && !!topicPool.length && (
+          <>
+            {/* 即時顯示「目前已選了什麼」摘要面板 */}
+            <div className="rounded-2xl border-2 border-indigo-200 bg-indigo-50/60 p-4 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-black text-indigo-950">
+                  📌 目前已選溫習重點（共 {selectedTopicObjs.length} / {topicPool.length} 項）
+                </div>
+                <div className="flex flex-wrap gap-2 text-xs font-black">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTopics(weakTopics.map(t => t.key))}
+                    className="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200"
+                  >
+                    只選弱項 &lt;60%（{weakTopics.length}）
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTopics(topicPool.map(t => t.key))}
+                    className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
+                  >
+                    全選全部（{topicPool.length}）
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTopics([])}
+                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-600 hover:bg-slate-100"
+                  >
+                    清空已選
+                  </button>
+                </div>
+              </div>
+
+              {selectedTopicObjs.length === 0 ? (
+                <div className="text-xs font-semibold text-slate-500 py-1">
+                  目前未勾選任何細項（若無 &lt;60% 弱項，請從下方「≥ 60% 可自選溫習」勾選想加強的題目／課題）。
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedTopicObjs.map(t => {
+                    const isWeak = !t.unanswered && t.pct != null && t.pct < 60;
+                    const qPrefix = useQuestionMode && t.allQs[0] ? `${t.allQs[0].id} · ` : "";
+                    return (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => toggleTopic(t.key)}
+                        title="點擊取消選擇此項"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black border shadow-2xs transition ${
+                          isWeak
+                            ? "bg-rose-600 text-white border-rose-700 hover:bg-rose-700"
+                            : "bg-indigo-600 text-white border-indigo-700 hover:bg-indigo-700"
+                        }`}
+                      >
+                        <span>{isWeak ? "🔴 預選" : "🟢 自選"}</span>
+                        <span className="mono opacity-90">[{t.tid}]</span>
+                        <span className="truncate max-w-[220px]">{qPrefix}{t.label}</span>
+                        {t.pct != null && <span className="opacity-85">({t.pct}%)</span>}
+                        <span className="ml-0.5 opacity-80">✕</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 弱項 < 60% */}
+            {!!weakTopics.length && (
+              <div className="space-y-2">
+                <div className="text-sm font-black text-rose-700">
+                  🔴 弱項 &lt; 60%（已自動預選 · 共 {weakTopics.length} 項）
+                </div>
+                <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                  {weakTopics.map(t => renderTopicRow(t, "weak"))}
+                </div>
+              </div>
+            )}
+
+            {/* 達標 >= 60%（100% 同學全部題目完整呈現於此） */}
+            {!!strongTopics.length && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-sm font-black text-emerald-700">
+                    🟢 已達標 ≥ 60%（可自選進階溫習 · 共 {strongTopics.length} 項）
                   </div>
-                </label>
-              ))}
-            </div>
-          </div>
-        )}
-        {!!strongTopics.length && (
-          <div>
-            <div className="text-sm font-black text-emerald-700 mb-2">≥ 60%（可自選溫習）· {strongTopics.length}</div>
-            <div className="space-y-2 max-h-40 overflow-auto">
-              {strongTopics.map(t => (
-                <label key={t.tid} className={`flex gap-3 items-start rounded-xl border px-3 py-2 cursor-pointer ${selectedTopics.includes(t.tid) ? "border-indigo-400 bg-indigo-50" : "border-slate-100"}`}>
-                  <input type="checkbox" className="mt-1" checked={selectedTopics.includes(t.tid)} onChange={() => toggleTopic(t.tid)} />
-                  <div className="font-bold text-base"><span className="mono text-emerald-700">{t.tid}</span> {t.label} · {t.pct}%</div>
-                </label>
-              ))}
-            </div>
-          </div>
+                  <button
+                    type="button"
+                    className="text-xs font-bold text-emerald-700 hover:underline"
+                    onClick={() => {
+                      const strongKeys = strongTopics.map(t => t.key);
+                      const allChecked = strongKeys.every(k => selectedTopics.includes(k));
+                      if (allChecked) {
+                        setSelectedTopics(prev => prev.filter(k => !strongKeys.includes(k)));
+                      } else {
+                        setSelectedTopics(prev => Array.from(new Set([...prev, ...strongKeys])));
+                      }
+                    }}
+                  >
+                    {strongTopics.every(t => selectedTopics.includes(t.key)) ? "取消全選達標項" : "＋ 全選達標項"}
+                  </button>
+                </div>
+                <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+                  {strongTopics.map(t => renderTopicRow(t, "strong"))}
+                </div>
+              </div>
+            )}
+
+            {/* 未入分／未作答題目 */}
+            {!!ungradedTopics.length && (
+              <div className="space-y-2">
+                <div className="text-sm font-black text-slate-600">
+                  ⚪ 未入分／未作答題目（可自選溫習 · 共 {ungradedTopics.length} 項）
+                </div>
+                <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                  {ungradedTopics.map(t => renderTopicRow(t, "ungraded"))}
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
 
@@ -2463,13 +2720,14 @@ function AiReviewView({ student, maps, scores, initialSource }) {
         </div>
         <button type="button" onClick={copyAndOpenGemini}
           className="w-full md:w-auto bg-violet-600 hover:bg-violet-700 text-white font-black text-lg px-8 py-3.5 rounded-2xl shadow">
-          複製 Prompt 並開啟 Gemini
+          複製 Prompt 並開啟 Gemini（已選 {selectedTopicObjs.length} 項重點）
         </button>
-        <p className="text-sm text-violet-800">會複製含弱項題目描述、topicId、課程大綱的 Prompt，並開新分頁到 Gemini。</p>
+        <p className="text-sm text-violet-800">會複製含已選題目描述、topicId、課程大綱的 Prompt，並開新分頁到 Gemini。</p>
       </div>
     </div>
   );
 }
+
 
 
 
