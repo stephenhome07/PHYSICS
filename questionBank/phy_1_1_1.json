@@ -767,7 +767,388 @@
         "zh": "由於體溫計有「縮窄部分」，在未用力甩動前，水銀柱「只升不降」。消毒（24 °C）及放入乙病人口中（36.8 °C < 39.2 °C）時，毛細管內的水銀無法縮回玻璃泡，故 T_B 仍停留在 39.2 °C（造成誤診發燒！）；但放入更高溫的丙病人口中（39.8 °C > 39.2 °C）時，泡內水銀繼續膨脹推高液柱至 39.8 °C，故 T_C = 39.8 °C。",
         "en": "Due to the constriction, the mercury column can rise further if heated above its current reading, but cannot fall on its own when cooled. For Patient B (36.8 °C < 39.2 °C), it remains stuck at T_B = 39.2 °C; for Patient C (39.8 °C > 39.2 °C), expanding mercury pushes the column up to T_C = 39.8 °C."
       }
+    },
+        {
+      "id": "phy_111_e11",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "物理學中理論上所能達到的最低極限溫度稱為「絕對零度」（0 K）。在攝氏溫標上，絕對零度約等於多少？",
+        "en": "The theoretical lowest possible temperature in physics is called 'absolute zero' (0 K). What is absolute zero on the Celsius temperature scale?"
+      },
+      "options": [
+        { "id": "A", "zh": "0 °C", "en": "0 °C" },
+        { "id": "B", "zh": "−100 °C", "en": "−100 °C" },
+        { "id": "C", "zh": "−273 °C", "en": "−273 °C" },
+        { "id": "D", "zh": "273 °C", "en": "273 °C" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "由開氏與攝氏溫標換算關係 T(K) = T(°C) + 273，當 T = 0 K（絕對零度）時，對應的攝氏溫度約為 −273 °C（精確值為 −273.15 °C）。",
+        "en": "From T(K) = T(°C) + 273, absolute zero (0 K) corresponds to approximately −273 °C (more precisely −273.15 °C)."
+      }
+    },
+    {
+      "id": "phy_111_e12",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "在標準大氣壓下建立攝氏溫標時，冰點與汽點之間的距離被平均劃分為多少等份？每一等份代表多少溫度差？",
+        "en": "When establishing the Celsius scale at normal atmospheric pressure, into how many equal divisions is the interval between the ice point and the steam point divided, and what temperature interval does each division represent?"
+      },
+      "options": [
+        { "id": "A", "zh": "10 等份，每份代表 1 °C", "en": "10 equal divisions, each representing 1 °C" },
+        { "id": "B", "zh": "100 等份，每份代表 1 °C", "en": "100 equal divisions, each representing 1 °C" },
+        { "id": "C", "zh": "273 等份，每份代表 1 °C", "en": "273 equal divisions, each representing 1 °C" },
+        { "id": "D", "zh": "373 等份，每份代表 1 °C", "en": "373 equal divisions, each representing 1 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "攝氏溫標將下定點（冰點 0 °C）與上定點（汽點 100 °C）之間的測溫性質變化平均分為 100 等份，每一等份定義為 1 攝氏度（1 °C）。",
+        "en": "On the Celsius scale, the interval between the ice point (0 °C) and the steam point (100 °C) is divided into 100 equal divisions, each representing 1 °C."
+      }
+    },
+    {
+      "id": "phy_111_e13",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "一支典型醫用或家用水銀體溫計的刻度量度範圍（量程），通常設計為下列哪一項？",
+        "en": "What is the typical temperature range designed for a clinical mercury thermometer?"
+      },
+      "options": [
+        { "id": "A", "zh": "0 °C 至 100 °C", "en": "0 °C to 100 °C" },
+        { "id": "B", "zh": "−10 °C 至 110 °C", "en": "−10 °C to 110 °C" },
+        { "id": "C", "zh": "20 °C 至 60 °C", "en": "20 °C to 60 °C" },
+        { "id": "D", "zh": "35 °C 至 42 °C", "en": "35 °C to 42 °C" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "人類存活的體溫只會在 35 °C 至 42 °C 附近窄幅波動。將量程限制在 35 °C 至 42 °C，可在有限管長內配合極幼毛細管，令每 1 °C 的刻度間距更寬，輕鬆精確讀至 0.1 °C。",
+        "en": "Human body temperature stays within a narrow range. Limiting the clinical thermometer range to 35 °C–42 °C allows wide scale divisions along a short stem for high precision (0.1 °C)."
+      }
+    },
+    {
+      "id": "phy_111_e14",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "把一個銅球浸入一杯熱水中，足夠長時間後兩者之間不再有淨熱量轉移（即達到熱平衡）。此時銅球與熱水的哪一個物理量必定相等？",
+        "en": "A copper sphere is immersed in a cup of hot water. After a sufficiently long time, there is no net heat transfer between them (thermal equilibrium is reached). Which physical quantity must be equal for both the copper sphere and the water?"
+      },
+      "options": [
+        { "id": "A", "zh": "溫度", "en": "Temperature" },
+        { "id": "B", "zh": "質量", "en": "Mass" },
+        { "id": "C", "zh": "體積", "en": "Volume" },
+        { "id": "D", "zh": "密度", "en": "Density" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "當兩個互相接觸的物體達到「熱平衡」時，它們之間沒有淨能量轉移，兩者的「溫度」必定完全相等（溫度計量度水溫正是利用此原理）。",
+        "en": "Two objects in thermal contact reach thermal equilibrium when there is no net energy transfer between them; at this state, they must have the exact same temperature."
+      }
+    },
+    {
+      "id": "phy_111_e15",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "家用機械式焗爐溫度計（指針轉動式溫度計）內部主要利用哪種感溫元件來帶動指針偏轉？",
+        "en": "Which sensing element is mainly used inside a mechanical oven thermometer (rotary thermometer) to drive the pointer?"
+      },
+      "options": [
+        { "id": "A", "zh": "充滿染色酒精的玻璃泡", "en": "A glass bulb filled with dyed alcohol" },
+        { "id": "B", "zh": "捲成螺旋狀的雙金屬片", "en": "A coiled bimetallic strip" },
+        { "id": "C", "zh": "熱致變色液晶薄片", "en": "A thermochromic liquid crystal strip" },
+        { "id": "D", "zh": "非接觸式紅外線感測器", "en": "A non-contact infrared sensor" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "轉動式溫度計內部裝有捲成螺旋狀的雙金屬片（由兩種熱膨脹係數不同的金屬片接合而成）。溫度升高時，螺旋雙金屬片彎曲程度改變而扭轉，帶動指針在圓盤刻度上轉動，且耐高溫不易爆裂，適合放入焗爐。",
+        "en": "A rotary thermometer uses a coiled bimetallic strip made of two metals with different thermal expansivities. When heated, the coil winds or unwinds and rotates the pointer, making it robust for high-temperature ovens."
+      }
+    },
+    {
+      "id": "phy_111_n11",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "沙漠地區某天的日間最高氣溫為 42 °C，夜間最低氣溫跌至 −8 °C。若以開氏溫標（K）表示，該天的日夜最大溫差是多少？",
+        "en": "In a desert region, the daytime maximum air temperature is 42 °C and the nighttime minimum temperature drops to −8 °C. What is the diurnal temperature range expressed in kelvins (K)?"
+      },
+      "options": [
+        { "id": "A", "zh": "50 K", "en": "50 K" },
+        { "id": "B", "zh": "34 K", "en": "34 K" },
+        { "id": "C", "zh": "323 K", "en": "323 K" },
+        { "id": "D", "zh": "223 K", "en": "223 K" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "攝氏溫差 ΔT = 42 − (−8) = 50 °C。由於開氏溫標每 1 K 的間距與攝氏溫標每 1 °C 的間距完全相等，溫差 ΔT(K) = ΔT(°C) = 50 K（切勿將溫差再加 273，亦注意減負數是相加）。",
+        "en": "Temperature difference in Celsius ΔT = 42 − (−8) = 50 °C. Since the size of 1 K is identical to 1 °C, a temperature difference of 50 °C equals 50 K (do not add 273 to a temperature difference)."
+      }
+    },
+    {
+      "id": "phy_111_n12",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "某物理性質 X 被選用為製造溫度計的「測溫性質」。在所量度的溫度範圍內，性質 X 必須具備下列哪些特點？\n(1) 當溫度改變時，X 有明顯且可量度的變化\n(2) 每個 X 的數值只對應唯一的溫度（單調遞增或單調遞減）\n(3) 當溫度回復到原來數值時，X 亦能準確回復到原來的數值",
+        "en": "A physical property X is chosen as a thermometric property for making a thermometer. Within the operating temperature range, which of the following characteristics must X possess?\n(1) X shows a noticeable and measurable change when temperature changes\n(2) Each value of X corresponds to a unique temperature (varies monotonically)\n(3) X returns accurately to its original value whenever the temperature returns to the same value"
+      },
+      "options": [
+        { "id": "A", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" },
+        { "id": "B", "zh": "只有 (1) 和 (3)", "en": "(1) and (3) only" },
+        { "id": "C", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "D", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "合格的測溫性質必須具備足夠靈敏度以便量度 (1)、單值對應而不出現一值兩溫的含糊情況 (2)，以及良好的可重複性／無遲滯現象 (3)，因此三項皆為必要條件。",
+        "en": "A valid thermometric property must change noticeably for sensitivity (1), vary monotonically so each reading gives a single unambiguous temperature (2), and be reproducible without hysteresis (3)."
+      }
+    },
+    {
+      "id": "phy_111_n13",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "某定容氣體溫度計利用固定體積內氣體的壓強作為測溫性質（壓強隨攝氏溫度線性變化）。已知在 0 °C 時氣體壓強為 100 kPa，在 100 °C 時氣體壓強為 136 kPa。當氣體壓強為 109 kPa 時，對應的溫度是多少？",
+        "en": "A constant-volume gas thermometer uses the pressure of a fixed volume of gas as its thermometric property (pressure varies linearly with Celsius temperature). Given that the gas pressure is 100 kPa at 0 °C and 136 kPa at 100 °C, what is the temperature when the pressure is 109 kPa?"
+      },
+      "options": [
+        { "id": "A", "zh": "20 °C", "en": "20 °C" },
+        { "id": "B", "zh": "25 °C", "en": "25 °C" },
+        { "id": "C", "zh": "30 °C", "en": "30 °C" },
+        { "id": "D", "zh": "36 °C", "en": "36 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "套用線性內插公式：T = [(P_T − P_0) / (P_100 − P_0)] × 100 °C = [(109 − 100) / (136 − 100)] × 100 °C = (9 / 36) × 100 °C = 25 °C。",
+        "en": "By linear interpolation: T = [(P_T − P_0) / (P_100 − P_0)] × 100 °C = [(109 − 100) / (136 − 100)] × 100 °C = (9 / 36) × 100 °C = 25 °C."
+      }
+    },
+    {
+      "id": "phy_111_n14",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "廚師需要量度油鍋內約 220 °C 滾油的溫度。已知標準大氣壓下酒精沸點為 78 °C、水銀沸點為 357 °C。下列哪支溫度計適合浸入該滾油中量度溫度？",
+        "en": "A chef needs to measure the temperature of hot cooking oil at about 220 °C. At normal atmospheric pressure, alcohol boils at 78 °C and mercury boils at 357 °C. Which of the following thermometers is suitable for immersion into the hot oil?"
+      },
+      "options": [
+        { "id": "A", "zh": "實驗室酒精玻璃溫度計（量程 −10 °C 至 110 °C）", "en": "Laboratory alcohol-in-glass thermometer (range −10 °C to 110 °C)" },
+        { "id": "B", "zh": "醫用水銀玻璃體溫計（量程 35 °C 至 42 °C）", "en": "Clinical mercury-in-glass thermometer (range 35 °C to 42 °C)" },
+        { "id": "C", "zh": "高溫水銀玻璃溫度計（量程 0 °C 至 300 °C）", "en": "High-temperature mercury-in-glass thermometer (range 0 °C to 300 °C)" },
+        { "id": "D", "zh": "魚缸薄片式液晶溫度計（量程 18 °C 至 34 °C）", "en": "Aquarium liquid crystal strip thermometer (range 18 °C to 34 °C)" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "220 °C 遠高於酒精沸點（78 °C），放入酒精溫度計或量程僅 42 °C 的醫用體溫計會令液體劇烈膨脹甚至汽化，導致玻璃泡爆裂！水銀沸點高達 357 °C，故選用量程 0–300 °C 的高溫水銀溫度計（或金屬探針溫度計）最合適。",
+        "en": "220 °C far exceeds alcohol's boiling point (78 °C) and the 42 °C limit of a clinical thermometer, which would shatter their bulbs. Mercury remains liquid up to 357 °C, so a 0–300 °C mercury thermometer is suitable."
+      }
+    },
+    {
+      "id": "phy_111_n15",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "與傳統水銀玻璃體溫計相比，現代電子體溫計（內置熱敏電阻）具有下列哪些優點？\n(1) 以數碼屏幕直接顯示數字，容易讀取且不會產生視差誤差\n(2) 不含劇毒水銀，即使不慎摔破亦較安全環保\n(3) 熱敏電阻的電阻值與攝氏溫度呈嚴格正比，無須任何電子校準即可直接顯示溫度",
+        "en": "Compared with a traditional mercury-in-glass clinical thermometer, which of the following are advantages of a modern digital clinical thermometer (using a thermistor)?\n(1) It displays numbers on a digital screen, making it easy to read without parallax error\n(2) It contains no toxic mercury, making it safer if accidentally dropped\n(3) The resistance of its thermistor is strictly proportional to Celsius temperature, requiring no electronic calibration"
+      },
+      "options": [
+        { "id": "A", "zh": "只有 (1)", "en": "(1) only" },
+        { "id": "B", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "C", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" },
+        { "id": "D", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "(1) 和 (2) 正確。(3) 錯誤：熱敏電阻的電阻隨溫度呈明顯的「非線性」變化（溫度升高時電阻按曲線下降），電子體溫計必須透過內部微晶片電路進行非線性換算與校準才能顯示準確溫度。",
+        "en": "(1) and (2) are correct. (3) is incorrect: a thermistor's resistance varies non-linearly with temperature, so built-in electronic circuitry/lookup calibration is required to convert resistance into temperature."
+      }
+    },
+    {
+      "id": "phy_111_h11",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "把 P、Q 兩支未標刻度的液體溫度計同時放入不同溫度的水浴中測試：在 0 °C 時，P 的液柱長 4.0 cm，Q 的液柱長 7.0 cm；在 100 °C 時，P 的液柱長 24.0 cm，Q 的液柱長 19.0 cm。假設兩者液柱均隨溫度線性變化，在甚麼溫度下，P 和 Q 的液柱長度會完全相等？",
+        "en": "Two unmarked liquid-in-glass thermometers P and Q are tested in water baths: at 0 °C, the column lengths of P and Q are 4.0 cm and 7.0 cm respectively; at 100 °C, they are 24.0 cm and 19.0 cm respectively. Assuming linear expansion for both, at what temperature will P and Q have the exact same column length?"
+      },
+      "options": [
+        { "id": "A", "zh": "27.3 °C", "en": "27.3 °C" },
+        { "id": "B", "zh": "37.5 °C", "en": "37.5 °C" },
+        { "id": "C", "zh": "42.5 °C", "en": "42.5 °C" },
+        { "id": "D", "zh": "50.0 °C", "en": "50.0 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "P 的液柱長度公式為 L_P = 4.0 + [(24.0 − 4.0) / 100] T = 4.0 + 0.20 T；Q 的公式為 L_Q = 7.0 + [(19.0 − 7.0) / 100] T = 7.0 + 0.12 T。令 L_P = L_Q：4.0 + 0.20 T = 7.0 + 0.12 T ⇒ 0.08 T = 3.0 ⇒ T = 37.5 °C（此時兩者均長 11.5 cm）。",
+        "en": "Column lengths as functions of T are L_P = 4.0 + 0.20 T and L_Q = 7.0 + 0.12 T. Setting L_P = L_Q gives 4.0 + 0.20 T = 7.0 + 0.12 T ⇒ 0.08 T = 3.0 ⇒ T = 37.5 °C (both columns are 11.5 cm long)."
+      }
+    },
+    {
+      "id": "phy_111_h12",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一支掛牆式酒精溫度計的玻璃管原本固定在木製刻度板上，板上每 1 °C 的刻度間距均勻為 1.5 mm。某天固定夾鬆脫，整條玻璃管相對木製刻度板向下滑落了 4.5 mm（旁人並未察覺）。當室內真實氣溫為 26.0 °C 時，從木製刻度板上讀到的溫度是多少？",
+        "en": "The glass tube of a wall-mounted alcohol thermometer is attached to a wooden scale board with uniform divisions of 1.5 mm per 1 °C. One day the clip loosens and the entire glass tube slips downwards by 4.5 mm relative to the wooden scale unnoticed. When the true room temperature is 26.0 °C, what temperature is read off the wooden scale?"
+      },
+      "options": [
+        { "id": "A", "zh": "23.0 °C", "en": "23.0 °C" },
+        { "id": "B", "zh": "29.0 °C", "en": "29.0 °C" },
+        { "id": "C", "zh": "21.5 °C", "en": "21.5 °C" },
+        { "id": "D", "zh": "30.5 °C", "en": "30.5 °C" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "木板上每 1.5 mm 代表 1 °C，故 4.5 mm 相當於 4.5 / 1.5 = 3.0 °C 的刻度差。由於整條玻璃管（連同管內的酒精柱頂端）相對固定的木板向下移低了 4.5 mm，液面頂端會對準木板上較低的位置，因此讀數為 26.0 − 3.0 = 23.0 °C。",
+        "en": "Since 1.5 mm corresponds to 1 °C, a slip of 4.5 mm equals 4.5 / 1.5 = 3.0 °C. Because the glass tube (and the alcohol meniscus inside it) moved downwards relative to the fixed wooden scale, the meniscus aligns with a mark 3.0 °C lower: 26.0 − 3.0 = 23.0 °C."
+      }
+    },
+    {
+      "id": "phy_111_h13",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "某熱電偶溫度計設有「冷接點」與「熱接點」，其輸出電壓 V 與兩接點的溫差（T_熱 − T_冷）成正比。當冷接點浸在 0 °C 純熔冰、熱接點置於 100 °C 沸水蒸汽時，輸出電壓為 4.0 mV。在另一次實驗中，學生直接把冷接點置於 25 °C 的室溫空氣中，並把熱接點浸入某熱液體中，測得電壓為 5.0 mV。求該熱液體的溫度。",
+        "en": "A thermocouple thermometer outputs a voltage V directly proportional to the temperature difference (T_hot − T_cold) between its hot and cold junctions. When the cold junction is at 0 °C and the hot junction is at 100 °C, V = 4.0 mV. Later, a student leaves the cold junction in room air at 25 °C and immerses the hot junction in a hot liquid, obtaining V = 5.0 mV. Find the temperature of the hot liquid."
+      },
+      "options": [
+        { "id": "A", "zh": "100 °C", "en": "100 °C" },
+        { "id": "B", "zh": "125 °C", "en": "125 °C" },
+        { "id": "C", "zh": "150 °C", "en": "150 °C" },
+        { "id": "D", "zh": "145 °C", "en": "145 °C" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "溫差 100 °C 對應 4.0 mV（即每 1.0 mV 代表 25 °C 溫差）。當輸出電壓為 5.0 mV 時，兩接點溫差 T_熱 − T_冷 = (5.0 / 4.0) × 100 °C = 125 °C。注意此時冷接點並非在 0 °C，而是在 T_冷 = 25 °C，故 T_熱 = 25 + 125 = 150 °C！",
+        "en": "100 °C difference gives 4.0 mV (25 °C per mV). At V = 5.0 mV, the temperature difference is T_hot − T_cold = (5.0 / 4.0) × 100 °C = 125 °C. Since T_cold = 25 °C (not 0 °C), T_hot = 25 + 125 = 150 °C."
+      }
+    },
+    {
+      "id": "phy_111_h14",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "某掛牆式溫度計的透明毛細管垂直安裝在不透明刻度板的正前方 4 mm 處。當時真實室溫為 25 °C，一名身材較矮的學童站在溫度計前方，抬頭「由下往上斜視」液柱頂端，並讀取視線投射在後方刻度板上的刻度。這名學童讀出的溫度會如何？",
+        "en": "The vertical capillary tube of a wall thermometer is mounted 4 mm in front of an opaque scale board. When the true room temperature is 25 °C, a short child stands in front of it and looks upwards at an angle across the top of the liquid column onto the scale board behind. How does the child's reading compare with 25 °C?"
+      },
+      "options": [
+        { "id": "A", "zh": "低於 25 °C，因為眼睛位置低於液面高度", "en": "Lower than 25 °C, because the eye is positioned below the meniscus" },
+        { "id": "B", "zh": "高於 25 °C，因為由下往上斜視的視線穿過前方液面後，會延伸至後方刻度板較高的位置", "en": "Higher than 25 °C, because the upward line of sight passes the foreground meniscus and hits a higher mark on the background scale" },
+        { "id": "C", "zh": "剛好等於 25 °C，因為毛細管與後方刻度板互相平行", "en": "Exactly 25 °C, because the capillary tube is parallel to the scale board" },
+        { "id": "D", "zh": "低於 25 °C，因為玻璃管會把光線向下折射", "en": "Lower than 25 °C, because the glass tube refracts light downwards" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "這是典型的「視差誤差」（parallax error）。毛細管在前、刻度板在後：當眼睛從低處抬頭斜向上看時，連接「眼睛 → 液面頂端」的直線繼續向後延伸，必定落在後方刻度板比水平位置更高的刻度上，因此讀數會高於 25 °C。",
+        "en": "Due to parallax error, with the tube in front of the scale board, a line of sight angling upwards from a low eye position through the meniscus continues upwards to strike the background scale at a higher mark than 25 °C."
+      }
+    },
+    {
+      "id": "phy_111_h15",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "三支外管長度相同的水銀玻璃溫度計 X、Y、Z 具有以下結構規格：\n• X：玻璃泡容積 1.0 cm³，泡壁薄，毛細管內徑 0.2 mm\n• Y：玻璃泡容積 2.0 cm³，泡壁薄，毛細管內徑 0.1 mm\n• Z：玻璃泡容積 1.0 cm³，泡壁厚，毛細管內徑 0.4 mm\n下列哪些比較是正確的？\n(1) 三者之中，Y 的靈敏度最高\n(2) 三者之中，Z 可量度的溫度範圍（量程）最廣\n(3) X 對溫度變化的反應速度比 Z 快",
+        "en": "Three mercury-in-glass thermometers X, Y and Z of the same stem length have the following specifications:\n• X: bulb volume 1.0 cm³, thin bulb wall, bore diameter 0.2 mm\n• Y: bulb volume 2.0 cm³, thin bulb wall, bore diameter 0.1 mm\n• Z: bulb volume 1.0 cm³, thick bulb wall, bore diameter 0.4 mm\nWhich of the following comparisons are correct?\n(1) Among the three, Y has the highest sensitivity\n(2) Among the three, Z has the widest measurable temperature range\n(3) X responds faster to temperature changes than Z"
+      },
+      "options": [
+        { "id": "A", "zh": "只有 (1) 和 (2)", "en": "(1) and (2) only" },
+        { "id": "B", "zh": "只有 (1) 和 (3)", "en": "(1) and (3) only" },
+        { "id": "C", "zh": "只有 (2) 和 (3)", "en": "(2) and (3) only" },
+        { "id": "D", "zh": "(1)、(2) 和 (3)", "en": "(1), (2) and (3)" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "(1) Y 的玻璃泡最大且毛細管最幼，每升溫 1 °C 液柱上升最多，靈敏度最高；(2) 外管長度相同時，Z 的玻璃泡較小且毛細管最粗，每升溫 1 °C 液柱上升最少，故能容納最大的溫度跨度（量程最廣）；(3) X 與 Z 水銀量相同，但 X 泡壁較薄，導熱更快，故反應速度比 Z 快。",
+        "en": "(1) Y has the largest bulb and narrowest bore, giving the greatest column rise per °C (highest sensitivity). (2) With equal stem lengths, Z has the smallest rise per °C (widest bore and smaller bulb), giving the widest range. (3) X and Z hold equal mercury, but X's thinner glass wall conducts heat faster."
+      }
+    },
+    {
+      "id": "phy_111_x11",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "一般液體溫度計內液體的體積膨脹係數遠大於玻璃外殼。假設某研究員誤用了一種特殊透明外殼材料（其體積膨脹係數 γ_殼 大於內部測溫液體的體積膨脹係數 γ_液），製成傳統球泡連細管的溫度計。若把整支溫度計由 20 °C 緩慢加熱至 80 °C 並處處保持熱平衡，細管內的液面高度會如何變化？",
+        "en": "Normally, the volume expansivity of a thermometric liquid far exceeds that of the glass bulb. Suppose a researcher makes a bulb-and-capillary thermometer using a special transparent casing whose volume expansivity γ_casing is GREATER than that of the liquid inside (γ_liquid). If the entire thermometer is heated slowly from 20 °C to 80 °C in thermal equilibrium, how does the liquid level in the capillary change?"
+      },
+      "options": [
+        { "id": "A", "zh": "持續上升，因為液體受熱時體積必定增大", "en": "Rises steadily, because the liquid definitely expands in volume when heated" },
+        { "id": "B", "zh": "保持不變，因為外殼與液體始終處於相同溫度", "en": "Remains unchanged, because the casing and the liquid are at the same temperature" },
+        { "id": "C", "zh": "持續下降，因為球泡內腔容積的增加量大於液體本身的體積膨脹量", "en": "Falls steadily, because the bulb cavity volume increases more than the liquid itself expands" },
+        { "id": "D", "zh": "先下降後上升，因為平衡時液體壓力會推開管壁", "en": "Drops first and then rises above its initial mark once equilibrium is reached" }
+      ],
+      "answer": "C",
+      "explanation": {
+        "zh": "液柱升降取決於「視膨脹」ΔV_視 = ΔV_液 − ΔV_泡腔 = V_0 (γ_液 − γ_殼) ΔT。由於 γ_殼 > γ_液，升溫時球泡內腔擴大的空間比液體自身膨脹的體積還要多，原本在細管內的液體反而會倒流退回球泡內填補空間，因此細管液面會隨溫度上升而持續下降！",
+        "en": "Column movement depends on apparent expansion ΔV_app = ΔV_liquid − ΔV_cavity = V_0 (γ_liquid − γ_casing) ΔT. Since γ_casing > γ_liquid, the bulb cavity grows more than the liquid expands, drawing liquid from the capillary back into the bulb so the column falls steadily."
+      }
+    },
+    {
+      "id": "phy_111_x12",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "在 25 °C 的室內，有兩個盛滿 90 °C 熱水的相同薄壁金屬杯：X 杯外壁經過高度拋光呈亮銀色，Y 杯外壁則塗上啞光黑色（兩杯外壁真實溫度均極接近 90 °C）。若用同一支標準非接觸式紅外線溫度計（預設針對一般高放射率表面校準）分別對準 X 杯和 Y 杯的外壁量度，讀數 T_X 與 T_Y 會有何差異？",
+        "en": "In a room at 25 °C, two identical thin-walled metal cups are filled with hot water at 90 °C: Cup X has a highly polished shiny silver outer wall, while Cup Y has a dull black outer wall (both outer walls are at ~90 °C). When a standard non-contact infrared thermometer (calibrated for high-emissivity surfaces) is pointed at the outer walls of X and Y respectively, how do the readings T_X and T_Y compare?"
+      },
+      "options": [
+        { "id": "A", "zh": "T_X 明顯低於 T_Y（而 T_Y 接近 90 °C），因為亮銀色表面是紅外線的不良輻射體，且會反射四周 25 °C 環境的微弱紅外線", "en": "T_X is much lower than T_Y (with T_Y near 90 °C), because the shiny silver surface is a poor emitter of infrared and reflects weak infrared from the 25 °C surroundings" },
+        { "id": "B", "zh": "T_X 明顯高於 T_Y，因為亮銀色表面反光度高，發出的輻射更強", "en": "T_X is much higher than T_Y, because the shiny silver surface is brighter and emits stronger radiation" },
+        { "id": "C", "zh": "T_X 與 T_Y 均極接近 90 °C，因為紅外線溫度計只偵測物體表面溫度，不受表面顏色影響", "en": "Both T_X and T_Y are very close to 90 °C, because an infrared thermometer measures surface temperature regardless of surface finish" },
+        { "id": "D", "zh": "T_Y 明顯低於 90 °C，因為啞光黑色表面會把自身熱輻射全部吸收而不向外發出", "en": "T_Y is much lower than 90 °C, because the dull black surface absorbs all its own radiation without emitting any" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "紅外線溫度計透過接收表面的紅外線功率來推算溫度。啞光黑色表面是極佳的輻射體（放射率接近 1），能正常發出對應 90 °C 的紅外線，故 T_Y ≈ 90 °C；亮銀色拋光金屬則是極差的輻射體（放射率極低）兼良好的反射體，只發出極少自身紅外線並反射 25 °C 室溫環境的輻射，令紅外線溫度計嚴重低估其溫度（T_X 遠低於 90 °C）！",
+        "en": "An IR thermometer infers temperature from detected IR intensity. Dull black Y is a good emitter (emissivity ≈ 1), giving T_Y ≈ 90 °C. Polished silver X is a very poor emitter and good reflector, emitting little IR of its own while reflecting weak 25 °C ambient IR, causing T_X to read much lower than 90 °C."
+      }
+    },
+    {
+      "id": "phy_111_x13",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "在某深層地下礦井實驗室中，由於氣壓偏高，純水的實際沸點升至 102.0 °C；同時學生誤用了混有雜質的碎冰（實際熔點為 −3.0 °C）校準下定點。學生把這兩個液柱位置分別標記為「0 °C」及「100 °C」，並將其間均分為 100 等格。當這支溫度計顯示讀數為 40.0 °C 時，被測物的真實溫度是多少？",
+        "en": "In a deep underground mine laboratory, higher atmospheric pressure raises the boiling point of pure water to 102.0 °C; meanwhile, a student mistakenly uses impure melting ice (at −3.0 °C) for the lower fixed point. Marking these two levels as '0 °C' and '100 °C' with 100 equal divisions between them, what is the true temperature when this thermometer reads 40.0 °C?"
+      },
+      "options": [
+        { "id": "A", "zh": "36.6 °C", "en": "36.6 °C" },
+        { "id": "B", "zh": "39.0 °C", "en": "39.0 °C" },
+        { "id": "C", "zh": "41.0 °C", "en": "41.0 °C" },
+        { "id": "D", "zh": "45.0 °C", "en": "45.0 °C" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "刻度「0」對應真實 −3.0 °C，刻度「100」對應真實 102.0 °C，因此整段 100 格實際跨越了 102.0 − (−3.0) = 105.0 °C（每 1 格代表真實 1.05 °C）。當讀數為 40.0 格時，真實溫度比真實下定點（−3.0 °C）高出 40.0 × 1.05 = 42.0 °C，故真實溫度 T = −3.0 + 42.0 = 39.0 °C。",
+        "en": "Mark '0' is true −3.0 °C and mark '100' is true 102.0 °C, so 100 divisions span 102.0 − (−3.0) = 105.0 °C (1.05 °C per division). At reading 40.0, true temperature is −3.0 + 40.0 × 1.05 = −3.0 + 42.0 = 39.0 °C."
+      }
+    },
+    {
+      "id": "phy_111_x14",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "某支水銀溫度計的毛細管在絕大部分位置的橫截面積均為 A，唯獨在刻度「30」至刻度「40」這 10 格長度之間因玻璃內壁過厚，令該段橫截面積減半為 0.5 A。假設廠方在 0 °C 標定「0」後，未有實測 100 °C，而是直接按「正常管段（截面積 A）每升溫 1 °C 上升 1 格」的固定間距印上 0 至 100 的均勻刻度。當真實溫度為 50.0 °C 時，水銀柱頂端會停在哪個刻度讀數？",
+        "en": "A mercury thermometer has a uniform bore cross-sectional area A everywhere EXCEPT between scale marks '30' and '40', where a thick inner wall halves the cross-sectional area to 0.5 A. After marking '0' at 0 °C, the manufacturer prints uniform divisions 0–100 based on the normal rise per 1 °C in a bore of area A (without testing at 100 °C). When the true temperature is 50.0 °C, at which scale mark does the mercury column stop?"
+      },
+      "options": [
+        { "id": "A", "zh": "45.0", "en": "45.0" },
+        { "id": "B", "zh": "50.0", "en": "50.0" },
+        { "id": "C", "zh": "60.0", "en": "60.0" },
+        { "id": "D", "zh": "55.0", "en": "55.0" }
+      ],
+      "answer": "D",
+      "explanation": {
+        "zh": "設正常管段（截面積 A）每 1 格的容積為 V_格。真實 50.0 °C 時，由球泡擠入毛細管的水銀總體積為 50 V_格。分段計算填充高度：(i) 刻度 0 至 30（截面積 A）容納 30 V_格；(ii) 刻度 30 至 40（長 10 格但截面積僅 0.5 A）只能容納 10 × 0.5 = 5 V_格；(iii) 此時餘下水銀體積 = 50 − 30 − 5 = 15 V_格，進入刻度 40 以上正常管段（截面積 A）再上升 15 格，故停在 40 + 15 = 55.0！",
+        "en": "Let V_div be the volume of 1 division in normal bore A. At true 50.0 °C, total mercury volume entering the bore is 50 V_div. Marks 0–30 hold 30 V_div; narrowed marks 30–40 (area 0.5 A) hold only 10 × 0.5 = 5 V_div. The remaining 50 − 30 − 5 = 15 V_div fills 15 normal divisions above mark 40, stopping at 40 + 15 = 55.0."
+      }
+    },
+    {
+      "id": "phy_111_x15",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "電熨斗的自動恆溫開關內有一條水平放置的雙金屬片（上層為金屬 X，下層為金屬 Y），左端固定，右端下方接觸一個可調校高度的導電觸點以接通發熱電路。當溫度升至設定上限時，雙金屬片右端必須「向上彎曲翹起」以脫離下方觸點切斷電流。下列哪項關於兩種金屬熱膨脹係數（α_X、α_Y）的條件，以及「調高電熨斗設定恆溫上限」的觸點調校方法是正確的？",
+        "en": "Inside an electric iron's thermostat, a horizontal bimetallic strip (metal X on top, metal Y on bottom) is fixed at its left end, while its right end rests on an adjustable electrical contact below it to complete the heating circuit. At the target cut-off temperature, the right end must bend UPWARDS to break contact. Which condition on thermal expansivities (α_X, α_Y) and adjustment of the lower contact will RAISE the cut-off temperature?"
+      },
+      "options": [
+        { "id": "A", "zh": "α_X > α_Y；把下方觸點略為向上調高", "en": "α_X > α_Y; move the lower contact slightly upwards" },
+        { "id": "B", "zh": "α_Y > α_X；把下方觸點略為向上調高", "en": "α_Y > α_X; move the lower contact slightly upwards" },
+        { "id": "C", "zh": "α_Y > α_X；把下方觸點略為向下調低", "en": "α_Y > α_X; move the lower contact slightly downwards" },
+        { "id": "D", "zh": "α_X > α_Y；把下方觸點略為向下調低", "en": "α_X > α_Y; move the lower contact slightly downwards" }
+      ],
+      "answer": "B",
+      "explanation": {
+        "zh": "要令雙金屬片受熱時向上彎曲（上層 X 在內圈、下層 Y 在外圈），位於下層外弧的金屬 Y 必須伸長得比上層 X 多，故 α_Y > α_X。若把下方觸點略為「向上調高」（預先頂住雙金屬片），雙金屬片便需要更大的向上彎曲幅度才能脫離觸點斷電，即需要升至更高的溫度才會切斷電流。",
+        "en": "To bend upwards upon heating, bottom layer Y must form the longer outer arc and top layer X the shorter inner arc, requiring α_Y > α_X. Moving the lower contact slightly upwards presses against the strip so a greater upward bend (hence a higher temperature) is needed to break contact."
+      }
     }
+
 
   ]
 }
