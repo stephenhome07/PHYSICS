@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Physics TeacherV5.05</title>
+<title>Physics TeacherV5.06</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
@@ -561,11 +561,13 @@ async function loadQuizMakeup(quizId) {
 }
 
 async function saveQuizMakeup(quizId, studentsMap) {
+  // 不用 merge 深層合併 students，整份覆蓋，確保新增、完成狀態與移除均確實寫入雲端
   await db.collection("quizMakeup").doc(String(quizId)).set({
-    students: studentsMap,
+    students: studentsMap || {},
     updatedAt: new Date().toISOString()
-  }, { merge: true });
+  });
 }
+
 
 async function saveQuizScore(studentId, quizId, record) {
   await db.collection("scores").doc(studentId).collection("quizzes").doc(String(quizId)).set({
@@ -2808,6 +2810,38 @@ function QuizInputAnalysisView({ activeStudents, quizMaps, quizScores, setQuizSc
     return ana.total / ana.max < FAIL_RATIO;
   };
 
+  const [makeupSavedMsg, setMakeupSavedMsg] = useState("");
+  const makeupRef = useRef(makeup);
+  const selectedQuizRef = useRef(selectedQuiz);
+  const mkTimerRef = useRef(null);
+
+  useEffect(() => { makeupRef.current = makeup; }, [makeup]);
+  useEffect(() => {
+    // 切換小測前如有未寫入的備註變更，先寫入舊小測，避免遺失或寫錯卷
+    if (mkTimerRef.current) {
+      clearTimeout(mkTimerRef.current);
+      mkTimerRef.current = null;
+      if (selectedQuizRef.current) {
+        saveQuizMakeup(selectedQuizRef.current, makeupRef.current).catch(console.warn);
+      }
+    }
+    selectedQuizRef.current = selectedQuiz;
+    setMakeupSavedMsg("");
+  }, [selectedQuiz]);
+
+  // 元件卸載前確保排程中的備註變更寫入雲端
+  useEffect(() => {
+    return () => {
+      if (mkTimerRef.current) {
+        clearTimeout(mkTimerRef.current);
+        mkTimerRef.current = null;
+        if (selectedQuizRef.current) {
+          saveQuizMakeup(selectedQuizRef.current, makeupRef.current).catch(console.warn);
+        }
+      }
+    };
+  }, []);
+
   // 建議補測名單：無測 + 不合格（可與手動 makeup 合併顯示）
   const suggestedMakeup = useMemo(() => {
     const list = [];
@@ -2818,37 +2852,72 @@ function QuizInputAnalysisView({ activeStudents, quizMaps, quizScores, setQuizSc
     return list;
   }, [activeStudents, quizScores, selectedQuiz, qList]);
 
-  const ensureMakeupEntry = (sid, category) => {
-    setMakeup(prev => {
-      if (prev[sid]) return prev;
-      return { ...prev, [sid]: { category, status: "PENDING", remark: "" } };
-    });
-  };
-
-  const persistMakeup = async (nextMap) => {
+  const persistMakeup = async (nextMap, targetQuizId) => {
+    const qid = targetQuizId || selectedQuizRef.current;
+    if (!qid) return;
     setMakeupSaving(true);
+    setMakeupSavedMsg("儲存中…");
     try {
-      await saveQuizMakeup(selectedQuiz, nextMap);
-      setMakeup(nextMap);
-    } catch (e) { alert(e.message); }
-    setMakeupSaving(false);
+      await saveQuizMakeup(qid, nextMap);
+      if (qid === selectedQuizRef.current) {
+        setMakeup(nextMap);
+        makeupRef.current = nextMap;
+        const nowStr = new Date().toLocaleTimeString("zh-HK", { hour12: false });
+        setMakeupSavedMsg(`✓ 已儲存 (${nowStr})`);
+      }
+    } catch (e) {
+      setMakeupSavedMsg("❌ 儲存失敗");
+      alert("儲存補測紀錄失敗：" + e.message);
+    } finally {
+      setMakeupSaving(false);
+    }
   };
 
-  const updateMakeupField = (sid, patch) => {
-    const next = { ...makeup, [sid]: { category: "ABSENT", status: "PENDING", remark: "", ...(makeup[sid] || {}), ...patch } };
+  // 單人按「加入」：立即寫入 Firestore（修正原本只改畫面不存檔的問題）
+  const ensureMakeupEntry = (sid, category) => {
+    const cur = makeupRef.current || {};
+    if (cur[sid]) return;
+    const next = { ...cur, [sid]: { category, status: "PENDING", remark: "" } };
     setMakeup(next);
-    // debounce write
-    if (window.__mkTimer) clearTimeout(window.__mkTimer);
-    window.__mkTimer = setTimeout(() => persistMakeup(next), 500);
+    makeupRef.current = next;
+    persistMakeup(next, selectedQuizRef.current);
+  };
+
+  // 更新欄位：類別與「未完成／已完成」下拉選單即時存檔（immediate=true）；備註打字防抖 400ms
+  const updateMakeupField = (sid, patch, immediate = false) => {
+    const cur = makeupRef.current || {};
+    const next = {
+      ...cur,
+      [sid]: { category: "ABSENT", status: "PENDING", remark: "", ...(cur[sid] || {}), ...patch }
+    };
+    setMakeup(next);
+    makeupRef.current = next;
+
+    if (mkTimerRef.current) {
+      clearTimeout(mkTimerRef.current);
+      mkTimerRef.current = null;
+    }
+    const targetQuiz = selectedQuizRef.current;
+    if (immediate) {
+      persistMakeup(next, targetQuiz);
+    } else {
+      setMakeupSavedMsg("輸入中…");
+      mkTimerRef.current = setTimeout(() => {
+        mkTimerRef.current = null;
+        persistMakeup(makeupRef.current, targetQuiz);
+      }, 400);
+    }
   };
 
   const addSuggestedToMakeup = () => {
-    const next = { ...makeup };
+    const next = { ...(makeupRef.current || {}) };
     suggestedMakeup.forEach(({ student: s, category }) => {
       if (!next[s.id]) next[s.id] = { category, status: "PENDING", remark: "" };
       else next[s.id] = { ...next[s.id], category: next[s.id].category || category };
     });
-    persistMakeup(next);
+    setMakeup(next);
+    makeupRef.current = next;
+    persistMakeup(next, selectedQuizRef.current);
   };
 
   const buildMakeupPrompt = () => {
@@ -3119,38 +3188,97 @@ function QuizInputAnalysisView({ activeStudents, quizMaps, quizScores, setQuizSc
       <div className="bg-white rounded-2xl border p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-bold text-lg">補測管理 · {selectedQuiz}</h3>
-            <p className="text-xs text-slate-500">兩類：無測過、不合格（&lt;50%）。Prompt 會用<strong>個人失分題 + topicId + 課程大綱</strong>。</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-bold text-lg">補測管理 · {selectedQuiz}</h3>
+              {Object.keys(makeup).length > 0 && (
+                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  已完成 {Object.values(makeup).filter(m => m?.status === "DONE").length} / {Object.keys(makeup).length} 人
+                </span>
+              )}
+              {makeupSavedMsg && (
+                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                  makeupSavedMsg.startsWith("✓") ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                  : makeupSavedMsg.startsWith("❌") ? "bg-rose-50 text-rose-700 border border-rose-200"
+                  : "bg-amber-50 text-amber-700 border border-amber-200"
+                }`}>
+                  {makeupSavedMsg}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-500 mt-0.5">兩類：無測過、不合格（&lt;50%）。加入或切換完成狀態會即時寫入雲端。</p>
           </div>
-          <button className="text-sm font-black px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-md border-2 border-amber-600" onClick={addSuggestedToMakeup}>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={makeupSaving}
+              className="text-xs font-black px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 disabled:opacity-50"
+              onClick={() => persistMakeup(makeupRef.current, selectedQuizRef.current)}
+            >
+              {makeupSaving ? "儲存中…" : "💾 手動同步儲存"}
+            </button>
+            <button
+              type="button"
+              className="text-sm font-black px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-md border-2 border-amber-600"
+              onClick={addSuggestedToMakeup}
+            >
               ＋ 加入建議名單（無測 + 不合格）
             </button>
+          </div>
         </div>
+
         <div className="grid md:grid-cols-2 gap-3 text-sm">
           <div className="border rounded-xl p-3 bg-slate-50">
-            <div className="font-bold text-slate-600 text-xs mb-2">無測過（{suggestedMakeup.filter(x=>x.category==="ABSENT").length}）</div>
-            <div className="max-h-28 overflow-auto space-y-1">
-              {suggestedMakeup.filter(x=>x.category==="ABSENT").map(({student:s}) => (
-                <div key={s.id} className="flex justify-between text-xs">
-                  <span>{s.class}-{s.num} {s.name}</span>
-                  <button className="text-indigo-600 font-bold" onClick={()=>ensureMakeupEntry(s.id,"ABSENT")}>加入</button>
-                </div>
-              ))}
+            <div className="font-bold text-slate-600 text-xs mb-2">無測過（{suggestedMakeup.filter(x => x.category === "ABSENT").length}）</div>
+            <div className="max-h-32 overflow-auto space-y-1.5">
+              {suggestedMakeup.filter(x => x.category === "ABSENT").map(({ student: s }) => {
+                const entry = makeup[s.id];
+                return (
+                  <div key={s.id} className="flex justify-between items-center text-xs">
+                    <span>{s.class}-{s.num} {s.name}</span>
+                    {entry ? (
+                      <span className={`px-2 py-0.5 rounded font-bold text-[11px] ${
+                        entry.status === "DONE" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+                      }`}>
+                        {entry.status === "DONE" ? "✓ 已完成" : "已在名單"}
+                      </span>
+                    ) : (
+                      <button type="button" className="text-indigo-600 hover:underline font-bold" onClick={() => ensureMakeupEntry(s.id, "ABSENT")}>
+                        ＋ 加入
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
+
           <div className="border rounded-xl p-3 bg-rose-50/50">
-            <div className="font-bold text-rose-700 text-xs mb-2">不合格（{suggestedMakeup.filter(x=>x.category==="FAIL").length}）</div>
-            <div className="max-h-28 overflow-auto space-y-1">
-              {suggestedMakeup.filter(x=>x.category==="FAIL").map(({student:s}) => (
-                <div key={s.id} className="flex justify-between text-xs">
-                  <span>{s.class}-{s.num} {s.name}</span>
-                  <button className="text-indigo-600 font-bold" onClick={()=>ensureMakeupEntry(s.id,"FAIL")}>加入</button>
-                </div>
-              ))}
+            <div className="font-bold text-rose-700 text-xs mb-2">不合格（{suggestedMakeup.filter(x => x.category === "FAIL").length}）</div>
+            <div className="max-h-32 overflow-auto space-y-1.5">
+              {suggestedMakeup.filter(x => x.category === "FAIL").map(({ student: s }) => {
+                const entry = makeup[s.id];
+                return (
+                  <div key={s.id} className="flex justify-between items-center text-xs">
+                    <span>{s.class}-{s.num} {s.name}</span>
+                    {entry ? (
+                      <span className={`px-2 py-0.5 rounded font-bold text-[11px] ${
+                        entry.status === "DONE" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+                      }`}>
+                        {entry.status === "DONE" ? "✓ 已完成" : "已在名單"}
+                      </span>
+                    ) : (
+                      <button type="button" className="text-indigo-600 hover:underline font-bold" onClick={() => ensureMakeupEntry(s.id, "FAIL")}>
+                        ＋ 加入
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
-        <div className="overflow-auto max-h-64 border rounded-xl">
+
+        <div className="overflow-auto max-h-72 border rounded-xl">
           <table className="min-w-full text-xs">
             <thead className="bg-slate-50 sticky top-0">
               <tr>
@@ -3169,39 +3297,63 @@ function QuizInputAnalysisView({ activeStudents, quizMaps, quizScores, setQuizSc
               {Object.keys(makeup).map(sid => {
                 const s = activeStudents.find(x => x.id === sid);
                 const m = makeup[sid] || {};
+                const isDone = m.status === "DONE";
                 return (
-                  <tr key={sid} className="border-t">
-                    <td className="px-2 py-1">
-                      <input type="checkbox" checked={makeupSel.includes(sid)}
-                        onChange={() => setMakeupSel(prev => prev.includes(sid) ? prev.filter(x=>x!==sid) : [...prev, sid])} />
+                  <tr key={sid} className={`border-t ${isDone ? "bg-emerald-50/30" : ""}`}>
+                    <td className="px-2 py-1.5">
+                      <input
+                        type="checkbox"
+                        checked={makeupSel.includes(sid)}
+                        onChange={() => setMakeupSel(prev => prev.includes(sid) ? prev.filter(x => x !== sid) : [...prev, sid])}
+                      />
                     </td>
-                    <td className="px-2 py-1 font-semibold">{s ? `${s.class}-${s.num} ${s.name}` : sid}</td>
-                    <td className="px-2 py-1 text-center">
-                      <select className="border rounded text-[11px] font-bold" value={m.category || "ABSENT"}
-                        onChange={e => updateMakeupField(sid, { category: e.target.value })}>
+                    <td className="px-2 py-1.5 font-semibold">{s ? `${s.class}-${s.num} ${s.name}` : sid}</td>
+                    <td className="px-2 py-1.5 text-center">
+                      <select
+                        className="border rounded px-1.5 py-1 text-[11px] font-bold bg-white"
+                        value={m.category || "ABSENT"}
+                        onChange={e => updateMakeupField(sid, { category: e.target.value }, true)}
+                      >
                         <option value="ABSENT">無測過</option>
                         <option value="FAIL">不合格</option>
                       </select>
                     </td>
-                    <td className="px-2 py-1 text-center">
-                      <select className={`border rounded text-[11px] font-bold ${m.status==="DONE"?"bg-emerald-50 text-emerald-700":"bg-amber-50 text-amber-800"}`}
+                    <td className="px-2 py-1.5 text-center">
+                      <select
+                        className={`border rounded px-2 py-1 text-[11px] font-black ${
+                          isDone ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-amber-50 text-amber-800 border-amber-200"
+                        }`}
                         value={m.status || "PENDING"}
-                        onChange={e => updateMakeupField(sid, { status: e.target.value })}>
+                        onChange={e => updateMakeupField(sid, { status: e.target.value }, true)}
+                      >
                         <option value="PENDING">未完成</option>
-                        <option value="DONE">已完成</option>
+                        <option value="DONE">已完成 ✓</option>
                       </select>
                     </td>
-                    <td className="px-2 py-1">
-                      <input className="w-full border rounded px-2 py-1 text-[11px]" placeholder="例：只完成 Q1–2，放學再來"
+                    <td className="px-2 py-1.5">
+                      <input
+                        className="w-full border rounded px-2 py-1 text-[11px]"
+                        placeholder="例：只完成 Q1–2，放學再來"
                         value={m.remark || ""}
-                        onChange={e => updateMakeupField(sid, { remark: e.target.value })} />
+                        onChange={e => updateMakeupField(sid, { remark: e.target.value }, false)}
+                        onBlur={e => updateMakeupField(sid, { remark: e.target.value }, true)}
+                      />
                     </td>
-                    <td className="px-2 py-1 text-center">
-                      <button className="text-rose-600 font-bold" onClick={() => {
-                        const next = { ...makeup }; delete next[sid];
-                        persistMakeup(next);
-                        setMakeupSel(prev => prev.filter(x => x !== sid));
-                      }}>移除</button>
+                    <td className="px-2 py-1.5 text-center">
+                      <button
+                        type="button"
+                        className="text-rose-600 hover:underline font-bold"
+                        onClick={() => {
+                          const next = { ...(makeupRef.current || {}) };
+                          delete next[sid];
+                          setMakeup(next);
+                          makeupRef.current = next;
+                          persistMakeup(next, selectedQuizRef.current);
+                          setMakeupSel(prev => prev.filter(x => x !== sid));
+                        }}
+                      >
+                        移除
+                      </button>
                     </td>
                   </tr>
                 );
@@ -3209,28 +3361,33 @@ function QuizInputAnalysisView({ activeStudents, quizMaps, quizScores, setQuizSc
             </tbody>
           </table>
         </div>
+
         <div className="rounded-2xl border-2 border-violet-300 bg-violet-50 p-4 space-y-3">
           <div className="font-black text-violet-900 text-base">補測 AI Prompt</div>
           <p className="text-xs text-violet-800">會附上<strong>每位學生個人弱點（含 topicId）</strong>與<strong>課程大綱</strong>；Gemini 原生 Quiz 測驗。</p>
           <div className="grid sm:grid-cols-3 gap-3">
             <label className="text-sm font-bold text-slate-700">難度
-              <select className="mt-1 w-full border-2 border-violet-200 rounded-lg px-3 py-2 text-sm" value={mkLevel} onChange={e=>setMkLevel(e.target.value)}>
+              <select className="mt-1 w-full border-2 border-violet-200 rounded-lg px-3 py-2 text-sm" value={mkLevel} onChange={e => setMkLevel(e.target.value)}>
                 <option value="淺">淺</option><option value="中">中</option><option value="深">深</option>
               </select>
             </label>
             <label className="text-sm font-bold text-slate-700">MC（預設 10）
-              <input type="number" min={0} className="mt-1 w-full border-2 border-violet-200 rounded-lg px-3 py-2 text-sm" value={mkMc} onChange={e=>setMkMc(parseInt(e.target.value)||0)} />
+              <input type="number" min={0} className="mt-1 w-full border-2 border-violet-200 rounded-lg px-3 py-2 text-sm" value={mkMc} onChange={e => setMkMc(parseInt(e.target.value) || 0)} />
             </label>
             <label className="text-sm font-bold text-slate-700">LQ
-              <input type="number" min={0} className="mt-1 w-full border-2 border-violet-200 rounded-lg px-3 py-2 text-sm" value={mkLq} onChange={e=>setMkLq(parseInt(e.target.value)||0)} />
+              <input type="number" min={0} className="mt-1 w-full border-2 border-violet-200 rounded-lg px-3 py-2 text-sm" value={mkLq} onChange={e => setMkLq(parseInt(e.target.value) || 0)} />
             </label>
           </div>
-          <button className="w-full sm:w-auto bg-violet-600 hover:bg-violet-700 text-white font-black px-6 py-3 rounded-xl text-base shadow"
-            onClick={() => navigator.clipboard.writeText(buildMakeupPrompt()).then(()=>alert("已複製補測 Prompt")).catch(()=>alert("複製失敗"))}>
+          <button
+            type="button"
+            className="w-full sm:w-auto bg-violet-600 hover:bg-violet-700 text-white font-black px-6 py-3 rounded-xl text-base shadow"
+            onClick={() => navigator.clipboard.writeText(buildMakeupPrompt()).then(() => alert("已複製補測 Prompt")).catch(() => alert("複製失敗"))}
+          >
             複製補測 AI Prompt（{makeupSel.length || Object.keys(makeup).length} 人）
           </button>
         </div>
       </div>
+
 
       {/* 整班弱點分析 */}
       <div className="bg-white rounded-2xl border p-5 space-y-5">
