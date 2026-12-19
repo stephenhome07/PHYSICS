@@ -1800,6 +1800,68 @@ ${batchText}
   // =========================================================================
   // 3. 學生端元件：SelfStudyStudentPracticeView（v2.0 多元互動操練引擎）
   // =========================================================================
+  // =========================================================================
+// 錯題概念追問引擎（標準一換一確認：自動比對物理/化學概念詞彙抽同類新題）
+// =========================================================================
+const __ZH_STOP = new Set(["如圖","所示","下列","哪項","哪些","正確","錯誤","什麼","甚麼","多少","計算","求該","溫度","物體","學生","實驗","因為","所以","代表","可以","一個","之間","過程","變化","關係","情況","敘述","推斷","分析","比較","圖中","直接","點擊","位置","標記","拖拉","配對","假設","已知","時間","單位"]);
+const __EN_STOP = new Set(["which","following","shown","correct","statements","statement","temperature","what","when","where","that","this","with","from","into","have","does","will","find","below","above","diagram","graph","click","directly","match","each","true","false","assuming"]);
+
+function preparePracticeQuestion(q) {
+  return {
+    ...q,
+    origId: q.origId || q.id,
+    shuffledOptions: Array.isArray(q.options) ? shuffleArray(q.options) : [],
+    shuffledDraggables: Array.isArray(q.draggables) ? shuffleArray(q.draggables) : [],
+    shuffledUnits: Array.isArray(q.unitOptions) ? shuffleArray(q.unitOptions) : []
+  };
+}
+
+function extractConceptTokens(q) {
+  const tokens = new Set();
+  const raw = [q?.stem?.zh, q?.stem?.en, q?.explanation?.zh, q?.explanation?.en].filter(Boolean).join(" ");
+  const zhChunks = raw.match(/[\u4e00-\u9fa5]{2,}/g) || [];
+  zhChunks.forEach(chunk => {
+    for (let i = 0; i <= chunk.length - 2; i++) {
+      const bi = chunk.slice(i, i + 2);
+      if (!__ZH_STOP.has(bi)) tokens.add(bi);
+    }
+  });
+  const enWords = raw.toLowerCase().match(/[a-z]{4,}/g) || [];
+  enWords.forEach(w => { if (!__EN_STOP.has(w)) tokens.add(w); });
+  return tokens;
+}
+
+function pickTwinFollowupQuestion(missedQ, allBankQs, usedIdsSet) {
+  const DIFF_RANK = { EASY: 1, NORMAL: 2, HARD: 3, HELL: 4 };
+  const targetRank = DIFF_RANK[normalizeDiff(missedQ?.difficulty)] || 2;
+  const targetTokens = extractConceptTokens(missedQ);
+  const missedOrigId = String(missedQ?.origId || missedQ?.id || "");
+  const pool = (Array.isArray(allBankQs) ? allBankQs : []).filter(c => {
+    const cid = String(c?.id || "");
+    return cid && cid !== missedOrigId && !(usedIdsSet && usedIdsSet.has(cid));
+  });
+
+  if (pool.length > 0) {
+    let best = null, bestScore = -1;
+    pool.forEach(cand => {
+      let score = Math.random() * 0.4;
+      if (missedQ?.concept && cand?.concept && missedQ.concept === cand.concept) score += 100;
+      const cTokens = extractConceptTokens(cand);
+      cTokens.forEach(t => { if (targetTokens.has(t)) score += 3; });
+      const cRank = DIFF_RANK[normalizeDiff(cand.difficulty)] || 2;
+      if (cRank === targetRank) score += 2.5;
+      else if (cRank <= Math.max(2, targetRank)) score += 1.5;
+      if (score > bestScore) { bestScore = score; best = cand; }
+    });
+    if (best) {
+      if (usedIdsSet && best.id) usedIdsSet.add(String(best.id));
+      return preparePracticeQuestion(best);
+    }
+  }
+  // 保底：若題庫無其他未用題目，將原錯題重新洗牌再考一次
+  return preparePracticeQuestion(missedQ);
+}
+
   function SelfStudyStudentPracticeView(props) {
     const { student, refreshTick, initialTopicKey, onPointsUpdated } = props || {};
     const db = props?.db || (window.firebase ? window.firebase.firestore() : null);
@@ -1825,6 +1887,11 @@ ${batchText}
     const [roundTicket, setRoundTicket] = useState(null);
     const [roundLogMeta, setRoundLogMeta] = useState(null);
     const [rewardState, setRewardState] = useState(null);
+const [followupQueue, setFollowupQueue] = useState([]);
+const [followupAns, setFollowupAns] = useState(undefined);
+const [followupStats, setFollowupStats] = useState({ totalConcepts: 0, cleared: 0, attempts: 0 });
+const followupUsedIdsRef = useRef(new Set());
+
     const settledAttemptRef = useRef("");
 
     useEffect(() => {
@@ -1949,17 +2016,86 @@ ${batchText}
         }
 
         settledAttemptRef.current = "";
-        setSelectedDiff(targetDiff); setRoundTicket(ticketRes); setRoundLogMeta({ attemptId, logDate, startedAt });
-        setQuizItems(picked); setCurrentIdx(0); setAnswersMap({}); setRewardState(null); setStage("quiz");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (err) { alert((lang === "en" ? "Failed to start: " : "啟動練習失敗：") + err.message); }
-      finally { setStartingRound(false); }
-    };
+             if (!loadedBank && bank) setLoadedBank(bank);
+      followupUsedIdsRef.current = new Set(picked.map((x, idx) => String(x.id || idx)));
+      setFollowupQueue([]); setFollowupAns(undefined); setFollowupStats({ totalConcepts: 0, cleared: 0, attempts: 0 });
+      setSelectedDiff(targetDiff); setRoundTicket(ticketRes); setRoundLogMeta({ attemptId, logDate, startedAt });
+      setQuizItems(picked); setCurrentIdx(0); setAnswersMap({}); setRewardState(null); setStage("quiz");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) { alert((lang === "en" ? "Failed to start: " : "啟動練習失敗：") + err.message); }
+    finally { setStartingRound(false); }
+  };
 
-    const submitQuestionAnswer = (ansPayload) => {
-      if (answersMap[currentIdx] !== undefined) return;
-      setAnswersMap(prev => ({ ...prev, [currentIdx]: ansPayload }));
-    };
+  const submitQuestionAnswer = (ansPayload) => {
+    if (stage === "followup") {
+      if (followupAns !== undefined) return;
+      setFollowupAns(ansPayload);
+      return;
+    }
+    if (answersMap[currentIdx] !== undefined) return;
+    setAnswersMap(prev => ({ ...prev, [currentIdx]: ansPayload }));
+  };
+
+  const getAllLoadedQuestions = () => {
+    const cacheUrl = String(currentTopicMeta?.questionBankUrl || "").trim();
+    const bankObj = loadedBank || __questionBankMemCache[cacheUrl];
+    return Array.isArray(bankObj?.questions) ? bankObj.questions : quizItems;
+  };
+
+  const startFollowupOrFinish = () => {
+    const missed = quizItems
+      .map((item, idx) => ({ item, idx, ok: evaluateQuestion(item, answersMap[idx], lang).ok }))
+      .filter(x => !x.ok);
+    if (missed.length === 0) {
+      finishAndSettlePoints();
+      return;
+    }
+    const allQs = getAllLoadedQuestions();
+    const queue = missed.map((m, i) => ({
+      fuKey: `fu_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+      origIdx: m.idx,
+      missedQ: m.item,
+      question: pickTwinFollowupQuestion(m.item, allQs, followupUsedIdsRef.current),
+      failCount: 0
+    }));
+    setFollowupQueue(queue);
+    setFollowupAns(undefined);
+    setFollowupStats({ totalConcepts: queue.length, cleared: 0, attempts: 0 });
+    setStage("followup");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const advanceFollowupAfterAnswer = (isCorrect) => {
+    if (!followupQueue.length) { finishAndSettlePoints(); return; }
+    if (isCorrect) {
+      const nextCleared = followupStats.cleared + 1;
+      const nextAttempts = followupStats.attempts + 1;
+      setFollowupStats(prev => ({ ...prev, cleared: nextCleared, attempts: nextAttempts }));
+      if (followupQueue.length <= 1) {
+        setFollowupQueue([]);
+        setFollowupAns(undefined);
+        finishAndSettlePoints();
+        return;
+      }
+      setFollowupQueue(prev => prev.slice(1));
+      setFollowupAns(undefined);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const cur = followupQueue[0];
+      const allQs = getAllLoadedQuestions();
+      const nextTwin = pickTwinFollowupQuestion(cur.missedQ, allQs, followupUsedIdsRef.current);
+      const retryItem = {
+        ...cur,
+        fuKey: `fu_${Date.now()}_r_${Math.random().toString(36).slice(2, 6)}`,
+        question: nextTwin,
+        failCount: (cur.failCount || 0) + 1
+      };
+      setFollowupStats(prev => ({ ...prev, attempts: prev.attempts + 1 }));
+      setFollowupQueue(prev => [...prev.slice(1), retryItem]);
+      setFollowupAns(undefined);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
     const finishAndSettlePoints = async () => {
       setStage("result");
@@ -2024,54 +2160,79 @@ ${batchText}
       return h("div", { className: "space-y-5" }, renderTopHeaderAndQuotaBar(), h("div", { className: "bg-white rounded-3xl border p-12 text-center text-slate-400" }, lang === "en" ? "No published practice topics yet." : "目前尚未有開放操練的課題題庫。"));
     }
 
-    if (stage === "quiz" && quizItems.length > 0) {
-      const q = quizItems[currentIdx];
-      const qType = normalizeQuestionType(q), qTypeMeta = QUESTION_TYPES[qType] || QUESTION_TYPES.mc;
-      const submittedAns = answersMap[currentIdx], hasAnswered = submittedAns !== undefined;
-      const ev = hasAnswered ? evaluateQuestion(q, submittedAns, lang) : null;
-      const isLast = currentIdx === quizItems.length - 1;
-      const diffMeta = DIFF_CONFIG[selectedDiff] || DIFF_CONFIG.EASY;
-      const topicTitle = pickBilingual(currentTopicMeta?.titleZh, currentTopicMeta?.titleEn, lang) || selectedTopicKey;
-      const stemText = pickBilingual(q.stem?.zh, q.stem?.en, lang);
-      const expText = pickBilingual(q.explanation?.zh, q.explanation?.en, lang);
-      const LETTERS = ["A", "B", "C", "D", "E", "F"];
-      const correctSlotIdx = qType === "mc" ? (q.shuffledOptions || []).findIndex(o => String(o.id) === String(q.answer)) : -1;
-      const correctSlotLetter = correctSlotIdx >= 0 ? LETTERS[correctSlotIdx] : "";
+    if ((stage === "quiz" && quizItems.length > 0) || (stage === "followup" && followupQueue.length > 0)) {
+  const isFollowup = stage === "followup";
+  const curFu = isFollowup ? followupQueue[0] : null;
+  const q = isFollowup ? { ...curFu.question, id: curFu.fuKey } : quizItems[currentIdx];
+  const qType = normalizeQuestionType(q), qTypeMeta = QUESTION_TYPES[qType] || QUESTION_TYPES.mc;
+  const submittedAns = isFollowup ? followupAns : answersMap[currentIdx], hasAnswered = submittedAns !== undefined;
+  const ev = hasAnswered ? evaluateQuestion(q, submittedAns, lang) : null;
+  const isLast = !isFollowup && (currentIdx === quizItems.length - 1);
+  const missedCountNow = (!isFollowup && isLast && hasAnswered)
+    ? quizItems.reduce((acc, item, idx) => acc + (evaluateQuestion(item, answersMap[idx], lang).ok ? 0 : 1), 0)
+    : 0;
+  const diffMeta = DIFF_CONFIG[selectedDiff] || DIFF_CONFIG.EASY;
+  const topicTitle = pickBilingual(currentTopicMeta?.titleZh, currentTopicMeta?.titleEn, lang) || selectedTopicKey;
+  const stemText = pickBilingual(q.stem?.zh, q.stem?.en, lang);
+  const expText = pickBilingual(q.explanation?.zh, q.explanation?.en, lang);
+  const missedHintText = (isFollowup && curFu?.failCount >= 1)
+    ? pickBilingual(curFu.missedQ?.explanation?.zh, curFu.missedQ?.explanation?.en, lang)
+    : "";
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  const correctSlotIdx = qType === "mc" ? (q.shuffledOptions || []).findIndex(o => String(o.id) === String(q.answer)) : -1;
+  const correctSlotLetter = correctSlotIdx >= 0 ? LETTERS[correctSlotIdx] : "";
 
-      return h("div", { className: "space-y-5" },
-        renderTopHeaderAndQuotaBar(),
-        h("div", { className: "bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5" },
-          h("div", { className: "flex flex-wrap items-center justify-between gap-2 pb-3 border-b" },
-            h("div", { className: "flex flex-wrap items-center gap-2" },
-              h("span", { className: "px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-black mono" }, selectedTopicKey),
-              h("span", { className: "font-bold text-sm text-slate-700" }, topicTitle),
-              h("span", { className: `px-2.5 py-0.5 rounded-full text-xs font-black border ${diffMeta.cls}` }, `${lang === "en" ? diffMeta.en : diffMeta.zh} (+${diffMeta.points}💎)`),
-              h("span", { className: `px-2.5 py-0.5 rounded-full text-xs font-black border ${qTypeMeta.badge}` }, lang === "en" ? qTypeMeta.en : qTypeMeta.zh),
-              roundTicket?.hasTicket
-                ? h("span", { className: "px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-100 text-amber-900" }, lang === "en" ? `🎟️ Quota Locked (+${diffMeta.points} pts)` : `🎟️ 已鎖定今日獎勵（完場 +${diffMeta.points} 分）`)
-                : h("span", { className: "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600" }, lang === "en" ? "Free Practice (0 pts)" : "無獎自由溫習")
-            ),
-            h("button", {
-              type: "button",
-              onClick: () => {
-                const msg = roundTicket?.hasTicket
-                  ? (lang === "en" ? `⚠️ 1 daily reward chance was ALREADY used! Quitting forfeits +${diffMeta.points} pts. Quit anyway?` : `⚠️ 本局已扣除 1 次「今日獎勵」機會！中途離開將無法領取 +${diffMeta.points} 積分且不獲退還。確定離開？`)
-                  : (lang === "en" ? "Quit practice?" : "確定離開本次練習？");
-                if (confirm(msg)) setStage("select");
-              },
-              className: "text-xs font-bold text-slate-400 hover:text-rose-600 px-2 py-1"
-            }, lang === "en" ? "✕ Quit" : "✕ 離開練習")
-          ),
+  return h("div", { className: "space-y-5" },
+    renderTopHeaderAndQuotaBar(),
+    h("div", { className: "bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5" },
+      h("div", { className: "flex flex-wrap items-center justify-between gap-2 pb-3 border-b" },
+        h("div", { className: "flex flex-wrap items-center gap-2" },
+          h("span", { className: "px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-black mono" }, selectedTopicKey),
+          h("span", { className: "font-bold text-sm text-slate-700" }, topicTitle),
+          h("span", { className: `px-2.5 py-0.5 rounded-full text-xs font-black border ${diffMeta.cls}` }, `${lang === "en" ? diffMeta.en : diffMeta.zh} (+${diffMeta.points}💎)`)
+        ),
+        h("button", {
+          type: "button",
+          onClick: () => {
+            const msg = roundTicket?.hasTicket
+              ? (lang === "en" ? `⚠️ 1 daily reward chance was ALREADY used! Quitting forfeits +${diffMeta.points} pts. Quit anyway?` : `⚠️ 本局已扣除 1 次「今日獎勵」機會！中途離開將無法領取 +${diffMeta.points} 積分且不獲退還。確定離開？`)
+              : (lang === "en" ? "Quit practice?" : "確定離開本次練習？");
+            if (confirm(msg)) setStage("select");
+          },
+          className: "text-xs font-bold text-slate-400 hover:text-rose-600 px-2 py-1"
+        }, lang === "en" ? "✕ Quit" : "✕ 離開練習")
+      ),
+      isFollowup && h("div", { className: "rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2" },
+        h("div", { className: "text-xs sm:text-sm font-black text-amber-950" },
+          lang === "en"
+            ? `🩺 Concept Mastery Follow-up (From missed Q${curFu.origIdx + 1}) — Answer correctly to confirm understanding!`
+            : `🩺 錯題概念追問確認（源自第 ${curFu.origIdx + 1} 題錯題）—— 答對同類題即可確認掌握！`
+        ),
+        h("span", { className: "px-2.5 py-1 rounded-xl bg-white border border-amber-300 text-xs font-black text-amber-900" },
+          lang === "en"
+            ? `Cleared ${followupStats.cleared}/${followupStats.totalConcepts} · ${followupQueue.length} left`
+            : `已掌握 ${followupStats.cleared}/${followupStats.totalConcepts} · 剩餘 ${followupQueue.length} 題待清零`
+        )
+      ),
+      missedHintText && h("div", { className: "rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5 text-xs text-indigo-950 space-y-1" },
+        h("div", { className: "font-black text-indigo-700" }, lang === "en" ? "💡 Concept Hint (Review before answering):" : "💡 概念錦囊提示（請先溫習以下重點再作答）："),
+        h("div", { className: "leading-relaxed font-medium" }, missedHintText)
+      ),
+      h("div", { className: "space-y-1.5" },
+        h("div", { className: "flex justify-between text-xs font-black text-slate-500" },
+          h("span", null, isFollowup
+            ? (lang === "en" ? `Follow-up Queue: ${followupStats.cleared + 1} / ${followupStats.totalConcepts}` : `概念清零進度：${followupStats.cleared + 1} / ${followupStats.totalConcepts}`)
+            : (lang === "en" ? `Question ${currentIdx + 1} / ${quizItems.length}` : `第 ${currentIdx + 1} / ${quizItems.length} 題`)),
+          h("span", { className: `px-2 py-0.5 rounded-md border text-[11px] ${qTypeMeta.badge}` }, lang === "en" ? qTypeMeta.en : qTypeMeta.zh)
+        ),
+        h("div", { className: "h-2 rounded-full bg-slate-100 overflow-hidden" },
+          h("div", {
+            className: "h-full transition-all duration-300 " + (isFollowup ? "bg-emerald-500" : "bg-indigo-600"),
+            style: { width: `${isFollowup ? ((followupStats.cleared + (hasAnswered && ev?.ok ? 1 : 0)) / Math.max(1, followupStats.totalConcepts)) * 100 : ((currentIdx + 1) / quizItems.length) * 100}%` }
+          })
+        )
+      ),
 
-          h("div", { className: "space-y-1.5" },
-            h("div", { className: "flex justify-between text-xs font-black text-slate-500" },
-              h("span", null, lang === "en" ? `Question ${currentIdx + 1} of ${quizItems.length}` : `第 ${currentIdx + 1} / ${quizItems.length} 題`),
-              h("span", null, `${Math.round(((currentIdx + (hasAnswered ? 1 : 0)) / quizItems.length) * 100)}%`)
-            ),
-            h("div", { className: "w-full h-2.5 bg-slate-100 rounded-full overflow-hidden" },
-              h("div", { className: "h-full bg-indigo-600 transition-all duration-300", style: { width: `${((currentIdx + (hasAnswered ? 1 : 0)) / quizItems.length) * 100}%` } })
-            )
-          ),
 
           h("div", { className: "text-base sm:text-lg font-bold text-slate-800 leading-relaxed whitespace-pre-line bg-slate-50/80 rounded-2xl p-4 border border-slate-100" }, stemText),
 
@@ -2112,11 +2273,28 @@ ${batchText}
               ),
               expText && h("div", { className: "text-sm leading-relaxed whitespace-pre-line text-slate-700 pt-1" }, expText)
             ),
-            h("div", { className: "flex justify-end" },
-              !isLast
-                ? h("button", { type: "button", onClick: () => setCurrentIdx(i => i + 1), className: "bg-indigo-600 hover:bg-indigo-700 text-white font-black px-6 py-3 rounded-2xl text-sm shadow-sm transition" }, lang === "en" ? "Next Question →" : "下一題 →")
-                : h("button", { type: "button", onClick: finishAndSettlePoints, className: "bg-emerald-600 hover:bg-emerald-700 text-white font-black px-6 py-3 rounded-2xl text-sm shadow-sm transition" }, roundTicket?.hasTicket ? (lang === "en" ? `🏆 Finish & Claim +${diffMeta.points} Pts` : `🏆 完成並領取 +${diffMeta.points} 積分`) : (lang === "en" ? "🏆 Finish Practice" : "🏆 完成練習並檢視成績"))
+                        h("div", { className: "flex justify-end" },
+              isFollowup
+                ? (ev?.ok
+                    ? h("button", {
+                        type: "button", onClick: () => advanceFollowupAfterAnswer(true),
+                        className: "bg-emerald-600 hover:bg-emerald-700 text-white font-black px-6 py-3 rounded-2xl text-sm shadow-sm transition"
+                      }, followupQueue.length <= 1
+                        ? (roundTicket?.hasTicket
+                            ? (lang === "en" ? `🏆 All Concepts Mastered! Claim +${diffMeta.points} Pts` : `🏆 錯題概念全數清零！領取 +${diffMeta.points} 積分`)
+                            : (lang === "en" ? "🏆 All Concepts Mastered! View Results" : "🏆 錯題概念全數清零！檢視成績"))
+                        : (lang === "en" ? `✅ Concept Mastered! Next (${followupQueue.length - 1} left) →` : `✅ 概念已確認明白！下一個（剩餘 ${followupQueue.length - 1} 個） →`))
+                    : h("button", {
+                        type: "button", onClick: () => advanceFollowupAfterAnswer(false),
+                        className: "bg-amber-600 hover:bg-amber-700 text-white font-black px-6 py-3 rounded-2xl text-sm shadow-sm transition"
+                      }, lang === "en" ? "🔄 Not Yet Mastered — Try Another Question on This Concept →" : "🔄 尚未掌握，換題再確認此概念 →"))
+                : !isLast
+                  ? h("button", { type: "button", onClick: () => { setCurrentIdx(i => i + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }, className: "bg-indigo-600 hover:bg-indigo-700 text-white font-black px-6 py-2.5 rounded-2xl text-sm shadow-sm" }, lang === "en" ? "Next Question →" : "下一題 →")
+                  : missedCountNow > 0
+                    ? h("button", { type: "button", onClick: startFollowupOrFinish, className: "bg-amber-600 hover:bg-amber-700 text-white font-black px-6 py-3 rounded-2xl text-sm shadow-sm transition" }, lang === "en" ? `🩺 Clear ${missedCountNow} Missed Concept(s) to Finish →` : `🩺 進入錯題概念鞏固（共 ${missedCountNow} 個概念待確認） →`)
+                    : h("button", { type: "button", onClick: finishAndSettlePoints, className: "bg-emerald-600 hover:bg-emerald-700 text-white font-black px-6 py-3 rounded-2xl text-sm shadow-sm transition" }, roundTicket?.hasTicket ? (lang === "en" ? `🏆 Finish & Claim +${diffMeta.points} Pts` : `🏆 完成並領取 +${diffMeta.points} 積分`) : (lang === "en" ? "🏆 Finish Practice" : "🏆 完成練習並檢視成績"))
             )
+
           )
         )
       );
@@ -2134,6 +2312,12 @@ ${batchText}
         h("div", { className: "bg-white rounded-3xl border p-6 sm:p-8 shadow-sm text-center space-y-4" },
           h("div", { className: "inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black" }, `${selectedTopicKey} · ${topicTitle} · ${lang === "en" ? diffMeta.en : diffMeta.zh} (+${diffMeta.points}💎)`),
           h("div", { className: "text-4xl sm:text-5xl font-black text-slate-800" }, `${correctCount} / ${quizItems.length}`, h("span", { className: "text-xl text-indigo-600 ml-2" }, `(${pct}%)`)),
+          followupStats.totalConcepts > 0 && h("div", { className: "inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black" },
+  lang === "en"
+    ? `🩺 All ${followupStats.totalConcepts} missed concept(s) 100% mastered via ${followupStats.attempts} follow-up Q(s)!`
+    : `🩺 初試錯題已透過 ${followupStats.attempts} 題追問 100% 確認掌握！`
+),
+
           rewardState?.status === "loading" && h("div", { className: "max-w-lg mx-auto rounded-2xl bg-slate-50 border p-3.5 text-sm font-bold text-slate-600" }, lang === "en" ? "Claiming reward points..." : "正在憑本局入場券領取跨科自習積分…"),
           rewardState?.status === "preview" && h("div", { className: "max-w-lg mx-auto rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm font-bold text-amber-900" }, lang === "en" ? `👀 Teacher Preview: Would award +${diffMeta.points} pts.` : `👀 老師預覽模式：正式模式下可獲 +${diffMeta.points} 分（預覽不扣次數）。`),
           rewardState?.status === "done" && rewardState.data?.reason === "OK" && h("div", { className: "max-w-lg mx-auto rounded-2xl bg-emerald-50 border border-emerald-300 p-4 space-y-1 text-emerald-950" },
