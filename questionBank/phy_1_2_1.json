@@ -1,0 +1,1823 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "PHY",
+  "topicId": "1.2.1",
+  "topicName": {
+    "zh": "內能與能量轉移",
+    "en": "Internal Energy and Energy Transfer"
+  },
+  "updatedAt": "2026-12-19",
+  "questions": [
+    {
+      "id": "phy_121_e01",
+      "type": "mc",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "從微觀粒子角度而言，物體的「內能（Internal energy）」定義為其內部所有分子哪兩項能量的總和？",
+        "en": "From a microscopic particle perspective, the 'internal energy' of a body is defined as the sum of which two types of energy of all its molecules?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='25' y='24' width='145' height='92' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><circle cx='68' cy='62' r='9' fill='#0284c7'/><line x1='68' y1='62' x2='92' y2='46' stroke='#dc2626' stroke-width='2.5'/><circle cx='122' cy='68' r='9' fill='#0284c7'/><line x1='122' y1='68' x2='102' y2='86' stroke='#dc2626' stroke-width='2.5'/><text x='97' y='105' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>無規則熱運動 KE</text><text x='192' y='76' font-size='22' font-weight='bold' text-anchor='middle' fill='#475569'>+</text><rect x='215' y='24' width='180' height='92' rx='10' fill='#ede9fe' stroke='#7c3aed' stroke-width='2'/><circle cx='258' cy='62' r='9' fill='#7c3aed'/><path d='M 267 62 L 276 54 L 285 70 L 294 54 L 303 70 L 312 54 L 321 62' fill='none' stroke='#6d28d9' stroke-width='2.2'/><circle cx='330' cy='62' r='9' fill='#7c3aed'/><text x='305' y='105' font-size='11' font-weight='bold' text-anchor='middle' fill='#5b21b6'>分子間作用力勢能 PE</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "無規則熱運動的動能 ＋ 分子之間的勢能", "en": "Random kinetic energy + Intermolecular potential energy" },
+        { "id": "B", "zh": "物體整體移動的宏觀動能 ＋ 離地高度的重力勢能", "en": "Macroscopic translational kinetic energy + Gravitational potential energy" },
+        { "id": "C", "zh": "分子無規則運動的動能 ＋ 物體儲存的熱量", "en": "Random kinetic energy + Total heat stored inside the body" },
+        { "id": "D", "zh": "分子的質量能 ＋ 物體表面發出的輻射能", "en": "Molecular rest-mass energy + Surface radiation energy" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "物體的內能等於內部所有分子因無規則熱運動而具有的「分子動能」與因分子間吸引力／排斥力而具有的「分子勢能」之總和；與物體整體飛行速率或離地高度無關。",
+        "en": "Internal energy is the sum of the random kinetic energy and intermolecular potential energy of all molecules inside the body, excluding macroscopic motion or height."
+      }
+    },
+    {
+      "id": "phy_121_e02",
+      "type": "short",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "如圖所示，一支額定功率為 50 W 的浸沒式電熱器放入水中持續開啟了 2 分鐘（2 minutes）。求電熱器在這段時間內釋放的總能量 E（小心時間單位換算！）。",
+        "en": "As shown, an immersion heater rated at 50 W is switched on in water for 2 minutes. Find the total energy E supplied by the heater during this period (watch the time unit!)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='45' y='28' width='145' height='80' rx='12' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='117' y='56' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>電熱器功率 Power</text><text x='117' y='84' font-size='18' font-weight='bold' text-anchor='middle' fill='#dc2626'>P = 50 W</text><rect x='225' y='28' width='150' height='80' rx='12' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='300' y='56' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>加熱時間 Time</text><text x='300' y='84' font-size='17' font-weight='bold' text-anchor='middle' fill='#0284c7'>t = 2 分鐘 (min)</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 6000,
+      "tolerance": 1,
+      "unitOptions": ["J", "W", "kJ", "°C"],
+      "correctUnit": "J",
+      "explanation": {
+        "zh": "使用 E = P t 時，功率以瓦特（W = J s⁻¹）計，時間必須先換算為秒（s）：t = 2 × 60 = 120 s。因此總能量 E = 50 W × 120 s = 6000 J（或 6 kJ）。",
+        "en": "In E = P t, time must be in seconds: t = 2 × 60 = 120 s. Hence E = 50 W × 120 s = 6000 J."
+      }
+    },
+    {
+      "id": "phy_121_e03",
+      "type": "hotspot",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "在實驗室使用「焦耳錶（Joulemeter）」直接量度浸沒式電熱器消耗的電能時，已將 12 V 電源接往左側輸入端。請在下圖焦耳錶面板上，直接點擊應接駁往「浸沒式電熱器（負載）」的一組端子：",
+        "en": "When using a laboratory Joulemeter to measure the electrical energy supplied to an immersion heater (with the 12 V supply connected to the left input), click directly on the pair of terminals on the Joulemeter panel that should connect to the immersion heater:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 210' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='210' rx='14' fill='#f8fafc'/><rect x='55' y='22' width='310' height='166' rx='16' fill='#1e293b' stroke='#475569' stroke-width='3'/><rect x='115' y='40' width='190' height='46' rx='8' fill='#d9f99d' stroke='#65a30d' stroke-width='2'/><text x='210' y='70' font-size='22' font-weight='bold' text-anchor='middle' fill='#14532d' font-family='monospace'>00000 J</text><circle cx='85' cy='63' r='13' fill='#ef4444' stroke='#fca5a5' stroke-width='2'/><text x='85' y='92' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#cbd5e1'>RESET 重設</text><rect x='75' y='115' width='115' height='58' rx='10' fill='#334155' stroke='#94a3b8' stroke-width='1.8'/><circle cx='108' cy='148' r='9' fill='#dc2626'/><circle cx='156' cy='148' r='9' fill='#0f172a' stroke='#fff' stroke-width='1.5'/><text x='132' y='130' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#bae6fd'>12V 電源輸入 INPUT</text><rect x='250' y='115' width='100' height='58' rx='10' fill='#334155' stroke='#38bdf8' stroke-width='1.8'/><circle cx='280' cy='148' r='9' fill='#dc2626'/><circle cx='330' cy='148' r='9' fill='#0f172a' stroke='#fff' stroke-width='1.5'/><text x='300' y='130' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#fde047'>負載輸出 LOAD</text></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 59.5, "y": 54.8, "w": 23.8, "h": 27.6, "label": { "zh": "右側負載輸出端 LOAD（接駁電熱器）", "en": "Right LOAD / OUTPUT terminals (to heater)" } }
+      ],
+      "explanation": {
+        "zh": "焦耳錶必須串聯／跨接在電源與電熱器之間：左側 INPUT 接低壓電源，右側 LOAD（或 OUTPUT / HEATER）接浸沒式電熱器；左上角 RESET 則用於實驗開始前將讀數歸零。",
+        "en": "The power supply connects to INPUT on the left, while the immersion heater connects to the LOAD / OUTPUT terminals on the right."
+      }
+    },
+    {
+      "id": "phy_121_e04",
+      "type": "multi",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "在物理學中必須嚴格區分「內能（Internal energy）」、「熱（Heat）」與「溫度（Temperature）」。下列哪些敘述正確？",
+        "en": "In physics, 'internal energy', 'heat', and 'temperature' must be distinguished strictly. Which of the following statements are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "內能與能量轉移（熱或作功）在國際單位制中的單位同樣是焦耳（J）", "en": "Both internal energy and energy transferred (by heating or work) have the SI unit joule (J)" },
+        { "id": "B", "zh": "一杯 90 °C 的熱水比一杯 20 °C 的冷水「含有更多熱量（contains more heat）」", "en": "A cup of 90 °C hot water 'contains more heat' than a cup of 20 °C cold water" },
+        { "id": "C", "zh": "將同一塊鐵塊由 25 °C 加熱至 80 °C 時，其內能增加", "en": "When the same iron block is heated from 25 °C to 80 °C, its internal energy increases" },
+        { "id": "D", "zh": "處於 0 °C 的冰塊內部仍然擁有內能", "en": "A block of ice at 0 °C still possesses internal energy" }
+      ],
+      "answers": ["A", "C", "D"],
+      "explanation": {
+        "zh": "⚠️ DSE 必考字眼陷阱：「熱（Heat）」只代表因溫差而「正在轉移的能量」，物體只能「擁有內能（Internal energy）」，絕不可說物體「含有／儲存熱量」（故 B 錯誤）！A、C、D 均正確。",
+        "en": "Terminology trap: 'Heat' refers strictly to energy in transit due to a temperature difference. A body possesses 'internal energy', NEVER 'heat' (so B is false)! A, C and D are correct."
+      }
+    },
+    {
+      "id": "phy_121_e05",
+      "type": "drag",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "改變物體內能的途徑分為「加熱（Heating，由溫差引起）」與「作功（Doing work，透過外力／摩擦／壓縮等）」。請為以下四個生活例子配對最準確的能量轉移機制：",
+        "en": "Internal energy can be changed by 'heating' (due to a temperature difference) or 'doing work' (mechanical/electrical work). Match each everyday example to its exact mechanism:"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "加熱：高溫火焰藉溫差將能量傳給冷水壺", "en": "Heating: energy transferred from hot flame due to ΔT" },
+        { "id": "d2", "zh": "作功：雙手克服摩擦力作機械功轉化為內能", "en": "Doing work: mechanical work against friction increases U" },
+        { "id": "d3", "zh": "作功：活塞壓縮氣體作功令氣體內能增加", "en": "Doing work: piston compresses trapped air, increasing U" },
+        { "id": "d4", "zh": "加熱：太陽輻射藉溫差使戶外停泊的汽車升溫", "en": "Heating: solar radiation warms a parked car via ΔT" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "把裝有冷水的金屬壺放在明火爐上煮水", "en": "Placing a kettle of cold water over a gas flame", "acceptId": "d1" },
+        { "id": "z2", "zh": "冬天把冰冷的雙手掌心互相用力快速搓擦取暖", "en": "Rubbing cold palms vigorously together in winter", "acceptId": "d2" },
+        { "id": "z3", "zh": "按住單車打氣筒出氣口並快速向下壓入活塞，筒壁發熱", "en": "Blocking a bicycle pump outlet and pushing the piston in rapidly", "acceptId": "d3" },
+        { "id": "z4", "zh": "把汽車停泊在烈日下暴曬，車廂溫度升高", "en": "Parking a car under bright sunlight", "acceptId": "d4" }
+      ],
+      "explanation": {
+        "zh": "明火煮水與陽光暴曬均由高溫熱源向低溫物體傳遞能量，屬於「加熱（Heating）」；而搓手生熱（摩擦作功）與單車泵壓氣發熱（壓縮氣體作功）在開始時並無高溫熱源，純粹依靠「作功（Doing work）」增加內能。",
+        "en": "Flame heating and sunlight involve energy transfer driven by temperature difference (heating), whereas rubbing hands (friction) and compressing air in a pump increase internal energy by mechanical work."
+      }
+    },
+    {
+      "id": "phy_121_n01",
+      "type": "short",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "某學生忘記在實驗開始前按焦耳錶的歸零掣：通電前（t = 0）焦耳錶初始讀數為 14 250 J；開啟浸沒式電熱器 5.0 分鐘（5.0 min）後關閉電源，焦耳錶最終讀數變為 38 250 J（如圖）。求該電熱器的平均輸入功率 P。",
+        "en": "A student forgets to reset a Joulemeter before switching on a heater: at t = 0 it reads 14 250 J, and after heating for 5.0 minutes it reads 38 250 J, as shown. Find the average power P of the heater."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='25' y='28' width='155' height='80' rx='12' fill='#1e293b'/><text x='102' y='50' font-size='11' font-weight='bold' text-anchor='middle' fill='#94a3b8'>初始讀數 (t = 0)</text><rect x='40' y='58' width='125' height='34' rx='6' fill='#d9f99d'/><text x='102' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#14532d' font-family='monospace'>14250 J</text><path d='M 190 68 L 230 68' stroke='#f97316' stroke-width='3.5'/><polygon points='228,61 240,68 228,75' fill='#f97316'/><text x='212' y='54' font-size='11' font-weight='bold' text-anchor='middle' fill='#ea580c'>5.0 min</text><rect x='245' y='28' width='155' height='80' rx='12' fill='#1e293b'/><text x='322' y='50' font-size='11' font-weight='bold' text-anchor='middle' fill='#94a3b8'>最終讀數</text><rect x='260' y='58' width='125' height='34' rx='6' fill='#d9f99d'/><text x='322' y='81' font-size='16' font-weight='bold' text-anchor='middle' fill='#14532d' font-family='monospace'>38250 J</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 80,
+      "tolerance": 0.5,
+      "unitOptions": ["W", "kW", "J", "J min⁻¹"],
+      "correctUnit": "W",
+      "explanation": {
+        "zh": "轉移的電能 ΔE = 38 250 − 14 250 = 24 000 J；通電時間 t = 5.0 × 60 = 300 s。因此平均功率 P = ΔE / t = 24 000 J / 300 s = 80 W。",
+        "en": "Energy supplied ΔE = 38 250 − 14 250 = 24 000 J; time t = 5.0 × 60 = 300 s. Average power P = ΔE / t = 24 000 / 300 = 80 W."
+      }
+    },
+    {
+      "id": "phy_121_n02",
+      "type": "mc",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "如圖所示為四顆質量均為 1.0 kg 的實心純銅球（A、B、C、D）：A 靜置在地面（25 °C）；B 靜置在 10 m 高台（25 °C）；C 以 30 m s⁻¹ 高速水平飛越空中（25 °C）；D 靜置在地面但溫度為 40 °C。比較四顆銅球的「內能（Internal energy）」，下列哪項正確？",
+        "en": "Four identical 1.0 kg solid copper spheres (A, B, C and D) are shown: A rests on the ground (25 °C); B rests on a 10 m high ledge (25 °C); C flies horizontally at 30 m s⁻¹ (25 °C); D rests on the ground at 40 °C. Which statement comparing their INTERNAL energies is correct?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 150' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='150' rx='12' fill='#f8fafc'/><line x1='20' y1='124' x2='400' y2='124' stroke='#475569' stroke-width='3'/><circle cx='60' cy='108' r='15' fill='#38bdf8' stroke='#0284c7' stroke-width='2'/><text x='60' y='113' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>A</text><text x='60' y='141' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>地面 25°C</text><rect x='125' y='64' width='60' height='60' fill='#e2e8f0' stroke='#64748b' stroke-width='2'/><circle cx='155' cy='48' r='15' fill='#38bdf8' stroke='#0284c7' stroke-width='2'/><text x='155' y='53' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>B</text><text x='155' y='141' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>高 10m · 25°C</text><circle cx='252' cy='58' r='15' fill='#38bdf8' stroke='#0284c7' stroke-width='2'/><text x='252' y='63' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>C</text><line x1='268' y1='58' x2='298' y2='58' stroke='#0284c7' stroke-width='2.5'/><polygon points='296,53 305,58 296,63' fill='#0284c7'/><text x='262' y='141' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>30 m/s · 25°C</text><circle cx='358' cy='108' r='15' fill='#ef4444' stroke='#b91c1c' stroke-width='2'/><text x='358' y='113' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>D</text><text x='358' y='141' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>地面 40°C</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "A、B、C 三球的內能完全相等，而 D 球的內能最大", "en": "A, B and C have the exact same internal energy, while D has the greatest internal energy" },
+        { "id": "B", "zh": "C 球飛行速率最高故內能最大，其次為高處的 B 球", "en": "Fast-moving C has the greatest internal energy, followed by elevated B" },
+        { "id": "C", "zh": "B 球離地 10 m，因此其分子間勢能及內能大於 A 球", "en": "Elevated B has larger intermolecular potential energy and internal energy than A" },
+        { "id": "D", "zh": "四顆銅球質量相同且均為固態，因此四者的內能完全相等", "en": "All four spheres have the same mass and solid state, so all four have equal internal energy" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "⚠️ 重要概念：物體整體的宏觀飛行速率（C 的機械動能）與離地高度（B 的宏觀重力勢能）完全不計入微觀「內能」！A、B、C 同為 1 kg、25 °C 固態銅，故三者內能完全相等；而 D 溫度較高（40 °C），分子平均熱運動動能較大，故內能最大。",
+        "en": "Macroscopic flight speed (C) and height above ground (B) are mechanical energies and do NOT count towards microscopic internal energy! A, B and C (all 1 kg solid copper at 25 °C) have identical internal energy, while hotter D (40 °C) has the greatest internal energy."
+      }
+    },
+    {
+      "id": "phy_121_n03",
+      "type": "hotspot",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "下圖顯示一塊 −15 °C 的純冰持續吸熱熔化成水並升溫至 40 °C 的曲線。請在圖中直接點擊「物質內能持續增加，但吸收的能量全數轉化為分子間勢能（分子平均動能保持不變）」的階段標記（P、Q 或 R）：",
+        "en": "The graph shows pure ice initially at −15 °C absorbing heat continuously until it melts and warms to 40 °C. Click directly on the stage badge (P, Q or R) where internal energy increases solely due to rising intermolecular potential energy while average molecular kinetic energy stays constant:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 220' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='220' rx='14' fill='#f8fafc'/><polyline points='65,22 65,185 375,185' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='65' y1='125' x2='365' y2='125' stroke='#cbd5e1' stroke-dasharray='4 3'/><polyline points='65,168 135,125 275,125 360,48' fill='none' stroke='#0284c7' stroke-width='3.5'/><circle cx='100' cy='147' r='14' fill='#64748b'/><text x='100' y='152' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><circle cx='205' cy='125' r='14' fill='#dc2626'/><text x='205' y='130' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><circle cx='320' cy='84' r='14' fill='#0284c7'/><text x='320' y='89' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><g font-size='11' font-weight='bold' fill='#334155'><text x='56' y='52' text-anchor='end'>40°C</text><text x='56' y='129' text-anchor='end'>0°C</text><text x='56' y='172' text-anchor='end'>-15°C</text><text x='365' y='204' text-anchor='end'>加熱時間 t</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 50.0, "y": 56.8, "r": 9.0, "label": { "zh": "水平熔化階段 Q（溫度維持 0 °C，分子勢能增加）", "en": "Horizontal melting plateau Q (steady 0 °C, intermolecular PE increases)" } }
+      ],
+      "explanation": {
+        "zh": "在水平段 Q（0 °C 熔化過程），冰持續吸熱使內能增加；但由於溫度維持 0 °C 不變，分子的平均無規則運動動能不變，所吸收的能量全數用於拆散晶格鍵結，轉化為「分子間勢能」！",
+        "en": "Along horizontal plateau Q (melting at 0 °C), temperature is constant so average molecular KE stays unchanged; all absorbed energy breaks lattice bonds, increasing intermolecular potential energy and hence total internal energy."
+      }
+    },
+    {
+      "id": "phy_121_n04",
+      "type": "multi",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "比較「1 kg 處於 0 °C 的固態純冰」與「1 kg 處於 0 °C 的液態純水」（如圖），下列哪些微觀及宏觀分析是正確的？",
+        "en": "Comparing '1 kg of solid pure ice at 0 °C' with '1 kg of liquid pure water at 0 °C', which microscopic and macroscopic statements are CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 130' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='130' rx='12' fill='#f8fafc'/><rect x='35' y='22' width='160' height='86' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='115' y='52' font-size='13' font-weight='bold' text-anchor='middle' fill='#0369a1'>🧊 1 kg 純冰 (0 °C)</text><text x='115' y='78' font-size='11' font-weight='bold' text-anchor='middle' fill='#475569'>規則晶格排列 (固態)</text><rect x='225' y='22' width='160' height='86' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='305' y='52' font-size='13' font-weight='bold' text-anchor='middle' fill='#1d4ed8'>💧 1 kg 純水 (0 °C)</text><text x='305' y='78' font-size='11' font-weight='bold' text-anchor='middle' fill='#475569'>分子可自由滑動 (液態)</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "兩者溫度同為 0 °C，故內部水分子的平均無規則運動動能相等", "en": "Both are at 0 °C, so the average random kinetic energy of their molecules is equal" },
+        { "id": "B", "zh": "1 kg 0 °C 液態水的分子間勢能大於 1 kg 0 °C 固態冰的分子間勢能", "en": "1 kg of 0 °C liquid water has greater intermolecular potential energy than 1 kg of 0 °C solid ice" },
+        { "id": "C", "zh": "1 kg 0 °C 液態水的總內能大於 1 kg 0 °C 固態冰的總內能", "en": "1 kg of 0 °C liquid water has greater total internal energy than 1 kg of 0 °C solid ice" },
+        { "id": "D", "zh": "因為水內能較大，若把兩者在絕熱容器內接觸，淨熱量會由 0 °C 的水流向 0 °C 的冰使其全部熔化", "en": "Because water has more internal energy, net heat flows from 0 °C water to 0 °C ice to melt it when placed in contact" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "同為 0 °C 代表分子平均動能相同（A 對）；但 0 °C 冰須吸收大量能量拆開晶格才能變成 0 °C 水，故 0 °C 水的分子勢能及總內能均較高（B、C 對）。然而熱流方向只取決於「溫差」而非內能大小！兩者同為 0 °C 處於熱平衡，接觸時淨熱流為零（D 錯）。",
+        "en": "Equal temperature (0 °C) means equal average molecular KE (A true), while 0 °C water has higher intermolecular PE and total internal energy than 0 °C ice (B, C true). Yet heat flow requires a TEMPERATURE difference — at equal 0 °C, net heat transfer is zero (D false)!"
+      }
+    },
+    {
+      "id": "phy_121_n05",
+      "type": "drag",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "【圖上配對】一支輸出功率為 2000 W 的電熱水壺持續煲水 100 s，期間散失了 30 kJ 能量到周圍空氣與壺身。下圖為該過程的桑基能量流向圖（Sankey diagram），請把正確數值拖拉至對應框內：",
+        "en": "[Diagram Matching] A 2000 W electric kettle operates for 100 s while losing 30 kJ of energy to the surrounding air and casing. Drag the correct energy quantities onto the Sankey energy flow diagram:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><path d='M 115 80 L 245 80 L 245 55 L 305 55 L 305 42 L 335 72 L 305 102 L 305 89 L 225 89 L 225 142 L 240 142 L 210 172 L 180 142 L 195 142 L 195 112 L 115 112 Z' fill='#dbeafe' stroke='#0284c7' stroke-width='2.5'/><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='115' y1='96' x2='85' y2='96'/><line x1='335' y1='72' x2='355' y2='52'/><line x1='225' y1='162' x2='325' y2='175'/></g><text x='215' y='74' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>2000 W × 100 s</text></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "總電能輸入：200 kJ", "en": "Total electrical input: 200 kJ" },
+        { "id": "d2", "zh": "水實際增加的內能：170 kJ", "en": "Water internal energy gain: 170 kJ" },
+        { "id": "d3", "zh": "散失能量：30 kJ（佔輸入 15%）", "en": "Heat loss: 30 kJ (15% of input)" },
+        { "id": "d4", "zh": "水實際增加的內能：230 kJ", "en": "Water internal energy gain: 230 kJ" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 19, "y": 46, "zh": "① 左端總輸入", "en": "① Total Input", "acceptId": "d1" },
+        { "id": "z2", "x": 79, "y": 24, "zh": "② 右上有效輸出", "en": "② Useful Output", "acceptId": "d2" },
+        { "id": "z3", "x": 76, "y": 82, "zh": "③ 下方散熱損耗", "en": "③ Energy Loss", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "① 總輸入電能 E_in = P t = 2000 W × 100 s = 200 000 J = 200 kJ；③ 散失至環境 E_loss = 30 kJ（佔 30/200 = 15%）；② 由能量守恆，水實際增加的內能 ΔU = 200 − 30 = 170 kJ。",
+        "en": "① Input E_in = 2000 W × 100 s = 200 kJ; ③ Loss = 30 kJ (15%); ② By conservation of energy, water's internal energy gain ΔU = 200 − 30 = 170 kJ."
+      }
+    },
+    {
+      "id": "phy_121_h01",
+      "type": "short",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一部額定功率為 3.0 kW 的家用儲水式電熱水爐持續全功率加熱 20 分鐘（即 1/3 小時）。若過程中電熱水爐供應的電能有 18% 散失到周圍環境與外殼，求爐內水實際獲得的內能增幅 ΔU（以千焦耳 kJ 為單位）。",
+        "en": "A domestic electric water heater rated at 3.0 kW operates at full power for 20 minutes (1/3 hour). Given that 18% of the supplied electrical energy is lost to the surroundings and casing, find the actual increase in internal energy ΔU of the water in kilojoules (kJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='30' y='24' width='360' height='88' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='115' y='54' font-size='13' font-weight='bold' text-anchor='middle' fill='#0284c7'>輸入功率 P = 3.0 kW</text><text x='115' y='78' font-size='12' font-weight='bold' text-anchor='middle' fill='#475569'>時間 t = 20 min (1200 s)</text><line x1='210' y1='34' x2='210' y2='102' stroke='#e2e8f0' stroke-width='2'/><text x='300' y='54' font-size='12' font-weight='bold' text-anchor='middle' fill='#dc2626'>環境散熱損耗 = 18%</text><text x='300' y='82' font-size='14' font-weight='bold' text-anchor='middle' fill='#15803d'>水獲內能 ΔU = ? kJ</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 2952,
+      "tolerance": 2,
+      "unitOptions": ["kJ", "J", "kW h", "W"],
+      "correctUnit": "kJ",
+      "explanation": {
+        "zh": "先求總輸入電能：t = 20 × 60 = 1200 s，E_in = 3.0 kW × 1200 s = 3600 kJ（亦可由 3.0 kW × (1/3) h = 1.0 kW h = 3600 kJ 求得）。扣除 18% 散熱損耗後，水實際吸收比例為 82%：ΔU = 3600 kJ × 0.82 = 2952 kJ。",
+        "en": "Total input E_in = 3.0 kW × (20 × 60 s) = 3600 kJ (or 1.0 kW h = 3600 kJ). With 18% heat loss, 82% goes into the water: ΔU = 3600 × 0.82 = 2952 kJ."
+      }
+    },
+    {
+      "id": "phy_121_h02",
+      "type": "hotspot",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一部多段控溫電熱器在 0 至 100 s 內的輸出功率 P 隨時間 t 變化的關係如圖所示，共分為四個運作時段（A、B、C、D）。請直接點擊電熱器「輸出總能量 E 最大」的一個時段標記（小心別把最高功率或最長時間直接當成最大能量！）：",
+        "en": "The power P of a multi-stage heater varies over 100 s across four intervals (A, B, C and D) as shown. Click directly on the badge of the interval during which the GREATEST total energy E is supplied:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 225' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='225' rx='14' fill='#f8fafc'/><rect x='65' y='85' width='60' height='100' fill='#bae6fd' stroke='#0284c7' stroke-width='2'/><rect x='125' y='97.5' width='90' height='87.5' fill='#c7d2fe' stroke='#4f46e5' stroke-width='2'/><rect x='215' y='35' width='30' height='150' fill='#fecaca' stroke='#dc2626' stroke-width='2'/><rect x='245' y='147.5' width='120' height='37.5' fill='#bbf7d0' stroke='#16a34a' stroke-width='2'/><polyline points='65,20 65,185 385,185' fill='none' stroke='#334155' stroke-width='2.5'/><circle cx='95' cy='135' r='13' fill='#0284c7'/><text x='95' y='140' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>A</text><circle cx='170' cy='140' r='13' fill='#4f46e5'/><text x='170' y='145' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>B</text><circle cx='230' cy='110' r='13' fill='#dc2626'/><text x='230' y='115' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>C</text><circle cx='305' cy='166' r='13' fill='#16a34a'/><text x='305' y='171' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>D</text><g font-size='10.5' font-weight='bold' fill='#334155'><text x='22' y='28'>P / W</text><text x='57' y='39' text-anchor='end'>600</text><text x='57' y='89' text-anchor='end'>400</text><text x='57' y='103' text-anchor='end'>350</text><text x='57' y='151' text-anchor='end'>150</text><text x='65' y='202' text-anchor='middle'>0</text><text x='125' y='202' text-anchor='middle'>20</text><text x='215' y='202' text-anchor='middle'>50</text><text x='245' y='202' text-anchor='middle'>60</text><text x='365' y='202' text-anchor='middle'>100 t/s</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 30.5, "y": 43.3, "w": 22.0, "h": 38.9, "label": { "zh": "時段 B（曲線下面積 E = 350 W × 30 s = 10 500 J 最大）", "en": "Interval B (largest area under P–t graph: 350 × 30 = 10 500 J)" } }
+      ],
+      "explanation": {
+        "zh": "在功率—時間（P–t）關係圖中，轉移的能量 E 等於「圖線與時間軸所圍成的面積（P × Δt）」：E_A = 400 × 20 = 8000 J；E_B = 350 × (50 − 20) = 10 500 J（最大！）；E_C 雖功率最高但只維持 10 s，得 600 × 10 = 6000 J；E_D 雖歷時 40 s 最長，但僅得 150 × 40 = 6000 J。",
+        "en": "Energy transferred equals the AREA under the P–t graph: E_A = 400×20 = 8000 J; E_B = 350×30 = 10 500 J (largest!); E_C = 600×10 = 6000 J; E_D = 150×40 = 6000 J."
+      }
+    },
+    {
+      "id": "phy_121_h03",
+      "type": "mc",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "如圖所示，一個四周包有厚絕熱材料的密封針筒內裝有一定質量的空氣（假設活塞無摩擦）。當用手施力將活塞「快速向內推入」壓縮氣體時，筒內空氣的內能與溫度會如何變化？原因為何？",
+        "en": "A well-insulated sealed syringe traps a fixed mass of air with a frictionless piston, as shown. When the piston is pushed INWARDS rapidly to compress the air, what happens to the air's internal energy and temperature, and why?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='55' y='34' width='225' height='68' rx='8' fill='#fef3c7' stroke='#d97706' stroke-width='4'/><rect x='65' y='44' width='215' height='48' fill='#e0f2fe'/><rect x='215' y='44' width='14' height='48' fill='#475569'/><rect x='229' y='62' width='115' height='12' fill='#64748b'/><rect x='344' y='46' width='12' height='44' rx='3' fill='#334155'/><path d='M 395 68 L 364 68' stroke='#dc2626' stroke-width='4'/><polygon points='367,61 356,68 367,75' fill='#dc2626'/><text x='140' y='66' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>密封空氣 Trapped air</text><text x='140' y='83' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#b45309'>(絕熱筒壁 Insulated wall)</text><text x='382' y='52' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>快速推入</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "活塞對氣體作機械功，且絕熱壁阻止能量散失，故氣體內能增加、分子平均動能上升（溫度升高）", "en": "Mechanical work is done ON the gas with negligible heat loss, so internal energy and temperature both increase" },
+        { "id": "B", "zh": "因為筒壁絕熱沒有熱量傳入（Q = 0），所以氣體的內能與溫度必定保持完全不變", "en": "Because the wall is insulated (zero heat flow), internal energy and temperature must remain unchanged" },
+        { "id": "C", "zh": "壓縮令氣體體積變小，分子活動空間減少，因此氣體內能減少、溫度下降", "en": "Smaller volume restricts molecular motion, decreasing internal energy and temperature" },
+        { "id": "D", "zh": "手掌的高溫透過活塞把「熱量」瞬間傳入氣體，與壓縮作功無關", "en": "Body heat from the hand conducts instantaneously through the handle rather than work being done" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "即使絕熱壁令熱傳遞 Q = 0，外力推動活塞壓縮氣體時對氣體作了正機械功（分子撞擊迎面推進的活塞後反彈速率加快），因此氣體內能增加，分子平均動能上升，溫度升高！",
+        "en": "Even with zero heat transfer (Q = 0), pushing the piston inwards does positive mechanical work ON the gas (molecules rebound faster off the advancing piston), increasing internal energy and raising temperature."
+      }
+    },
+    {
+      "id": "phy_121_h04",
+      "type": "multi",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "深入理解「內能變化（ΔU）」、「加熱（Q）」與「作功（W）」的物理關係，下列哪些推斷是正確的？（小心分辨常見迷思！）",
+        "en": "Regarding the physical relationship among internal energy change (ΔU), heating (Q), and doing work (W), which deductions are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "單憑檢測一塊已由 25 °C 升溫至 30 °C 的鐵塊最終狀態，無法分辨它是透過「浸熱水加熱」還是「鐵鎚敲擊／摩擦作功」升溫的", "en": "Inspecting only the final state of an iron block warmed from 25 °C to 30 °C cannot tell whether it was warmed by heating or by mechanical work" },
+        { "id": "B", "zh": "若密閉氣缸內的氣體吸收了 500 J 熱量，同時向外推開活塞對外作功 200 J，則氣體的內能淨增加 300 J", "en": "If a trapped gas absorbs 500 J of heat while expanding to do 200 J of work on its surroundings, its net internal energy gain is 300 J" },
+        { "id": "C", "zh": "只要有能量以「熱」的形式持續傳入某純物質，該物質的「溫度」就必定會上升", "en": "Whenever energy is transferred into a pure substance by heating, its temperature MUST rise" },
+        { "id": "D", "zh": "只要物體的溫度保持恆定不變，該物體的內能就絕對不可能改變", "en": "As long as a body's temperature remains constant, its internal energy can never change" }
+      ],
+      "answers": ["A", "B"],
+      "explanation": {
+        "zh": "加熱與作功在改變內能上是等效的，最終只體現為內能增加（A 對）；由能量守恆 ΔU = 500 − 200 = 300 J（B 對）。⚠️ 當 0 °C 冰吸熱熔化或 100 °C 水吸熱沸騰時，雖持續吸熱但溫度保持不變，而分子勢能與內能卻大幅增加，故 C 與 D 均錯誤！",
+        "en": "Heating and work are equivalent ways of changing internal energy (A true), and by energy conservation ΔU = 500 − 200 = 300 J (B true). During melting or boiling, heat enters at constant temperature while intermolecular PE (and hence internal energy) increases, making both C and D false!"
+      }
+    },
+    {
+      "id": "phy_121_h05",
+      "type": "drag",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "請分析以下四個物理過程中，物質內部微觀「分子平均動能（KE_avg）」、「分子間勢能（PE）」及「總內能（U）」的主要變化：",
+        "en": "Analyze and match how average molecular kinetic energy (KE_avg), intermolecular potential energy (PE), and total internal energy (U) change in each process:"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "分子平均動能增加，總內能增加", "en": "Average molecular KE increases; total U increases" },
+        { "id": "d2", "zh": "分子平均動能不變，分子間勢能大增，總內能增加", "en": "Average KE unchanged; intermolecular PE & total U increase" },
+        { "id": "d3", "zh": "分子平均動能不變，分子間勢能減少，總內能減少", "en": "Average KE unchanged; intermolecular PE & total U decrease" },
+        { "id": "d4", "zh": "分子平均動能與分子間勢能均不變，總內能不變", "en": "Both average KE and intermolecular PE unchanged; U unchanged" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "將固態鋁塊由 20 °C 加熱至 90 °C（保持固態）", "en": "Heating a solid aluminium block from 20 °C to 90 °C", "acceptId": "d1" },
+        { "id": "z2", "zh": "100 °C 液態水在 1 atm 下沸騰變成 100 °C 水蒸氣", "en": "100 °C liquid water boiling into 100 °C steam at 1 atm", "acceptId": "d2" },
+        { "id": "z3", "zh": "0 °C 液態水在雪櫃內放熱凝固成 0 °C 固態冰", "en": "0 °C liquid water freezing into 0 °C solid ice", "acceptId": "d3" },
+        { "id": "z4", "zh": "將一瓶密封 25 °C 氮氣由地面勻速吊上 20 m 高樓（維持 25 °C）", "en": "Hoisting a sealed cylinder of 25 °C N₂ gas up 20 m at constant 25 °C", "acceptId": "d4" }
+      ],
+      "explanation": {
+        "zh": "固體升溫主要增加分子平均動能；100 °C 沸騰吸熱拆散分子引力，平均動能不變而分子勢能大增；0 °C 凝固放熱成鍵，平均動能不變而分子勢能減少；吊高氣瓶只增加宏觀重力勢能，微觀內能完全不變。",
+        "en": "Warming a solid raises average KE; boiling at 100 °C raises intermolecular PE at constant KE; freezing at 0 °C lowers intermolecular PE at constant KE; lifting a gas cylinder only changes macroscopic GPE, leaving internal energy unchanged."
+      }
+    },
+    {
+      "id": "phy_121_x01",
+      "type": "short",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【雙功率消去散熱損耗實驗】為準確測定某液體由 20 °C 升溫至 50 °C 所需的「真實淨內能增幅 ΔU」，並消除向室溫環境散熱造成的系統誤差，學生使用同一杯等量液體在相同室溫下進行兩次實驗（因始末溫度完全相同，兩次向環境散熱的平均功率 p_loss 相等）：\n• 實驗一：電熱器功率 P₁ = 60 W，歷時 t₁ = 200 s 升至 50 °C；\n• 實驗二：電熱器功率 P₂ = 100 W，歷時 t₂ = 100 s 升至 50 °C。\n求液體（連容器）由 20 °C 升至 50 °C 實際獲得的淨內能增幅 ΔU。",
+        "en": "[Dual-Power Heat-Loss Elimination] To find the exact net internal energy gain ΔU of a liquid sample heated from 20 °C to 50 °C while eliminating heat loss to the room (average heat-loss power p_loss is identical over the same 20–50 °C interval):\n• Run 1: Heater power P₁ = 60 W takes t₁ = 200 s;\n• Run 2: Heater power P₂ = 100 W takes t₂ = 100 s.\nFind the true net internal energy gain ΔU (in J)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='25' y='24' width='175' height='92' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='112' y='46' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>實驗一 Run 1 (20→50°C)</text><text x='112' y='70' font-size='12' font-weight='bold' text-anchor='middle' fill='#334155'>P₁ = 60 W , t₁ = 200 s</text><text x='112' y='94' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>散熱率 = p_loss</text><rect x='220' y='24' width='175' height='92' rx='10' fill='#ede9fe' stroke='#7c3aed' stroke-width='2'/><text x='307' y='46' font-size='12' font-weight='bold' text-anchor='middle' fill='#5b21b6'>實驗二 Run 2 (20→50°C)</text><text x='307' y='70' font-size='12' font-weight='bold' text-anchor='middle' fill='#334155'>P₂ = 100 W , t₂ = 100 s</text><text x='307' y='94' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>散熱率 = p_loss (相同)</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 8000,
+      "tolerance": 5,
+      "unitOptions": ["J", "W", "kJ", "s"],
+      "correctUnit": "J",
+      "explanation": {
+        "zh": "由能量守恆 ΔU = (P − p_loss) t：實驗一得 ΔU = (60 − p_loss) × 200 = 12 000 − 200 p_loss；實驗二得 ΔU = (100 − p_loss) × 100 = 10 000 − 100 p_loss。聯立相減解得平均散熱功率 p_loss = 20 W！代回任一式得真實淨內能增幅 ΔU = (100 − 20) × 100 = 8000 J。",
+        "en": "By energy conservation ΔU = (P − p_loss)t: (60 − p_loss)(200) = (100 − p_loss)(100) ➔ 12 000 − 200 p_loss = 10 000 − 100 p_loss ➔ p_loss = 20 W. Substituting back gives true ΔU = (100 − 20) × 100 = 8000 J!"
+      }
+    },
+    {
+      "id": "phy_121_x02",
+      "type": "hotspot",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "一杯初溫等於室溫（25 °C）的水盛於「無蓋且未絕熱」的燒杯中：在 t = 0 至 120 s 期間開啟恆定功率電熱器加熱（水溫高於室溫但未沸騰），在 t = 120 s 準時關掉電源，讓熱水在 25 °C 空氣中靜置至 t = 180 s。請點擊最準確反映「杯中水的內能相對初始值的變化量 ΔU」隨時間 t 變化的曲線標記（P、Q、R 或 S）：",
+        "en": "Water initially at room temperature (25 °C) in an uninsulated open beaker is heated by a constant-power heater from t = 0 to 120 s (without boiling), then the heater is switched OFF at t = 120 s while the water sits in 25 °C air until t = 180 s. Click on the curve badge (P, Q, R or S) that best shows the water's internal energy change ΔU versus time t:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 230' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='230' rx='14' fill='#f8fafc'/><polyline points='65,20 65,192 380,192' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='245' y1='25' x2='245' y2='192' stroke='#94a3b8' stroke-width='1.8' stroke-dasharray='5 3'/><text x='245' y='20' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>關電 Heater OFF</text><polyline points='65,192 245,42 365,42' fill='none' stroke='#0284c7' stroke-width='2.6' stroke-dasharray='5 3'/><path d='M 65 192 Q 165 98 245 72 Q 305 98 365 116' fill='none' stroke='#16a34a' stroke-width='3.5'/><polyline points='65,192 245,72 365,28' fill='none' stroke='#dc2626' stroke-width='2.5'/><polyline points='65,192 245,72 250,192 365,192' fill='none' stroke='#7c3aed' stroke-width='2.5'/><circle cx='335' cy='42' r='13' fill='#0284c7'/><text x='335' y='47' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><circle cx='335' cy='106' r='13' fill='#16a34a'/><text x='335' y='111' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><circle cx='325' cy='42' r='0'/><circle cx='295' cy='53' r='13' fill='#dc2626'/><text x='295' y='58' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><circle cx='305' cy='192' r='13' fill='#7c3aed'/><text x='305' y='197' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>S</text><g font-size='11' font-weight='bold' fill='#334155'><text x='36' y='34'>ΔU</text><text x='65' y='210' text-anchor='middle'>0</text><text x='245' y='210' text-anchor='middle'>120</text><text x='365' y='210' text-anchor='middle'>180 t/s</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 81.7, "y": 46.1, "r": 8.5, "label": { "zh": "曲線 Q（加熱時隨散熱漸增斜率微緩，關電後向室溫散熱使內能緩慢下降）", "en": "Curve Q (rises with slightly decreasing slope due to heat loss, then slopes down after 120 s as water cools)" } }
+      ],
+      "explanation": {
+        "zh": "虛線 P 是「焦耳錶累計輸入電能」（關電後保持水平），並非水的內能！由於燒杯未絕熱：0–120 s 水溫愈高散熱愈快，淨吸熱率漸減使曲線微彎；120 s 關電後，高溫熱水持續向 25 °C 空氣散熱，水的內能 ΔU 必然隨時間緩慢下降（曲線 Q）！",
+        "en": "Dashed curve P represents the Joulemeter's cumulative electrical energy, NOT the uninsulated water's internal energy! As the water warms, heat loss grows (slightly flattening the rise), and once the heater turns off at 120 s, heat loss to the 25 °C air causes ΔU to decrease gradually (Curve Q)."
+      }
+    },
+    {
+      "id": "phy_121_x03",
+      "type": "mc",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【翻轉鉛珠管實驗】如圖所示，一根長 1.5 m 的絕熱硬紙管底部裝有總質量為 m 的小鉛珠。學生每次把紙管迅速倒轉，讓鉛珠由管頂自由落至管底撞擊停止，重複倒轉 80 次後發現鉛珠溫度上升（忽略空氣阻力及管壁吸熱）。若改用質量加倍（2m）、初溫相同的同種小鉛珠重複完全相同的 80 次倒轉，下列哪項比較正確？",
+        "en": "[Falling Lead-Shot Tube] An insulated 1.5 m vertical tube holds lead pellets of total mass m. Inverting the tube 80 times lets the pellets fall and collide at the bottom, raising their temperature (neglecting heat loss). If the experiment is repeated with DOUBLE the mass (2m) of identical lead pellets for 80 inversions, which comparison is correct?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='85' y='16' width='38' height='108' rx='6' fill='#fef3c7' stroke='#d97706' stroke-width='2.5'/><g fill='#475569'><circle cx='96' cy='30' r='4'/><circle cx='106' cy='28' r='4'/><circle cx='114' cy='32' r='4'/><circle cx='101' cy='38' r='4'/></g><path d='M 104 48 L 104 102' stroke='#dc2626' stroke-width='2.5' stroke-dasharray='4 2'/><polygon points='99,99 104,109 109,99' fill='#dc2626'/><text x='52' y='74' font-size='12' font-weight='bold' text-anchor='middle' fill='#92400e'>1.5 m</text><text x='268' y='52' font-size='12.5' font-weight='bold' text-anchor='middle' fill='#1e293b'>重複倒轉 80 次（撞擊作功生熱）</text><text x='268' y='78' font-size='12' font-weight='bold' text-anchor='middle' fill='#0284c7'>鉛珠質量 m ➔ 改為 2m</text><text x='268' y='102' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>比較：總內能增幅 ΔU 與 每原子平均動能增幅</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "鉛珠獲得的「總內能增幅」變為原來的 2 倍，但每粒鉛原子的「平均動能增幅（即溫升）」與原來相同", "en": "Total internal energy gained DOUBLES, while the average kinetic energy gained per atom (temperature rise) remains UNCHANGED" },
+        { "id": "B", "zh": "鉛珠獲得的「總內能增幅」與「溫度升幅」同時變為原來的 2 倍", "en": "Both total internal energy gained and temperature rise double" },
+        { "id": "C", "zh": "因為鉛珠變重下落更難，總內能增幅不變，故溫度升幅減半", "en": "Total internal energy gained stays the same, so the temperature rise is halved" },
+        { "id": "D", "zh": "鉛珠溫度上升是因為地球引力對鉛珠進行了「熱傳遞（Heating）」", "en": "The pellets warm up because Earth's gravity transfers 'heat' directly into them" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "每次倒轉重力勢能 mgh 經非彈性碰撞作功轉化為鉛珠內能（共 80 mgh）。當質量變為 2m 時，轉化的總內能 ΔU 變為 2 倍（2 × 80 mgh）；但由於鉛原子總數亦剛好變為 2 倍，平均每粒原子分得的無規則動能增幅（ΔU / 原子數）不變，因此最終溫升與質量無關！",
+        "en": "Inelastic impacts convert macroscopic GPE (80 mgh) into internal energy. Doubling mass to 2m doubles the total internal energy gain ΔU, but since the number of lead atoms also doubles, the average random KE gained per atom (and hence the temperature rise) stays unchanged!"
+      }
+    },
+    {
+      "id": "phy_121_x04",
+      "type": "multi",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【多重能量通道收支分析】如圖所示，容器內的液體同時受兩個裝置作用：浸沒式電熱器以恆定功率 50 W 輸入能量，電動攪拌器葉片克服液體黏滯阻力以 12 W 功率持續對液體作機械功；與此同時，高溫液體以平均 18 W 的速率向較冷的課室空氣散失熱量。運作 100 s 期間（液體未沸騰），下列哪些定量分析正確？",
+        "en": "[Multi-Channel Energy Balance] A liquid in a vessel receives 50 W from an electric heater and 12 W of mechanical stirring work from a motor paddle, while losing heat to the cooler room air at an average rate of 18 W over 100 s (without boiling). Which analyses are CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='145' y='32' width='130' height='86' rx='10' fill='#bae6fd' stroke='#0284c7' stroke-width='2.5'/><path d='M 68 55 L 140 55' stroke='#dc2626' stroke-width='3'/><polygon points='136,50 145,55 136,60' fill='#dc2626'/><text x='75' y='45' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>電熱器 50 W</text><path d='M 68 95 L 140 95' stroke='#7c3aed' stroke-width='3'/><polygon points='136,90 145,95 136,100' fill='#7c3aed'/><text x='75' y='85' font-size='11' font-weight='bold' text-anchor='middle' fill='#6d28d9'>攪拌作功 12 W</text><path d='M 278 75 L 350 75' stroke='#ea580c' stroke-width='3'/><polygon points='346,70 355,75 346,80' fill='#ea580c'/><text x='342' y='62' font-size='11' font-weight='bold' text-anchor='middle' fill='#c2410c'>環境散熱 18 W</text><text x='210' y='78' font-size='13' font-weight='bold' text-anchor='middle' fill='#075985'>液體 (100 s)</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "在 100 s 內，電熱器與攪拌器合共向液體輸入了 6200 J 能量", "en": "Over 100 s, the heater and stirrer together supply a total of 6200 J to the liquid" },
+        { "id": "B", "zh": "扣除向環境散失的 1800 J 熱量後，液體（連容器）的內能淨增加了 4400 J", "en": "After subtracting 1800 J lost to the room, the net internal energy gain is 4400 J" },
+        { "id": "C", "zh": "若在某瞬間關掉 50 W 電熱器但維持 12 W 攪拌，而當時散熱率仍為 18 W，該瞬間液體內能會以 6 J s⁻¹ 速率減少", "en": "If the 50 W heater is switched off while 12 W stirring continues and heat loss is still 18 W, internal energy decreases at 6 J s⁻¹ at that instant" },
+        { "id": "D", "zh": "電動攪拌器只會令液體作宏觀旋轉，其 12 W 機械功完全不會轉化為液體的內能", "en": "The stirrer only causes macroscopic rotation and none of its 12 W work converts into internal energy" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "這正是焦耳葉輪實驗原理：攪拌器克服液體內部摩擦（黏滯力）所作的機械功會轉化為內能（故 D 錯）！總輸入 = (50 + 12) × 100 = 6200 J（A 對）；散失 = 18 × 100 = 1800 J，淨增內能 ΔU = 6200 − 1800 = 4400 J（B 對）；關掉電熱器瞬間淨功率 = 12 − 18 = −6 W，故內能每秒減少 6 J（C 對）。",
+        "en": "Just like Joule's paddle-wheel experiment, viscous friction converts stirring work into internal energy (D false). Total input = 62 × 100 = 6200 J (A true); net ΔU = 6200 − 1800 = 4400 J (B true); with heater off, net rate = 12 − 18 = −6 J s⁻¹ (C true)."
+      }
+    },
+    {
+      "id": "phy_121_x05",
+      "type": "drag",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【圖上配對】下圖比較密閉氣缸內氣體在三種不同熱力學情境（①、②、③）下的作功、傳熱與內能變化（忽略活塞摩擦）。請把正確的物理分析拖拉至對應情境框內：",
+        "en": "[Diagram Matching] The diagram compares three thermodynamic processes (①, ② and ③) for a trapped gas in a frictionless piston-cylinder. Drag each physical analysis onto its matching box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><rect x='18' y='20' width='122' height='115' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='79' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#92400e'>① 絕熱快速壓縮</text><text x='79' y='64' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#475569'>外力推入活塞</text><text x='79' y='84' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#b45309'>絕熱壁 (無熱交換)</text><text x='79' y='112' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>如：單車泵壓氣</text><rect x='159' y='20' width='122' height='115' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='220' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>② 恆溫緩慢壓縮</text><text x='220' y='64' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#475569'>外力緩慢推入</text><text x='220' y='84' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>浸於大恆溫水浴</text><text x='220' y='112' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>氣體溫度維持不變</text><rect x='300' y='20' width='122' height='115' rx='10' fill='#ede9fe' stroke='#7c3aed' stroke-width='2'/><text x='361' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#5b21b6'>③ 絕熱快速膨脹</text><text x='361' y='64' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#475569'>高壓氣體推開活塞</text><text x='361' y='84' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#6d28d9'>絕熱壁 (來不及吸熱)</text><text x='361' y='112' font-size='11' font-weight='bold' text-anchor='middle' fill='#7c3aed'>如：噴霧罐噴氣變冷</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='79' y1='135' x2='79' y2='160'/><line x1='220' y1='135' x2='220' y2='160'/><line x1='361' y1='135' x2='361' y2='160'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "外界對氣體作功，內能增加、溫度上升", "en": "Work done ON gas; U increases & T rises" },
+        { "id": "d2", "zh": "外界作功但等量能量散向水浴，內能幾乎不變", "en": "Work done equals heat rejected to bath; ΔU ≈ 0" },
+        { "id": "d3", "zh": "氣體對外作功消耗自身內能，溫度下降", "en": "Gas does work ON surroundings; U & T drop" },
+        { "id": "d4", "zh": "氣體對外作功令自身內能與溫度急劇上升", "en": "Gas does work so its own U and T rise sharply" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 18, "y": 82, "zh": "① 能量與溫度變化", "en": "① Energy & T result", "acceptId": "d1" },
+        { "id": "z2", "x": 50, "y": 82, "zh": "② 能量與溫度變化", "en": "② Energy & T result", "acceptId": "d2" },
+        { "id": "z3", "x": 82, "y": 82, "zh": "③ 能量與溫度變化", "en": "③ Energy & T result", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "① 絕熱壓縮：外界對氣體作功且無熱散失，內能增加、溫度升高；② 恆溫壓縮：雖然外界對氣體作功，但導熱壁即時把等量熱量排入大恆溫水浴，氣體溫度與內能維持不變；③ 絕熱膨脹（如壓縮空氣罐快速噴氣）：氣體推開外界空氣作功而來不及吸熱，消耗自身內能令罐身冰冷！",
+        "en": "① Adiabatic compression: work done ON gas raises U and T; ② Isothermal compression: work input is balanced by equal heat outflow into the bath (ΔU ≈ 0); ③ Adiabatic expansion (like spraying an aerosol can): gas does work on outside air at the expense of its own internal energy, cooling rapidly!"
+      }
+    },
+    {
+      "id": "phy_121_e06",
+      "type": "short",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "電力公司計算住宅用電量時常以「千瓦時（kW h，俗稱『度』）」為單位，其中 1 kW h = 3.6 MJ。如圖所示，一部輸入功率為 1.5 kW 的冷氣機持續運作了 2.0 小時（2.0 h），求共消耗了多少兆焦耳（MJ）的電能？",
+        "en": "Power companies measure household electrical energy in kilowatt-hours (kW h), where 1 kW h = 3.6 MJ. As shown, an air-conditioner with an input power of 1.5 kW runs steadily for 2.0 hours. How many megajoules (MJ) of electrical energy does it consume?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='30' y='26' width='165' height='82' rx='12' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='112' y='52' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>❄️ 冷氣機輸入功率</text><text x='112' y='76' font-size='16' font-weight='bold' text-anchor='middle' fill='#0284c7'>P = 1.5 kW</text><text x='112' y='96' font-size='12' font-weight='bold' text-anchor='middle' fill='#475569'>運作時間 t = 2.0 h</text><path d='M 205 67 L 235 67' stroke='#64748b' stroke-width='3'/><polygon points='233,61 243,67 233,73' fill='#64748b'/><rect x='250' y='26' width='140' height='82' rx='12' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='320' y='54' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#92400e'>1 kW h = 3.6 MJ</text><text x='320' y='84' font-size='16' font-weight='bold' text-anchor='middle' fill='#dc2626'>E = ? MJ</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 10.8,
+      "tolerance": 0.1,
+      "unitOptions": ["MJ", "kJ", "J", "kW"],
+      "correctUnit": "MJ",
+      "explanation": {
+        "zh": "先以千瓦時計算：E = P t = 1.5 kW × 2.0 h = 3.0 kW h。再換算為兆焦耳：3.0 × 3.6 MJ = 10.8 MJ（亦可驗算：1500 W × 7200 s = 10 800 000 J = 10.8 MJ）。",
+        "en": "First in kW h: E = P t = 1.5 kW × 2.0 h = 3.0 kW h. Convert to megajoules: 3.0 × 3.6 MJ = 10.8 MJ."
+      }
+    },
+    {
+      "id": "phy_121_e07",
+      "type": "mc",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "如圖所示，將一座處於 0 °C 的巨大南極冰山（質量約 10⁷ kg）與一小杯剛沖好處於 90 °C 的熱咖啡（質量約 0.2 kg）作比較。下列哪一項比較正確？",
+        "en": "As shown, compare a giant Antarctic iceberg at 0 °C (mass ~10⁷ kg) with a small cup of freshly brewed hot coffee at 90 °C (mass ~0.2 kg). Which comparison is CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><polygon points='35,112 72,32 108,58 138,24 182,112' fill='#bae6fd' stroke='#0284c7' stroke-width='2.5'/><line x1='22' y1='112' x2='196' y2='112' stroke='#0369a1' stroke-width='3'/><text x='110' y='129' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>巨大冰山 (0 °C · 10⁷ kg)</text><rect x='285' y='68' width='52' height='44' rx='6' fill='#fed7aa' stroke='#c2410c' stroke-width='2.5'/><path d='M 337 76 C 352 76, 352 100, 337 100' fill='none' stroke='#c2410c' stroke-width='2.5'/><path d='M 298 58 Q 304 46 298 36 M 320 58 Q 326 46 320 36' fill='none' stroke='#ef4444' stroke-width='2'/><text x='312' y='129' font-size='12' font-weight='bold' text-anchor='middle' fill='#9a3412'>熱咖啡 (90 °C · 0.2 kg)</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "熱咖啡的溫度較高（分子平均動能較大），但巨大冰山的總內能遠大於熱咖啡", "en": "The hot coffee has a higher temperature (larger average molecular KE), while the giant iceberg has vastly greater total internal energy" },
+        { "id": "B", "zh": "熱咖啡的溫度與總內能均大於巨大冰山，因為冰山在 0 °C 沒有內能", "en": "The hot coffee has both higher temperature and greater total internal energy because the 0 °C iceberg has zero internal energy" },
+        { "id": "C", "zh": "巨大冰山的溫度與總內能均大於熱咖啡", "en": "The giant iceberg has both higher temperature and greater total internal energy" },
+        { "id": "D", "zh": "若將熱咖啡倒在冰山上，熱量會由內能較大的冰山流向熱咖啡", "en": "If the coffee is poured onto the iceberg, net heat will flow from the iceberg to the coffee" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "溫度只反映「單個分子的平均動能」，故 90 °C 熱咖啡溫度較高；但內能是「所有分子」的能量總和，冰山所含的水分子數目是咖啡的數千萬倍，累加起來總內能遠超一小杯熱咖啡！",
+        "en": "Temperature measures AVERAGE kinetic energy per molecule (higher in 90 °C coffee), whereas internal energy sums over ALL molecules — the massive 10⁷ kg iceberg has tens of millions of times more molecules and thus vastly greater total internal energy."
+      }
+    },
+    {
+      "id": "phy_121_e08",
+      "type": "hotspot",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "下圖顯示同一種純物質（質量均為 1 kg）在固態（P）、液態（Q）及氣態（R）下的微觀粒子排列。請直接點擊「分子間勢能（Intermolecular potential energy）最大」的一格：",
+        "en": "The diagram shows the microscopic particle arrangement of 1 kg of the same substance in the solid (P), liquid (Q), and gaseous (R) states. Click directly on the box where the INTERMOLECULAR POTENTIAL ENERGY is GREATEST:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 185' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='185' rx='14' fill='#f8fafc'/><rect x='22' y='32' width='116' height='120' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2.5'/><text x='80' y='23' font-size='12' font-weight='bold' text-anchor='middle' fill='#334155'>P：固態 Solid</text><g fill='#0284c7'><circle cx='52' cy='68' r='7'/><circle cx='70' cy='68' r='7'/><circle cx='88' cy='68' r='7'/><circle cx='106' cy='68' r='7'/><circle cx='52' cy='88' r='7'/><circle cx='70' cy='88' r='7'/><circle cx='88' cy='88' r='7'/><circle cx='106' cy='88' r='7'/><circle cx='52' cy='108' r='7'/><circle cx='70' cy='108' r='7'/><circle cx='88' cy='108' r='7'/><circle cx='106' cy='108' r='7'/></g><rect x='152' y='32' width='116' height='120' rx='12' fill='#ffffff' stroke='#64748b' stroke-width='2.5'/><text x='210' y='23' font-size='12' font-weight='bold' text-anchor='middle' fill='#334155'>Q：液態 Liquid</text><g fill='#6366f1'><circle cx='175' cy='96' r='7'/><circle cx='196' cy='92' r='7'/><circle cx='218' cy='98' r='7'/><circle cx='240' cy='94' r='7'/><circle cx='182' cy='116' r='7'/><circle cx='205' cy='114' r='7'/><circle cx='226' cy='118' r='7'/><circle cx='246' cy='115' r='7'/><circle cx='174' cy='135' r='7'/><circle cx='198' cy='136' r='7'/><circle cx='222' cy='135' r='7'/><circle cx='242' cy='136' r='7'/></g><rect x='282' y='32' width='116' height='120' rx='12' fill='#ffffff' stroke='#dc2626' stroke-width='2.5'/><text x='340' y='23' font-size='12' font-weight='bold' text-anchor='middle' fill='#dc2626'>R：氣態 Gas</text><g fill='#ef4444'><circle cx='304' cy='56' r='6.5'/><circle cx='368' cy='52' r='6.5'/><circle cx='336' cy='88' r='6.5'/><circle cx='308' cy='128' r='6.5'/><circle cx='372' cy='122' r='6.5'/></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 67.1, "y": 17.3, "w": 27.6, "h": 64.9, "label": { "zh": "R：氣態（分子完全擺脫吸引力束縛，分子間勢能最高）", "en": "R: Gas state (molecules pulled far apart against attraction, highest intermolecular PE)" } }
+      ],
+      "explanation": {
+        "zh": "由固態熔化成液態、再沸騰汽化成氣態時，必須輸入大量能量克服分子間吸引力把粒子拉開（就像把重物舉高增加重力勢能一樣），因此同質量下「氣態（R）」的分子間勢能最大，固態（P）最小。",
+        "en": "Overcoming intermolecular attraction from solid → liquid → gas stores energy as intermolecular potential energy, so the gaseous state (R) has the highest intermolecular potential energy."
+      }
+    },
+    {
+      "id": "phy_121_e09",
+      "type": "multi",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "下列四個日常與工場例子中，哪些主要是透過「作功（Doing work）」而非「溫差加熱（Heating）」來增加物體的內能？",
+        "en": "Which of the following everyday or workshop examples increase an object's internal energy mainly by 'DOING WORK' rather than 'heating'?"
+      },
+      "options": [
+        { "id": "A", "zh": "雙手將一根金屬萬字夾在同一位置來回快速彎折十多次，彎折處變燙", "en": "Bending a metal paperclip rapidly back and forth at the same spot until it feels hot" },
+        { "id": "B", "zh": "使用高速電鑽在乾木板上鑽孔，拔出時金屬鑽頭非常灼熱", "en": "Drilling into a dry wooden plank with an electric drill, making the drill bit very hot" },
+        { "id": "C", "zh": "單車高速行駛時緊握煞車掣減速，煞車膠塊與輪圈發熱", "en": "Applying bicycle brakes to slow down, heating up the brake pads and wheel rim" },
+        { "id": "D", "zh": "將室溫的陶瓷杯注入滾燙開水，數秒後杯身外壁變熱", "en": "Pouring boiling water into a room-temperature ceramic mug so the mug warms up" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "彎折金屬（形變作功）、電鑽鑽木及單車煞車（克服摩擦力作功）均是把機械能透過「作功」轉化為內能；而熱水燙暖杯身（D）則是純粹由溫差引起的「加熱（熱傳導）」。",
+        "en": "Bending metal (deformation work), drilling wood, and braking (work against friction) all convert mechanical work into internal energy, whereas boiling water warming a mug (D) is heating due to a temperature difference."
+      }
+    },
+    {
+      "id": "phy_121_e10",
+      "type": "drag",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "【圖上配對】下圖為一部家用電風筒背面的金屬電器銘牌（Rating plate）。請將銘牌上各項標示對應的正確物理意義拖拉至圖中框內：",
+        "en": "[Diagram Matching] Below is the electrical rating plate on the back of a domestic hair dryer. Drag the correct physical meaning onto each matching box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 210' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='210' rx='14' fill='#f8fafc'/><rect x='112' y='64' width='216' height='78' rx='10' fill='#e2e8f0' stroke='#475569' stroke-width='2.5'/><circle cx='126' cy='78' r='3' fill='#64748b'/><circle cx='314' cy='78' r='3' fill='#64748b'/><circle cx='126' cy='128' r='3' fill='#64748b'/><circle cx='314' cy='128' r='3' fill='#64748b'/><text x='220' y='86' font-size='11' font-weight='bold' text-anchor='middle' fill='#475569'>HOYU APPLIANCE · MODEL HD-1</text><text x='172' y='115' font-size='15' font-weight='bold' text-anchor='middle' fill='#0284c7' font-family='monospace'>220 V ~</text><text x='272' y='115' font-size='15' font-weight='bold' text-anchor='middle' fill='#dc2626' font-family='monospace'>1200 W</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='168' y1='124' x2='110' y2='168'/><line x1='272' y1='96' x2='240' y2='44'/><line x1='282' y1='124' x2='340' y2='168'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "額定市電電壓：須接 220 V 才達標稱功率", "en": "Rated mains voltage required for rated power" },
+        { "id": "d2", "zh": "額定功率：每秒轉換 1200 J 電能", "en": "Rated power: converts 1200 J of electrical energy per s" },
+        { "id": "d3", "zh": "開機 10 秒共轉換 12 000 J（12 kJ）能量", "en": "Operating for 10 s converts 12 000 J (12 kJ) in total" },
+        { "id": "d4", "zh": "無論開機多久，總耗能恆為 1200 J", "en": "Total energy is fixed at 1200 J regardless of time" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 24, "y": 84, "zh": "① 220 V 標示意義", "en": "① Meaning of 220 V", "acceptId": "d1" },
+        { "id": "z2", "x": 54, "y": 18, "zh": "② 1200 W 標示意義", "en": "② Meaning of 1200 W", "acceptId": "d2" },
+        { "id": "z3", "x": 77, "y": 84, "zh": "③ 運作 10 s 的能量 E", "en": "③ Energy E in 10 s", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "銘牌「220 V, 1200 W」代表接駁香港標準 220 V 市電時，功率為 1200 W（即每秒消耗 1200 J 電能）；連續運作 10 s 消耗的總能量 E = P t = 1200 W × 10 s = 12 000 J = 12 kJ。",
+        "en": "'220 V, 1200 W' means that when connected to a 220 V mains supply, the appliance converts 1200 J per second; in 10 s, E = 1200 × 10 = 12 000 J (12 kJ)."
+      }
+    },
+    {
+      "id": "phy_121_n06",
+      "type": "short",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "某實驗中，燒杯內的液體需要吸收 63 kJ（即 63 000 J）的能量以提升內能。若使用一支輸出功率恆為 150 W 的浸沒式電熱器加熱，且假設沒有能量散失到周圍環境，電熱器共需開啟多少秒（s）？",
+        "en": "In an experiment, a liquid requires 63 kJ (63 000 J) of energy to raise its internal energy. Using an immersion heater with a constant power output of 150 W and assuming negligible heat loss, for how many seconds (s) must the heater be switched on?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 130' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='130' rx='12' fill='#f8fafc'/><rect x='35' y='26' width='350' height='78' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='125' y='56' font-size='13' font-weight='bold' text-anchor='middle' fill='#0284c7'>所需能量 E = 63 kJ</text><text x='125' y='80' font-size='12' font-weight='bold' text-anchor='middle' fill='#475569'>電熱器功率 P = 150 W</text><line x1='225' y1='36' x2='225' y2='94' stroke='#e2e8f0' stroke-width='2'/><text x='308' y='70' font-size='16' font-weight='bold' text-anchor='middle' fill='#dc2626'>時間 t = ? s</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 420,
+      "tolerance": 1,
+      "unitOptions": ["s", "min", "W", "J"],
+      "correctUnit": "s",
+      "explanation": {
+        "zh": "先把千焦耳化為焦耳：E = 63 kJ = 63 000 J。由 E = P t 得所需時間 t = E / P = 63 000 J / 150 W = 420 s（即 7 分鐘）。",
+        "en": "Convert 63 kJ to 63 000 J first. From E = P t, time t = E / P = 63 000 J / 150 W = 420 s."
+      }
+    },
+    {
+      "id": "phy_121_n07",
+      "type": "mc",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "下圖顯示三支浸沒式電熱器（X、Y 和 Z）各自接駁焦耳錶運作時，焦耳錶讀數 E（單位：kJ）隨時間 t（單位：s）變化的直線圖（注意電熱器 Y 的焦耳錶事前未歸零，由 4 kJ 起計）。比較三支電熱器的輸出功率 P_X、P_Y 與 P_Z，下列哪項正確？",
+        "en": "The graph shows Joulemeter readings E (in kJ) versus time t (in s) for three heaters X, Y and Z (note that heater Y's Joulemeter was not reset and started at 4 kJ). Which comparison of their powers P_X, P_Y and P_Z is CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 400 220' xmlns='http://www.w3.org/2000/svg'><rect width='400' height='220' rx='14' fill='#f8fafc'/><polyline points='65,20 65,185 370,185' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='65' y1='185' x2='205' y2='60' stroke='#dc2626' stroke-width='3.2'/><line x1='65' y1='185' x2='345' y2='35' stroke='#0284c7' stroke-width='3.2'/><line x1='65' y1='135' x2='345' y2='60' stroke='#16a34a' stroke-width='3.2'/><g stroke='#cbd5e1' stroke-dasharray='3 3' stroke-width='1.3'><line x1='205' y1='60' x2='205' y2='185'/><line x1='65' y1='60' x2='345' y2='60'/><line x1='345' y1='35' x2='345' y2='185'/><line x1='65' y1='35' x2='345' y2='35'/></g><circle cx='205' cy='60' r='4.5' fill='#dc2626'/><circle cx='345' cy='35' r='4.5' fill='#0284c7'/><circle cx='345' cy='60' r='4.5' fill='#16a34a'/><g font-size='11' font-weight='bold' fill='#334155'><text x='24' y='30'>E / kJ</text><text x='56' y='39' text-anchor='end'>12</text><text x='56' y='64' text-anchor='end'>10</text><text x='56' y='139' text-anchor='end'>4</text><text x='56' y='188' text-anchor='end'>0</text><text x='65' y='204' text-anchor='middle'>0</text><text x='205' y='204' text-anchor='middle'>50</text><text x='345' y='204' text-anchor='middle'>100 t/s</text><text x='168' y='74' fill='#dc2626' font-size='13'>Z</text><text x='290' y='52' fill='#0284c7' font-size='13'>X</text><text x='290' y='92' fill='#16a34a' font-size='13'>Y</text></g></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "P_Z > P_X > P_Y", "en": "P_Z > P_X > P_Y" },
+        { "id": "B", "zh": "P_X > P_Z = P_Y", "en": "P_X > P_Z = P_Y" },
+        { "id": "C", "zh": "P_X > P_Y > P_Z", "en": "P_X > P_Y > P_Z" },
+        { "id": "D", "zh": "P_Z = P_Y > P_X", "en": "P_Z = P_Y > P_X" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "在 E–t 圖中，功率 P 等於直線的「斜率 ΔE / Δt」（而非最高讀數！）：P_Z = 10 kJ / 50 s = 200 W；P_X = 12 kJ / 100 s = 120 W；P_Y = (10 − 4) kJ / 100 s = 60 W。故 P_Z > P_X > P_Y。",
+        "en": "On an E–t graph, power P equals the SLOPE ΔE/Δt: P_Z = 10 000 / 50 = 200 W; P_X = 12 000 / 100 = 120 W; P_Y = (10 000 − 4000) / 100 = 60 W. Thus P_Z > P_X > P_Y."
+      }
+    },
+    {
+      "id": "phy_121_n08",
+      "type": "hotspot",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "某學生使用聚苯乙烯發泡膠杯、攪拌棒、溫度計及浸沒式電熱器加熱清水（如圖），卻發現焦耳錶錄得的耗電量遠大於水實際吸收的能量，且電熱器傳出焦味。請在圖中點擊擺放不當造成嚴重誤差與損壞風險的部位：",
+        "en": "A student sets up an immersion heater in a polystyrene cup with a stirrer and thermometer as shown, but finds that the Joulemeter reading greatly exceeds the energy absorbed by the water. Click directly on the wrongly positioned part causing severe heat loss and burnout risk:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 400 230' xmlns='http://www.w3.org/2000/svg'><rect width='400' height='230' rx='14' fill='#f8fafc'/><polygon points='130,82 270,82 256,205 144,205' fill='#ffffff' stroke='#64748b' stroke-width='3'/><polygon points='137,140 263,140 254,202 146,202' fill='#bae6fd'/><line x1='162' y1='42' x2='162' y2='188' stroke='#0284c7' stroke-width='3'/><circle cx='162' cy='188' r='6' fill='#0284c7'/><rect x='236' y='38' width='6' height='148' fill='#e2e8f0' stroke='#475569' stroke-width='1.5'/><circle cx='239' cy='188' r='7' fill='#16a34a'/><line x1='196' y1='32' x2='196' y2='102' stroke='#334155' stroke-width='3'/><line x1='204' y1='32' x2='204' y2='102' stroke='#334155' stroke-width='3'/><path d='M 192 102 C 212 106, 188 114, 208 118 C 188 122, 212 130, 192 134 C 212 138, 188 146, 208 150 C 188 154, 212 162, 200 166' fill='none' stroke='#dc2626' stroke-width='4.5'/><text x='86' y='118' font-size='11' font-weight='bold' fill='#dc2626'>空氣中發熱線</text><text x='86' y='175' font-size='11' font-weight='bold' fill='#0284c7'>清水 Water</text><text x='298' y='62' font-size='11' font-weight='bold' fill='#475569'>攪拌棒 / 溫度計</text></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 50.0, "y": 52.2, "r": 9.5, "label": { "zh": "半露出水面外的發熱線圈（直接散熱到空氣並易過熱燒毀）", "en": "Exposed upper heating coil above water level" } }
+      ],
+      "explanation": {
+        "zh": "浸沒式電熱器的整個發熱線圈部分必須「完全浸沒在水中」！圖中發熱線圈上半段露出水面，大量熱能直接散失到空氣中而沒有傳給水，且缺乏水冷卻會令線圈過熱燒毀。",
+        "en": "The entire heating element coil of an immersion heater must be completely submerged in the liquid; exposing part of the coil wastes energy directly to the air and risks overheating the element."
+      }
+    },
+    {
+      "id": "phy_121_n09",
+      "type": "multi",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "一團軟泥膠從離地 3 m 高處由靜止自由落下，「啪」一聲撞擊堅硬水平地面後完全黏附在地上不再反彈（如圖）。從能量轉移與內能的角度分析，下列哪些敘述正確？",
+        "en": "A lump of soft plasticine falls from rest at a height of 3 m, hits a hard floor with a thud, and sticks to the floor without rebounding. Which statements are CORRECT regarding energy transfer and internal energy?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 130' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='130' rx='12' fill='#f8fafc'/><line x1='35' y1='108' x2='385' y2='108' stroke='#334155' stroke-width='3'/><circle cx='110' cy='32' r='16' fill='#8b5cf6'/><path d='M 110 54 L 110 88' stroke='#6d28d9' stroke-width='2.5' stroke-dasharray='4 2'/><polygon points='105,86 110,95 115,86' fill='#6d28d9'/><text x='64' y='68' font-size='11.5' font-weight='bold' fill='#5b21b6'>h = 3 m</text><path d='M 255 108 Q 262 88 290 90 Q 318 88 325 108 Z' fill='#8b5cf6'/><text x='290' y='74' font-size='12' font-weight='bold' text-anchor='middle' fill='#dc2626'>撞擊變形靜止 (v = 0)</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "下落時重力勢能轉為宏觀動能；撞擊地面停下時，宏觀動能主要轉化為泥膠、地面與空氣的內能（及少量聲能）", "en": "Falling converts GPE into macroscopic KE; upon impact, macroscopic KE converts mainly into internal energy of the plasticine, floor, and air (plus sound)" },
+        { "id": "B", "zh": "撞擊瞬間地面對泥膠作非彈性形變功，令泥膠內部分子無規則運動動能增加，溫度微升", "en": "Inelastic deformation work during impact increases random molecular kinetic energy inside the plasticine, slightly raising its temperature" },
+        { "id": "C", "zh": "泥膠最終靜止在地面（宏觀動能與高度勢能均歸零），證明能量在撞擊中憑空消失了", "en": "Since both final macroscopic KE and GPE are zero, total energy has been destroyed" },
+        { "id": "D", "zh": "若改從 6 m 高處釋放同一團泥膠，撞擊靜止後轉化出的總內能增幅會更多", "en": "Releasing the same plasticine from 6 m converts a larger amount of mechanical energy into internal energy upon stopping" }
+      ],
+      "answers": ["A", "B", "D"],
+      "explanation": {
+        "zh": "能量永遠守恆不會憑空消失（C 錯）：消失的宏觀機械能（mgh）在非彈性撞擊作功過程中轉化為泥膠與地面的微觀「內能」（及少量聲波能量），使溫度微升；釋放高度愈高，轉化的內能愈多（A、B、D 正確）。",
+        "en": "Total energy is strictly conserved (C false): the lost macroscopic mechanical energy (mgh) is converted via inelastic deformation work into microscopic internal energy (and a little sound), raising temperature slightly (A, B, D true)."
+      }
+    },
+    {
+      "id": "phy_121_n10",
+      "type": "drag",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "熟練換算各級能量與功率單位是熱學計算的基本功。請將左方四個能量或功率描述配對至完全相等的國際標準數值：",
+        "en": "Fluency in converting energy and power units is essential. Match each description to its exact equivalent value in SI units (J or W):"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "3 600 000 J（3.6 × 10⁶ J）", "en": "3 600 000 J (3.6 × 10⁶ J)" },
+        { "id": "d2", "zh": "10 000 J（10 kJ）", "en": "10 000 J (10 kJ)" },
+        { "id": "d3", "zh": "300 W（300 J s⁻¹）", "en": "300 W (300 J s⁻¹)" },
+        { "id": "d4", "zh": "180 000 J（180 kJ）", "en": "180 000 J (180 kJ)" },
+        { "id": "d5", "zh": "1000 J（誤把 1 h 當 1 s）", "en": "1000 J (mistaking 1 h for 1 s)" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "電能 1 kW h（1 度電）", "en": "Electrical energy of 1 kW h", "acceptId": "d1" },
+        { "id": "z2", "zh": "250 W 電器持續運作 40 s 轉移的能量", "en": "Energy transferred by a 250 W appliance in 40 s", "acceptId": "d2" },
+        { "id": "z3", "zh": "在 5 分鐘（300 s）內均勻輸出 90 kJ 能量的功率", "en": "Power delivering 90 kJ uniformly in 5 minutes (300 s)", "acceptId": "d3" },
+        { "id": "z4", "zh": "電能 0.05 kW h", "en": "Electrical energy of 0.05 kW h", "acceptId": "d4" }
+      ],
+      "explanation": {
+        "zh": "1 kW h = 1000 W × 3600 s = 3.6 × 10⁶ J；250 W × 40 s = 10 000 J；90 000 J ÷ 300 s = 300 W；0.05 × 3 600 000 J = 180 000 J（180 kJ）。",
+        "en": "1 kW h = 1000 W × 3600 s = 3.6 × 10⁶ J; 250 W × 40 s = 10 000 J; 90 000 J / 300 s = 300 W; 0.05 × 3.6 × 10⁶ J = 180 000 J."
+      }
+    },
+    {
+      "id": "phy_121_h06",
+      "type": "short",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "如圖所示，一部智能控溫電熱器的輸入功率 P 在首 40 s 由 0 W 均勻（線性）增加至 300 W，接著維持 300 W 恆定功率運作至 t = 100 s 後關機。求在 t = 0 至 100 s 整個過程中，電熱器合共輸出的總能量 E（以千焦耳 kJ 為單位）。",
+        "en": "As shown, the power P of a smart heater rises linearly from 0 W to 300 W during the first 40 s, then stays constant at 300 W until t = 100 s when it switches off. Find the total energy E supplied from t = 0 to 100 s in kilojoules (kJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 205' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='205' rx='14' fill='#f8fafc'/><polygon points='70,168 182,56 350,56 350,168' fill='#dbeafe'/><polyline points='70,24 70,168 375,168' fill='none' stroke='#334155' stroke-width='2.5'/><polyline points='70,168 182,56 350,56 350,168' fill='none' stroke='#0284c7' stroke-width='3.2'/><line x1='182' y1='56' x2='182' y2='168' stroke='#64748b' stroke-dasharray='4 3'/><line x1='70' y1='56' x2='182' y2='56' stroke='#94a3b8' stroke-dasharray='4 3'/><g font-size='11' font-weight='bold' fill='#334155'><text x='24' y='34'>P / W</text><text x='60' y='60' text-anchor='end' fill='#0284c7'>300</text><text x='60' y='171' text-anchor='end'>0</text><text x='70' y='186' text-anchor='middle'>0</text><text x='182' y='186' text-anchor='middle'>40</text><text x='350' y='186' text-anchor='middle'>100 t/s</text><text x='240' y='118' font-size='13' fill='#0369a1'>面積 Area = 總能量 E</text></g></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 24,
+      "tolerance": 0.2,
+      "unitOptions": ["kJ", "J", "W", "MJ"],
+      "correctUnit": "kJ",
+      "explanation": {
+        "zh": "總能量 E 等於 P–t 圖下的梯形面積（三角形＋長方形）：首 40 s 三角形面積 = ½ × 40 s × 300 W = 6000 J = 6 kJ；後 60 s（40 至 100 s）長方形面積 = 60 s × 300 W = 18 000 J = 18 kJ。合共 E = 6 + 18 = 24 kJ。",
+        "en": "Total energy E equals the trapezoid area under the P–t graph: Triangle (0–40 s) = ½ × 40 × 300 = 6000 J (6 kJ); Rectangle (40–100 s) = 60 × 300 = 18 000 J (18 kJ). Total E = 6 + 18 = 24 kJ."
+      }
+    },
+    {
+      "id": "phy_121_h07",
+      "type": "mc",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "在維持 25 °C 的實驗室內，一塊未包絕熱層的鋁塊插有一支恆定 40 W 的電熱器持續通電（如圖）。隨著鋁塊溫度升高，它向周圍空氣散熱的速率亦隨溫差增大；最終溫度計讀數穩定停留在 85 °C 不再上升（此時 40 W 電熱器仍然開著！）。當穩定在 85 °C 時，下列哪項分析正確？",
+        "en": "In a 25 °C room, an uninsulated aluminium block is heated continuously by a steady 40 W heater. As its temperature rises, its rate of heat loss to the air increases until the thermometer reading levels off steadily at 85 °C (with the 40 W heater STILL ON!). Once steady at 85 °C, which analysis is CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 175' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='175' rx='14' fill='#f8fafc'/><polyline points='65,20 65,148 365,148' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='65' y1='44' x2='355' y2='44' stroke='#dc2626' stroke-width='1.8' stroke-dasharray='5 3'/><path d='M 65 128 C 125 65, 195 45, 355 44' fill='none' stroke='#0284c7' stroke-width='3.2'/><g font-size='11' font-weight='bold' fill='#334155'><text x='24' y='30'>T/°C</text><text x='56' y='48' text-anchor='end' fill='#dc2626'>85</text><text x='56' y='132' text-anchor='end'>25</text><text x='265' y='36' fill='#dc2626'>恆溫平台 (40 W 電熱器仍開啟)</text><text x='355' y='165' text-anchor='end'>時間 t</text></g></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "鋁塊向環境散熱的功率剛好等於 40 W，因此鋁塊每秒淨增加的內能為零（內能保持恆定）", "en": "The block loses heat to the room at 40 W, so its net internal energy change per second is zero (internal energy stays constant)" },
+        { "id": "B", "zh": "鋁塊在 85 °C 正在熔化成液態鋁，所以吸收的 40 W 全數轉化為分子間勢能", "en": "The aluminium block is melting at 85 °C, converting all 40 W into intermolecular potential energy" },
+        { "id": "C", "zh": "鋁塊已與 25 °C 的課室空氣達致熱平衡，兩者之間不再有任何熱量流動", "en": "The block has reached thermal equilibrium with the 25 °C room air with zero heat flow" },
+        { "id": "D", "zh": "鋁塊的內能仍以每秒 40 J 的速率不斷增加，只是溫度計到了量程上限", "en": "The block's internal energy still rises at 40 J s⁻¹, and only the thermometer has hit its limit" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "鋁的熔點高達 660 °C，在 85 °C 仍是固態（B 錯）；85 °C 與 25 °C 室溫有 60 °C 溫差故並非與空氣熱平衡（C 錯）。溫度不再上升是因為「電熱器每秒輸入的 40 J 能量」剛好等於「鋁塊每秒散失到空氣的 40 J 熱量」（動態收支平衡），故鋁塊總內能保持恆定！",
+        "en": "Aluminium melts at 660 °C, not 85 °C! Temperature levels off at 85 °C because a dynamic energy balance is reached: the 40 W electrical power input exactly matches the 40 W rate of heat loss to the cooler 25 °C air, keeping the block's internal energy constant."
+      }
+    },
+    {
+      "id": "phy_121_h08",
+      "type": "hotspot",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "下圖顯示試管內 80 °C 的液態石蠟在 25 °C 課室空氣中自然冷卻並凝固成固態石蠟，最終降至室溫 25 °C 的溫度—時間曲線（注意圖中有兩個水平段落 Q 與 S！）。請點擊「石蠟持續向空氣放熱使總內能減少，但分子平均動能保持不變」的階段標記：",
+        "en": "The cooling curve shows liquid wax initially at 80 °C cooling naturally in a 25 °C room, solidifying, and eventually reaching room temperature 25 °C (note there are TWO flat sections Q and S!). Click on the badge where the wax continuously loses internal energy to the air while its average molecular kinetic energy stays constant:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 220' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='220' rx='14' fill='#f8fafc'/><polyline points='65,20 65,188 385,188' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='65' y1='105' x2='375' y2='105' stroke='#cbd5e1' stroke-dasharray='4 3'/><line x1='65' y1='168' x2='375' y2='168' stroke='#cbd5e1' stroke-dasharray='4 3'/><path d='M 65 42 Q 102 82 140 105 L 260 105 Q 292 145 325 168 L 378 168' fill='none' stroke='#7c3aed' stroke-width='3.5'/><circle cx='102' cy='76' r='13' fill='#64748b'/><text x='102' y='81' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><circle cx='200' cy='105' r='13' fill='#dc2626'/><text x='200' y='110' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><circle cx='292' cy='140' r='13' fill='#64748b'/><text x='292' y='145' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><circle cx='352' cy='168' r='13' fill='#0284c7'/><text x='352' y='173' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>S</text><g font-size='11' font-weight='bold' fill='#334155'><text x='56' y='46' text-anchor='end'>80°C</text><text x='56' y='109' text-anchor='end'>55°C</text><text x='56' y='172' text-anchor='end'>25°C</text><text x='375' y='206' text-anchor='end'>冷卻時間 t</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 48.8, "y": 47.7, "r": 9.0, "label": { "zh": "55 °C 凝固平台 Q（高於室溫持續放熱，分子勢能與總內能減少）", "en": "55 °C freezing plateau Q (above room temp, losing PE and total internal energy)" } }
+      ],
+      "explanation": {
+        "zh": "⚠️ 分辨兩個水平段 Q 與 S：在 Q 段（55 °C 凝固點），石蠟溫度高於 25 °C 室溫，持續向空氣放熱凝固，分子間勢能及總內能不斷減少，但因溫度恆為 55 °C 故分子平均動能不變；而在 S 段（25 °C），石蠟已降至與室溫達熱平衡，淨熱流為零，內能不再減少！",
+        "en": "Distinguish the two plateaus! At Q (55 °C > 25 °C room), wax freezes while releasing heat to the cooler room — intermolecular PE and total internal energy decrease at constant average KE. At S (25 °C = room), thermal equilibrium is reached so net heat loss and ΔU are zero!"
+      }
+    },
+    {
+      "id": "phy_121_h09",
+      "type": "multi",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一部額定功率為 2.0 kW 的電暖爐在冬天開啟了 30 分鐘（0.5 h），期間房間內空氣的內能淨增加了 3.0 MJ，其餘能量則散失到牆壁與窗外。已知住宅電費為每度電（1 kW h）港幣 $1.4。下列哪些計算與推斷正確？",
+        "en": "A 2.0 kW electric space heater runs for 30 minutes (0.5 h) in winter, increasing the room air's internal energy by 3.0 MJ while the remaining energy escapes through walls and windows. Electricity costs $1.4 per kW h. Which deductions are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "電暖爐在這 30 分鐘內共消耗了 1.0 kW h（即 3.6 MJ）的電能", "en": "In 30 minutes, the heater consumes 1.0 kW h (which equals 3.6 MJ) of electrical energy" },
+        { "id": "B", "zh": "這次運作 30 分鐘所需的電費為 $1.4", "en": "The electricity cost for this 30-minute operation is $1.4" },
+        { "id": "C", "zh": "在這 30 分鐘內，共有 0.6 MJ（600 kJ）的能量散失到牆壁與窗外", "en": "During these 30 minutes, 0.6 MJ (600 kJ) of energy is lost to the walls and outside" },
+        { "id": "D", "zh": "若改開半功率檔（1.0 kW）運作同樣 30 分鐘，消耗的千瓦時（kW h）度數維持不變", "en": "Running at half power (1.0 kW) for 30 minutes consumes the same number of kW h" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "耗電量 E = P t = 2.0 kW × 0.5 h = 1.0 kW h = 3.6 MJ（A 對）；電費 = 1.0 × $1.4 = $1.4（B 對）；由能量守恆，散失能量 = 3.6 − 3.0 = 0.6 MJ = 600 kJ（C 對）；若功率減半至 1.0 kW 運作 0.5 h，耗電量減半為 0.5 kW h（D 錯）。",
+        "en": "E = 2.0 kW × 0.5 h = 1.0 kW h = 3.6 MJ (A true); cost = 1.0 × $1.4 = $1.4 (B true); heat lost = 3.6 − 3.0 = 0.6 MJ (C true); halving power for the same time halves energy to 0.5 kW h (D false)."
+      }
+    },
+    {
+      "id": "phy_121_h10",
+      "type": "drag",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "【圖上配對】以下三個力學與電功情境（①、②、③）均涉及宏觀能量向微觀內能的轉換。請將正確的能量守恆分析拖拉至對應框內：",
+        "en": "[Diagram Matching] The three scenarios below (①, ② and ③) involve converting macroscopic or electrical energy into internal energy. Drag each energy-conservation analysis onto its matching box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><rect x='18' y='20' width='122' height='114' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='79' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>① 平路緊急煞車</text><text x='79' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>初動能 KE = 200 kJ</text><text x='79' y='88' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>水平路煞停至 v = 0</text><rect x='159' y='20' width='122' height='114' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='220' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#92400e'>② 踩掣勻速落斜</text><text x='220' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>重力勢能減少 150 kJ</text><text x='220' y='88' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#b45309'>車速 v 保持恆定</text><rect x='300' y='20' width='122' height='114' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='361' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>③ 50 W 電鑽鑽木 10 s</text><text x='361' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>鑽頭與木增內能 380 J</text><text x='361' y='88' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>求其餘能量去向</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='79' y1='134' x2='79' y2='160'/><line x1='220' y1='134' x2='220' y2='160'/><line x1='361' y1='134' x2='361' y2='160'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "200 kJ 宏觀動能經摩擦作功轉為煞車碟與輪胎內能", "en": "200 kJ KE converts via friction work into internal energy" },
+        { "id": "d2", "zh": "動能不變，150 kJ 重力勢能全數轉為煞車系統與空氣內能", "en": "KE constant; all 150 kJ lost GPE turns into internal energy" },
+        { "id": "d3", "zh": "總輸入 500 J，餘下 120 J 轉為聲能及木屑動能等", "en": "Input 500 J; remaining 120 J becomes sound & chip KE" },
+        { "id": "d4", "zh": "勻速落斜時 150 kJ 重力勢能轉為汽車宏觀動能", "en": "Constant-speed descent turns 150 kJ GPE into car KE" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 18, "y": 82, "zh": "① 能量轉換結果", "en": "① Energy conversion", "acceptId": "d1" },
+        { "id": "z2", "x": 50, "y": 82, "zh": "② 能量轉換結果", "en": "② Energy conversion", "acceptId": "d2" },
+        { "id": "z3", "x": 82, "y": 82, "zh": "③ 能量收支結果", "en": "③ Energy balance", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "① 平路煞停：重力勢能不變，200 kJ 動能全轉為內能；② 勻速落斜：車速不變代表宏觀動能不變，減少的 150 kJ 重力勢能經煞車摩擦作功全數轉為內能；③ 電鑽總耗能 50 W × 10 s = 500 J，扣除 380 J 內能後，120 J 轉為噪音與木屑飛散動能。",
+        "en": "① Level braking converts 200 kJ KE to U; ② Constant-speed descent keeps KE unchanged, converting all 150 kJ GPE into U via brake friction; ③ Drill input = 50 × 10 = 500 J, leaving 500 − 380 = 120 J as sound and kinetic energy of wood chips."
+      }
+    },
+    {
+      "id": "phy_121_x06",
+      "type": "short",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【太陽能集熱板通量計算】一塊有效受光面積 A = 2.5 m² 的屋頂太陽能熱水集熱板正對陽光，陽光垂直照射在每平方米面積上的輻射功率為 800 W m⁻²。集熱板將接收到的太陽輻射能其中 65% 成功轉移為管內清水的內能（其餘反射或散失）。求在持續照射 15 分鐘（15 min）內，清水合共獲得多少千焦耳（kJ）的內能增幅？",
+        "en": "[Solar Thermal Collector] A rooftop solar water-heating panel of effective area A = 2.5 m² faces sunlight directly with an incident solar power per unit area of 800 W m⁻². The panel transfers 65% of the incident solar energy into internal energy of the water inside its pipes. Find the total internal energy gained by the water in 15 minutes, in kilojoules (kJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><g stroke='#f59e0b' stroke-width='2.5'><line x1='45' y1='25' x2='95' y2='62'/><line x1='85' y1='20' x2='135' y2='57'/><line x1='125' y1='18' x2='175' y2='55'/></g><polygon points='65,86 195,48 212,64 82,102' fill='#1e3a8a' stroke='#0284c7' stroke-width='2'/><text x='135' y='122' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>面積 2.5 m² · 輻照度 800 W m⁻²</text><rect x='232' y='26' width='162' height='88' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='313' y='52' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0369a1'>吸收效率 η = 65%</text><text x='313' y='74' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#475569'>時間 t = 15 min (900 s)</text><text x='313' y='98' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>水獲內能 ΔU = ? kJ</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 1170,
+      "tolerance": 2,
+      "unitOptions": ["kJ", "J", "MJ", "kW"],
+      "correctUnit": "kJ",
+      "explanation": {
+        "zh": "接收太陽總功率 P_in = 800 W m⁻² × 2.5 m² = 2000 W = 2.0 kW；轉移給水的有效功率 P_水 = 2.0 kW × 65% = 1.3 kW；照射時間 t = 15 × 60 = 900 s。因此清水獲得內能 ΔU = 1.3 kW × 900 s = 1170 kJ。",
+        "en": "Incident solar power P_in = 800 × 2.5 = 2000 W (2.0 kW). Useful heating power to water = 2.0 kW × 0.65 = 1.3 kW. Over t = 15 × 60 = 900 s, internal energy gained ΔU = 1.3 kW × 900 s = 1170 kJ."
+      }
+    },
+    {
+      "id": "phy_121_x07",
+      "type": "mc",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【真空自由膨脹 vs 推活塞膨脹】下圖兩個完全絕熱的裝置 X 與 Y，左室起初均裝有 300 K 的同量理想氣體（分子間作用力可忽略）：\n• 裝置 X 右室抽成「完全真空」，打開活門讓氣體自由衝入右室；\n• 裝置 Y 右側為無摩擦重活塞，氣體向外推開活塞頂抗外界大氣壓強膨脹至相同體積。\n比較兩者穩定後的內能與溫度變化，下列哪項正確？",
+        "en": "[Free Expansion vs Work Expansion] In two insulated setups X and Y, the left chamber initially holds identical ideal gas at 300 K:\n• In Setup X, opening a tap lets the gas expand freely into an evacuated VACUUM chamber;\n• In Setup Y, the gas pushes a movable piston against outside atmospheric pressure to reach the same volume.\nWhich comparison of their internal energy and temperature changes is CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 145' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='145' rx='12' fill='#f8fafc'/><rect x='24' y='26' width='172' height='84' rx='8' fill='#ffffff' stroke='#475569' stroke-width='3'/><rect x='27' y='29' width='82' height='78' fill='#bae6fd'/><line x1='110' y1='26' x2='110' y2='58' stroke='#334155' stroke-width='3'/><line x1='110' y1='78' x2='110' y2='110' stroke='#334155' stroke-width='3'/><text x='68' y='66' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>300 K 氣體</text><text x='152' y='66' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>真空 Vacuum</text><text x='110' y='128' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#1e293b'>裝置 X（自由膨脹）</text><rect x='224' y='26' width='172' height='84' rx='8' fill='#ffffff' stroke='#475569' stroke-width='3'/><rect x='227' y='29' width='82' height='78' fill='#bae6fd'/><rect x='309' y='29' width='12' height='78' fill='#475569'/><path d='M 325 68 L 362 68' stroke='#dc2626' stroke-width='3'/><polygon points='360,63 369,68 360,73' fill='#dc2626'/><text x='268' y='66' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>300 K 氣體</text><text x='358' y='52' font-size='10' font-weight='bold' text-anchor='middle' fill='#dc2626'>抗外壓推開</text><text x='310' y='128' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#1e293b'>裝置 Y（推活塞作功）</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "裝置 X 向真空膨脹不受外力阻擋（對外作功 W = 0），故內能不變、溫度維持 300 K；裝置 Y 氣體推活塞對外作正功，故內能減少、溫度低於 300 K", "en": "In X, expanding into vacuum meets zero opposing force (W = 0), so U and T remain unchanged at 300 K; in Y, pushing the piston does positive work on the surroundings, so U and T decrease below 300 K" },
+        { "id": "B", "zh": "兩者體積同樣倍增，故 X 與 Y 的氣體均對外作了相等的功，溫度同樣下降", "en": "Both double their volume, so both do equal work and cool down equally" },
+        { "id": "C", "zh": "裝置 X 氣體衝入真空時流速極快，因此穩定後 X 的氣體內能增加、溫度高於 300 K", "en": "Gas rushes rapidly into the vacuum in X, so its equilibrium internal energy and temperature exceed 300 K" },
+        { "id": "D", "zh": "因為兩個容器均絕熱（Q = 0），所以 X 與 Y 穩定後的內能均保持不變", "en": "Because both chambers are insulated (Q = 0), internal energy remains constant in both X and Y" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "⚠️ 5** 經典熱力學題：作功 W = F d 必須有「外力阻抗」！裝置 X 右室為真空，氣體膨脹時沒有推開任何外物（W = 0），加上絕熱（Q = 0），故 ΔU = 0，理想氣體溫度維持 300 K；而裝置 Y 氣體須出力推開活塞克服外大氣壓作功，消耗自身內能使溫度下降！",
+        "en": "Mechanical work requires pushing against an opposing force! Expanding into a vacuum (X) does ZERO external work (W = 0) and is insulated (Q = 0), so ΔU = 0 and ideal-gas T stays at 300 K. Pushing a piston against external pressure (Y) does positive work, lowering U and T."
+      }
+    },
+    {
+      "id": "phy_121_x08",
+      "type": "hotspot",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【預冷對稱消散熱技巧】在室溫恆為 25 °C 的實驗室內，學生為抵消未絕熱燒杯與環境的熱交換誤差，先把水預冷至 19 °C（低於室溫 6 °C），再用恆定 50 W 電熱器加熱至 31 °C（高於室溫 6 °C），溫度曲線如圖所示。請點擊過程中「水每秒實際增加的內能速率剛好精確等於 50 J s⁻¹」的瞬時狀態點：",
+        "en": "[Symmetrical Pre-cooling Compensation] In a room at 25 °C, a student pre-cools water in an uninsulated beaker to 19 °C (6 °C below room temp) and heats it with a steady 50 W heater up to 31 °C (6 °C above room temp), as shown. Click on the point where the instantaneous rate of internal energy gain of the water is EXACTLY 50 J s⁻¹:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 225' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='225' rx='14' fill='#f8fafc'/><polyline points='65,20 65,190 380,190' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='65' y1='108' x2='370' y2='108' stroke='#16a34a' stroke-width='2' stroke-dasharray='5 3'/><text x='368' y='101' font-size='10.5' font-weight='bold' text-anchor='end' fill='#15803d'>室溫 T_room = 25 °C</text><path d='M 70 168 Q 140 135 205 108 Q 272 80 340 48 L 372 64' fill='none' stroke='#0284c7' stroke-width='3.2'/><circle cx='70' cy='168' r='6' fill='#0284c7'/><circle cx='205' cy='108' r='6.5' fill='#dc2626'/><circle cx='340' cy='48' r='6' fill='#0284c7'/><circle cx='372' cy='64' r='6' fill='#64748b'/><g font-size='11' font-weight='bold' fill='#334155'><text x='24' y='30'>T/°C</text><text x='56' y='52' text-anchor='end'>31</text><text x='56' y='112' text-anchor='end' fill='#15803d'>25</text><text x='56' y='172' text-anchor='end'>19</text><text x='86' y='176'>P</text><text x='205' y='94' text-anchor='middle' fill='#dc2626'>Q</text><text x='338' y='38' text-anchor='middle'>R</text><text x='372' y='82' text-anchor='middle'>S</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 50.0, "y": 48.0, "r": 8.5, "label": { "zh": "交點 Q（水溫剛好等於室溫 25 °C，與空氣淨熱流為零）", "en": "Crossing point Q (water at 25 °C = room temp, zero net heat exchange with air)" } }
+      ],
+      "explanation": {
+        "zh": "在 P 點（19 °C < 室溫 25 °C），冷水除了獲得電熱器的 50 W 外，還從較暖空氣吸熱，故內能增加率 > 50 W；在 R 點（31 °C > 25 °C）熱水向空氣散熱，故內能增加率 < 50 W；唯有在穿越室溫的 Q 點（25 °C），水與空氣溫差為零、淨熱交換為零，內能增加率剛好等於 50 J s⁻¹（且前半段吸熱剛好大致抵消後半段放熱）！",
+        "en": "At P (19 °C < 25 °C), water absorbs extra heat from warmer air (>50 W); at R (31 °C > 25 °C), water loses heat to cooler air (<50 W). Precisely at Q (25 °C = room temp), ΔT with the room is zero so net environmental heat flow vanishes, making dU/dt = 50 J s⁻¹!"
+      }
+    },
+    {
+      "id": "phy_121_x09",
+      "type": "short",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【即熱式連續流電熱水器】如圖所示，自來水以「每分鐘 2.0 kg（2.0 kg min⁻¹）」的穩定速率流經一部即熱式電熱水器。已知每 1.0 kg 冷水流過發熱管升至目標沐浴溫度需獲得 105 kJ 的內能，而發熱管消耗的總電能當中有 12.5%（即 1/8）散失到機殼與環境中。求該電熱水器運作時所需的輸入電功率 P（以千瓦 kW 作答）。",
+        "en": "[Instantaneous Continuous-Flow Water Heater] Tap water flows steadily through an instantaneous electric water heater at 2.0 kg per minute. Each 1.0 kg of water requires an internal energy gain of 105 kJ to reach shower temperature, while 12.5% (1/8) of the electrical energy input is lost to the casing and surroundings. Find the required electrical input power P in kilowatts (kW)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='135' y='24' width='150' height='92' rx='12' fill='#fee2e2' stroke='#dc2626' stroke-width='2.5'/><path d='M 45 70 L 130 70' stroke='#0284c7' stroke-width='4'/><polygon points='126,64 135,70 126,76' fill='#0284c7'/><path d='M 285 70 L 370 70' stroke='#ef4444' stroke-width='4'/><polygon points='366,64 375,70 366,76' fill='#ef4444'/><text x='85' y='56' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>冷水流入</text><text x='85' y='92' font-size='11' font-weight='bold' text-anchor='middle' fill='#0284c7'>2.0 kg / min</text><text x='210' y='52' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>輸入電功率 P = ? kW</text><text x='210' y='74' font-size='11' font-weight='bold' text-anchor='middle' fill='#475569'>每 kg 需增內能 105 kJ</text><text x='210' y='96' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>環境散熱損耗 = 12.5%</text><text x='332' y='56' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>恆溫熱水</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 4,
+      "tolerance": 0.1,
+      "unitOptions": ["kW", "W", "kJ", "MJ"],
+      "correctUnit": "kW",
+      "explanation": {
+        "zh": "每 1 分鐘（60 s）水流合共獲得的有效內能 ΔU = 2.0 kg × 105 kJ kg⁻¹ = 210 kJ；即水吸熱的有效功率 P_有效 = 210 kJ / 60 s = 3.5 kW。由於散失 12.5%（1/8），有效比例為 87.5%（7/8）：P × (7/8) = 3.5 kW ➔ 輸入電功率 P = 3.5 × (8/7) = 4.0 kW。",
+        "en": "In 1 minute (60 s), water gains useful internal energy ΔU = 2.0 × 105 = 210 kJ, so useful power P_useful = 210 kJ / 60 s = 3.5 kW. Since 12.5% (1/8) is lost, 87.5% (7/8) goes to the water: (7/8) P = 3.5 kW ➔ P = 4.0 kW."
+      }
+    },
+    {
+      "id": "phy_121_x10",
+      "type": "multi",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【壓軸微觀綜合辨析】深入剖析「分子間勢能」、「理想氣體內能」及「0 °C 摩擦熔冰實驗（Humphry Davy 實驗）」，下列哪些物理論斷是完全正確的？",
+        "en": "[Boss Microscopic Synthesis] Analyzing intermolecular potential energy, ideal-gas internal energy, and Humphry Davy's 0 °C ice-rubbing experiment, which statements are strictly CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "液體沸騰汽化時分子距離大幅拉遠，輸入的能量克服分子間吸引力作功，因此同溫下 1 kg 水蒸氣的分子間勢能遠高於 1 kg 液態水", "en": "During boiling, energy input does work to pull molecules far apart against attraction, giving 1 kg of steam much higher intermolecular PE than 1 kg of water at the same temperature" },
+        { "id": "B", "zh": "理想氣體假設除彈性碰撞瞬間外分子間完全沒有作用力（分子間勢能為零），因此一定量理想氣體的內能只取決於其絕對溫度", "en": "An ideal gas assumes zero intermolecular forces (zero intermolecular PE), so the internal energy of a fixed amount of ideal gas depends solely on its Kelvin temperature" },
+        { "id": "C", "zh": "將一塊 0 °C 鐵塊與一塊 0 °C 冰塊接觸時沒有淨熱流，證明每 1 kg 鐵塊與每 1 kg 冰塊在 0 °C 時擁有相等的內能", "en": "Zero net heat flow between 0 °C iron and 0 °C ice proves that 1 kg of iron and 1 kg of ice have equal internal energy at 0 °C" },
+        { "id": "D", "zh": "在維持 0 °C 恆溫的冰室內將兩塊 0 °C 純冰互相猛烈摩擦，即使完全沒有高溫熱源提供溫差加熱，摩擦力作功仍能令冰熔化成 0 °C 的水並增加內能", "en": "In a 0 °C cold room, vigorously rubbing two blocks of 0 °C ice together melts them into 0 °C water via frictional work alone without any warmer heat source" }
+      ],
+      "answers": ["A", "B", "D"],
+      "explanation": {
+        "zh": "A、B 均為微觀內能的核心原理；D 正是物理史著名的戴維（Humphry Davy）冰塊摩擦實驗，證明單靠機械作功（無溫差加熱）亦可拆散晶格使冰熔化增加內能；而 C 錯誤，因為熱平衡只代表「溫度相等」，不同物質原子質量、結構與分子間勢能各異，每 kg 內能絕不相等！",
+        "en": "A and B are fundamental kinetic-theory principles; D is Humphry Davy's historic ice-rubbing experiment proving mechanical work alone increases internal energy to melt ice at 0 °C without heating; C is false because thermal equilibrium only means equal temperature, NEVER equal internal energy per kg!"
+      }
+    },
+    {
+      "id": "phy_121_e11",
+      "type": "short",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "如圖所示為某住宅單位在月初與月底記錄的「千瓦時電錶（Kilowatt-hour meter）」讀數。若每度電（1 kW h）電費為 $1.2，求該單位這個月的總電費。",
+        "en": "The diagram shows the readings of a household kilowatt-hour meter at the start and end of a month. Given an electricity tariff of $1.2 per kW h, find the total electricity bill for the month."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='24' y='26' width='172' height='84' rx='12' fill='#1e293b'/><text x='110' y='48' font-size='11' font-weight='bold' text-anchor='middle' fill='#94a3b8'>月初電錶讀數 Start</text><rect x='40' y='58' width='140' height='34' rx='6' fill='#fef9c3'/><text x='110' y='81' font-size='15' font-weight='bold' text-anchor='middle' fill='#713f12' font-family='monospace'>04520 kW h</text><rect x='224' y='26' width='172' height='84' rx='12' fill='#1e293b'/><text x='310' y='48' font-size='11' font-weight='bold' text-anchor='middle' fill='#94a3b8'>月底電錶讀數 End</text><rect x='240' y='58' width='140' height='34' rx='6' fill='#fef9c3'/><text x='310' y='81' font-size='15' font-weight='bold' text-anchor='middle' fill='#713f12' font-family='monospace'>04820 kW h</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 360,
+      "tolerance": 0.5,
+      "unitOptions": ["$", "kW h", "MJ", "W"],
+      "correctUnit": "$",
+      "explanation": {
+        "zh": "本月總用電度數 = 4820 − 4520 = 300 kW h。總電費 = 300 × $1.2 = $360。",
+        "en": "Total electrical energy consumed = 4820 − 4520 = 300 kW h. Total bill = 300 × $1.2 = $360."
+      }
+    },
+    {
+      "id": "phy_121_e12",
+      "type": "mc",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "如圖所示，在絕熱托盤內將三塊金屬塊 X（90 °C）、Y（50 °C）和 Z（20 °C）並排緊密貼合。在剛接觸的一瞬間，關於中間金屬塊 Y 的熱傳遞方向，下列哪項描述正確？",
+        "en": "Three metal blocks X (90 °C), Y (50 °C), and Z (20 °C) are placed side-by-side in contact inside an insulated tray as shown. Immediately upon contact, which statement correctly describes the heat transfer involving middle block Y?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='50' y='24' width='320' height='88' rx='10' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2.5' stroke-dasharray='5 3'/><rect x='75' y='40' width='90' height='56' rx='6' fill='#fca5a5' stroke='#dc2626' stroke-width='2.5'/><rect x='165' y='40' width='90' height='56' rx='6' fill='#fde68a' stroke='#d97706' stroke-width='2.5'/><rect x='255' y='40' width='90' height='56' rx='6' fill='#bae6fd' stroke='#0284c7' stroke-width='2.5'/><g font-size='13' font-weight='bold' text-anchor='middle'><text x='120' y='65' fill='#991b1b'>金屬塊 X</text><text x='120' y='84' fill='#dc2626'>90 °C</text><text x='210' y='65' fill='#92400e'>金屬塊 Y</text><text x='210' y='84' fill='#b45309'>50 °C</text><text x='300' y='65' fill='#075985'>金屬塊 Z</text><text x='300' y='84' fill='#0284c7'>20 °C</text></g></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "Y 同時從左側較熱的 X 吸收熱量，並向右側較冷的 Z 放出熱量", "en": "Y simultaneously absorbs heat from hotter X on its left and loses heat to cooler Z on its right" },
+        { "id": "B", "zh": "Y 同時向左右兩側的 X 及 Z 放出熱量", "en": "Y loses heat simultaneously to both X and Z" },
+        { "id": "C", "zh": "Y 只會向 Z 放熱，待 Y 與 Z 達熱平衡後，X 才會開始傳熱給 Y", "en": "Y only transfers heat to Z first, and X waits until Y and Z reach equilibrium" },
+        { "id": "D", "zh": "熱量只會在 X 與 Z 之間隔空跳過，中間的 Y 完全不參與熱交換", "en": "Heat jumps directly from X to Z without passing through Y" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "每一對接觸面均獨立按「由高溫流向低溫」的規律即時傳熱：左側因 T_X (90 °C) > T_Y (50 °C)，熱量由 X 傳入 Y；右側因 T_Y (50 °C) > T_Z (20 °C)，熱量同時由 Y 傳向 Z。",
+        "en": "Heat flows spontaneously across each interface from higher to lower temperature simultaneously: from X (90 °C) into Y (50 °C), and from Y (50 °C) into Z (20 °C)."
+      }
+    },
+    {
+      "id": "phy_121_e13",
+      "type": "hotspot",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "下圖四個燒杯（P、Q、R 和 S）內均盛有純液態水，杯上標明了水的質量與溫度。請直接點擊杯內水所擁有的「總內能（Total internal energy）最大」的一杯：",
+        "en": "Four beakers (P, Q, R and S) contain pure liquid water with their masses and temperatures labeled below. Click directly on the beaker whose water has the GREATEST total internal energy:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 180' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='180' rx='14' fill='#f8fafc'/><rect x='18' y='28' width='88' height='126' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><rect x='34' y='96' width='56' height='42' rx='4' fill='#bae6fd'/><text x='62' y='52' font-size='14' font-weight='bold' text-anchor='middle' fill='#334155'>P</text><text x='62' y='74' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>20 °C</text><text x='62' y='122' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0369a1'>100 g</text><rect x='116' y='28' width='88' height='126' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><rect x='132' y='78' width='56' height='60' rx='4' fill='#bae6fd'/><text x='160' y='52' font-size='14' font-weight='bold' text-anchor='middle' fill='#334155'>Q</text><text x='160' y='70' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>20 °C</text><text x='160' y='115' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0369a1'>200 g</text><rect x='214' y='28' width='88' height='126' rx='12' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><rect x='230' y='96' width='56' height='42' rx='4' fill='#fca5a5'/><text x='258' y='52' font-size='14' font-weight='bold' text-anchor='middle' fill='#334155'>R</text><text x='258' y='74' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>80 °C</text><text x='258' y='122' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#991b1b'>100 g</text><rect x='312' y='28' width='90' height='126' rx='12' fill='#ffffff' stroke='#dc2626' stroke-width='2.5'/><rect x='329' y='66' width='56' height='72' rx='4' fill='#fca5a5'/><text x='357' y='48' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>S</text><text x='357' y='62' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>80 °C</text><text x='357' y='108' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#991b1b'>300 g</text></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 74.3, "y": 15.6, "w": 21.4, "h": 70.0, "label": { "zh": "燒杯 S（溫度最高 80 °C 且水分子總數最多 300 g）", "en": "Beaker S (highest temperature 80 °C and largest mass 300 g)" } }
+      ],
+      "explanation": {
+        "zh": "同為液態純水時，溫度愈高（80 °C）每粒水分子平均能量愈大，且質量愈大（300 g）所含水分子數目愈多，故燒杯 S 的總內能最大。",
+        "en": "For liquid water, higher temperature (80 °C) means higher average energy per molecule, and larger mass (300 g) means more molecules, giving Beaker S the greatest total internal energy."
+      }
+    },
+    {
+      "id": "phy_121_e14",
+      "type": "multi",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "關於物理量「功率（Power）」與「能量（Energy）」的概念及單位，下列哪些敘述正確？",
+        "en": "Regarding the concepts and units of 'power' and 'energy', which of the following statements are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "功率定義為能量轉移的速率（P = E / t），1 W 代表每秒轉移 1 J 能量", "en": "Power is defined as the rate of energy transfer (P = E / t), where 1 W equals 1 J per second" },
+        { "id": "B", "zh": "同時運作時，2000 W 的電熱水壺比 700 W 的電飯煲每秒把更多電能轉化為內能", "en": "When both are operating, a 2000 W kettle converts more electrical energy into internal energy per second than a 700 W rice cooker" },
+        { "id": "C", "zh": "無論開啟時間長短，功率較大的電器所消耗的總能量必定多於功率較小的電器", "en": "Regardless of operating time, a higher-power appliance always consumes more total energy than a lower-power one" },
+        { "id": "D", "zh": "千瓦時（kW h）是「能量」的單位，而千瓦（kW）則是「功率」的單位", "en": "Kilowatt-hour (kW h) is a unit of ENERGY, whereas kilowatt (kW) is a unit of POWER" }
+      ],
+      "answers": ["A", "B", "D"],
+      "explanation": {
+        "zh": "總能量 E = P t 同時取決於功率 P 與時間 t：例如 100 W 電燈開 10 小時耗能 3.6 MJ，遠多於 2000 W 電水壺開 10 秒（20 kJ），故 C 錯誤；A、B、D 均完全正確。",
+        "en": "Total energy E = P t depends on BOTH power and time (e.g. a 100 W lamp on for 10 h uses far more energy than a 2000 W kettle on for 10 s), making C false. A, B and D are correct."
+      }
+    },
+    {
+      "id": "phy_121_e15",
+      "type": "drag",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "請分辨以下四個生活例子中，研究對象的內能是增加還是減少，以及屬於哪種能量轉移方式：",
+        "en": "Match each everyday process to whether the target object's internal energy increases or decreases and the corresponding transfer mode:"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "向空氣放熱（加熱過程），茶的內能減少", "en": "Heat lost to cooler air; tea's internal energy decreases" },
+        { "id": "d2", "zh": "克服空氣阻力作功，隕石的內能大幅增加", "en": "Work done against air resistance; meteor's internal energy increases" },
+        { "id": "d3", "zh": "克服摩擦力作功，木塊與砂紙的內能增加", "en": "Work done against friction; wood & sandpaper internal energy increases" },
+        { "id": "d4", "zh": "向雪櫃內冷空氣放熱，汽水的內能減少", "en": "Heat flows to cold fridge air; soda's internal energy decreases" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "一杯 85 °C 熱茶放在課室桌面上自然變涼", "en": "A cup of 85 °C hot tea left on a desk cools down", "acceptId": "d1" },
+        { "id": "z2", "zh": "太空隕石高速衝入地球大氣層時表面發熱燃燒", "en": "A meteor entering Earth's atmosphere at high speed glows hot", "acceptId": "d2" },
+        { "id": "z3", "zh": "木工用粗砂紙在乾木塊表面來回用力打磨", "en": "Rubbing a dry wooden block vigorously with coarse sandpaper", "acceptId": "d3" },
+        { "id": "z4", "zh": "把一罐室溫（28 °C）汽水放進 4 °C 雪櫃冷藏", "en": "Putting a room-temperature (28 °C) can of soda into a 4 °C fridge", "acceptId": "d4" }
+      ],
+      "explanation": {
+        "zh": "熱茶變涼與汽水冷藏均因溫差向外放出熱量，內能減少；隕石衝入大氣層與砂紙磨木則克服阻力／摩擦力作機械功，使內能增加。",
+        "en": "Cooling tea and chilling soda lose energy by heat transfer due to ΔT (internal energy drops); atmospheric entry and sanding wood convert mechanical work against friction into internal energy."
+      }
+    },
+    {
+      "id": "phy_121_n11",
+      "type": "short",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "如圖所示，使用甲電熱器（輸入功率 1500 W，其中 80% 能量傳給水）將一壺冷水加熱至目標溫度需時 200 s。若改用乙電熱器（輸入功率 800 W，其中 75% 能量傳給水）使等量冷水獲得「完全相同的內能增幅」，乙電熱器需運作多少秒（s）？",
+        "en": "Heater A (input power 1500 W, 80% efficiency to water) heats a pot of cold water in 200 s. If Heater B (input power 800 W, 75% efficiency to water) is used instead to give the same water the EXACT SAME internal energy gain, how many seconds (s) must Heater B operate?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='25' y='24' width='175' height='92' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='112' y='46' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>甲電熱器 Heater A</text><text x='112' y='68' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#334155'>P_A = 1500 W · 效率 80%</text><text x='112' y='92' font-size='12' font-weight='bold' text-anchor='middle' fill='#0284c7'>時間 t_A = 200 s</text><rect x='220' y='24' width='175' height='92' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='307' y='46' font-size='12' font-weight='bold' text-anchor='middle' fill='#92400e'>乙電熱器 Heater B</text><text x='307' y='68' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#334155'>P_B = 800 W · 效率 75%</text><text x='307' y='92' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>時間 t_B = ? s</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 400,
+      "tolerance": 1,
+      "unitOptions": ["s", "min", "W", "kJ"],
+      "correctUnit": "s",
+      "explanation": {
+        "zh": "甲傳給水的有效功率 = 1500 × 80% = 1200 W，水獲得的總內能 ΔU = 1200 W × 200 s = 240 000 J；乙傳給水的有效功率 = 800 × 75% = 600 W。因此所需時間 t_B = 240 000 J / 600 W = 400 s。",
+        "en": "Effective power of A = 1500 × 0.80 = 1200 W, so ΔU = 1200 × 200 = 240 000 J. Effective power of B = 800 × 0.75 = 600 W. Thus t_B = 240 000 / 600 = 400 s."
+      }
+    },
+    {
+      "id": "phy_121_n12",
+      "type": "mc",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "19 世紀物理學家焦耳（James Joule）設計了著名的「重錘帶動葉輪攪水實驗」（如圖）：讓兩側重錘緩慢下落，透過細繩帶動絕熱圓筒內的葉片旋轉攪動清水。重複多次後，即使全程沒有使用火焰或電熱器，筒內水溫仍錄得可測量的上升。這實驗直接證明了甚麼物理原理？",
+        "en": "In James Joule's classic paddle-wheel experiment shown below, falling weights rotate paddles churning water inside an insulated cylinder. After repeated drops without any flame or heater, the water temperature rises measurably. What principle does this directly demonstrate?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 155' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='155' rx='12' fill='#f8fafc'/><rect x='165' y='54' width='90' height='82' rx='8' fill='#bae6fd' stroke='#475569' stroke-width='3'/><line x1='210' y1='20' x2='210' y2='124' stroke='#334155' stroke-width='3.5'/><rect x='185' y='74' width='50' height='10' rx='2' fill='#0284c7'/><rect x='185' y='100' width='50' height='10' rx='2' fill='#0284c7'/><circle cx='95' cy='32' r='10' fill='#64748b' stroke='#334155' stroke-width='2'/><circle cx='325' cy='32' r='10' fill='#64748b' stroke='#334155' stroke-width='2'/><line x1='95' y1='22' x2='210' y2='28' stroke='#475569' stroke-width='2'/><line x1='325' y1='22' x2='210' y2='28' stroke='#475569' stroke-width='2'/><line x1='85' y1='32' x2='85' y2='92' stroke='#475569' stroke-width='2'/><line x1='335' y1='32' x2='335' y2='92' stroke='#475569' stroke-width='2'/><rect x='73' y='92' width='24' height='28' rx='3' fill='#dc2626'/><rect x='323' y='92' width='24' height='28' rx='3' fill='#dc2626'/><text x='52' y='110' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>↓ 重錘</text><text x='368' y='110' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>重錘 ↓</text><text x='210' y='148' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>絕熱水筒（葉片旋轉攪水）</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "重錘減少的重力勢能透過葉片克服水的黏滯阻力「作機械功」，定量轉化為水的內能", "en": "Lost gravitational potential energy does mechanical work via paddle friction, quantitatively increasing the water's internal energy" },
+        { "id": "B", "zh": "重錘內部儲存的「熱質（Caloric）」順著麻繩傳導流入水中", "en": "Stored 'heat fluid' inside the metal weights conducts along the string into the water" },
+        { "id": "C", "zh": "只有溫差引起的熱傳遞才能改變液體溫度，攪拌只是將杯底原本較熱的水翻上水面", "en": "Only heating via ΔT can change temperature; stirring merely mixes warmer bottom water to the top" },
+        { "id": "D", "zh": "水的總內能其實保持不變，溫度計讀數上升純粹是水流撞擊玻璃泡的視錯覺", "en": "Water's internal energy stays constant and the thermometer rise is merely an optical illusion" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "焦耳實驗推翻了舊有的「熱質說」，確立能量守恆與熱功當量：重錘下落減少的宏觀重力勢能（mgh），經葉片克服水內部摩擦作機械功，等量轉化為水的微觀內能！",
+        "en": "Joule's experiment established the mechanical equivalent of heat: macroscopic GPE lost by the falling weights does viscous work on the water, quantitatively increasing its internal energy."
+      }
+    },
+    {
+      "id": "phy_121_n13",
+      "type": "hotspot",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "一部附有恆溫開關的 1000 W 電焗爐透過焦耳錶接駁電源：在 0–2 min 通電加熱（1000 W），2–4 min 恆溫器自動斷電（0 W），4–6 min 再次通電加熱（1000 W）。請點擊下方四幅圖（P、Q、R 或 S）中，正確顯示「焦耳錶累計能量讀數 E」隨時間 t 變化的一幅：",
+        "en": "A 1000 W thermostatic oven connected via a Joulemeter turns ON (1000 W) for 0–2 min, switches OFF (0 W) for 2–4 min, and turns ON again (1000 W) for 4–6 min. Click on the graph card (P, Q, R or S) that correctly shows the cumulative Joulemeter reading E versus time t:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 230' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='230' rx='14' fill='#f8fafc'/><text x='210' y='24' font-size='12' font-weight='bold' text-anchor='middle' fill='#1e293b'>輸入狀態：0–2 min 開 (1000W) ｜ 2–4 min 關 (0W) ｜ 4–6 min 開 (1000W)</text><rect x='18' y='44' width='182' height='82' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='32' y='64' font-size='13' font-weight='bold' fill='#334155'>P</text><polyline points='52,54 52,114 182,114' fill='none' stroke='#475569' stroke-width='1.8'/><polyline points='52,114 92,76 92,114 136,114 176,76' fill='none' stroke='#dc2626' stroke-width='2.8'/><rect x='220' y='44' width='182' height='82' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='234' y='64' font-size='13' font-weight='bold' fill='#334155'>Q</text><polyline points='254,54 254,114 384,114' fill='none' stroke='#475569' stroke-width='1.8'/><polyline points='254,114 294,86 336,86 376,58' fill='none' stroke='#0284c7' stroke-width='3'/><rect x='18' y='138' width='182' height='82' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='32' y='158' font-size='13' font-weight='bold' fill='#334155'>R</text><polyline points='52,148 52,208 182,208' fill='none' stroke='#475569' stroke-width='1.8'/><line x1='52' y1='208' x2='176' y2='152' stroke='#7c3aed' stroke-width='2.8'/><rect x='220' y='138' width='182' height='82' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='234' y='158' font-size='13' font-weight='bold' fill='#334155'>S</text><polyline points='254,148 254,208 384,208' fill='none' stroke='#475569' stroke-width='1.8'/><polyline points='254,168 294,168 294,208 336,208 336,168 376,168' fill='none' stroke='#16a34a' stroke-width='2.6'/></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 52.4, "y": 19.1, "w": 43.3, "h": 35.7, "label": { "zh": "線圖 Q（通電時斜線上升，斷電時讀數保持水平不變，再通電時以相同斜率續升）", "en": "Graph Q (rises linearly when ON, stays horizontal when OFF, then resumes rising)" } }
+      ],
+      "explanation": {
+        "zh": "焦耳錶記錄「累計已轉移的總電能 E」：通電（1000 W）時 E 以恆定斜率上升；2–4 min 斷電（0 W）時沒有新電能輸入，但之前已耗用的讀數不會倒退，故呈水平直線；4–6 min 再通電時從原高度以相同斜率繼續上升（線圖 Q；線圖 S 則是功率 P–t 圖）。",
+        "en": "A Joulemeter records cumulative energy E: when ON (1000 W), E rises at a constant slope; when OFF (0 W), E stays flat horizontally (never dropping back); when ON again, E resumes rising with the same slope (Graph Q, whereas S is the P–t graph)."
+      }
+    },
+    {
+      "id": "phy_121_n14",
+      "type": "multi",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "在學校實驗室用浸沒式電熱器測量水吸收的能量與溫升關係時，下列哪些實驗設計與操作能有效提升實驗準確度？",
+        "en": "In a school laboratory experiment using an immersion heater to heat water, which precautions effectively improve accuracy?"
+      },
+      "options": [
+        { "id": "A", "zh": "改用聚苯乙烯發泡膠杯並加上杯蓋，以減少向環境傳導、對流及水分蒸發所散失的能量", "en": "Use a polystyrene cup with a lid to minimize heat loss by conduction, convection, and evaporation" },
+        { "id": "B", "zh": "在加熱期間用攪拌棒輕輕持續攪動清水，使整杯水各處溫度均勻", "en": "Stir the water gently and continuously so temperature is uniform throughout the liquid" },
+        { "id": "C", "zh": "關掉電熱器電源後，繼續輕微攪拌並觀察片刻，記錄溫度計達到的「最高穩定讀數」", "en": "After switching off the heater, keep stirring gently and record the highest steady temperature reached" },
+        { "id": "D", "zh": "關掉電源同一秒立即將溫度計抽離水面讀數，以免電熱器吸走水的內能", "en": "Pull the thermometer out of the water the very instant the switch is turned off" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "發泡膠杯連蓋可隔熱防蒸發（A 對）；輕攪可確保水溫均勻（B 對）；剛關電瞬間電熱器金屬芯仍遠熱於水，需數秒時間讓這部分餘熱傳入水中，故應記錄關電後微升達到的最高溫度（C 對、D 錯）！",
+        "en": "A lidded polystyrene cup cuts heat loss (A true); gentle stirring equalizes temperature (B true); after switching off, residual thermal energy in the hot heater core still transfers into the water, so one waits for the peak reading (C true, D false)."
+      }
+    },
+    {
+      "id": "phy_121_n15",
+      "type": "drag",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "【圖上配對】將 100 °C 的純水蒸氣通入冷卻管，先在階段 ① 凝結成 100 °C 的液態水，再在階段 ② 繼續冷卻成 40 °C 的溫水（如圖）。請把正確的微觀及能量變化拖拉至圖中框內：",
+        "en": "[Diagram Matching] Pure steam at 100 °C condenses into 100 °C liquid water in Stage ①, and then cools to 40 °C water in Stage ② as shown. Drag each microscopic and energy description onto its matching box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><polyline points='65,24 65,172 375,172' fill='none' stroke='#334155' stroke-width='2.5'/><polyline points='65,68 215,68 355,148' fill='none' stroke='#dc2626' stroke-width='3.5'/><line x1='215' y1='68' x2='215' y2='172' stroke='#94a3b8' stroke-dasharray='4 3'/><g font-size='11' font-weight='bold' fill='#334155'><text x='56' y='72' text-anchor='end' fill='#dc2626'>100°C</text><text x='56' y='152' text-anchor='end'>40°C</text><text x='140' y='86' text-anchor='middle' fill='#b91c1c'>階段 ① (凝結)</text><text x='295' y='98' text-anchor='middle' fill='#0284c7'>階段 ② (水降溫)</text></g><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='140' y1='68' x2='115' y2='40'/><line x1='290' y1='111' x2='335' y2='46'/><line x1='215' y1='172' x2='220' y2='190'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "平均動能不變，分子間勢能大幅減少", "en": "Average KE constant; intermolecular PE drops sharply" },
+        { "id": "d2", "zh": "分子無規則運動平均動能隨溫度下降", "en": "Average random molecular KE decreases with T" },
+        { "id": "d3", "zh": "全程持續向外放出能量，總內能一直減少", "en": "Releases energy throughout; total U decreases continuously" },
+        { "id": "d4", "zh": "階段 ① 溫度不變，故總內能保持不變", "en": "Constant T in Stage ① means total U stays unchanged" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 26, "y": 17, "zh": "① 100°C 汽→水凝結", "en": "① 100°C condensation", "acceptId": "d1" },
+        { "id": "z2", "x": 76, "y": 20, "zh": "② 100°C→40°C 液態冷卻", "en": "② 100→40°C cooling", "acceptId": "d2" },
+        { "id": "z3", "x": 50, "y": 89, "zh": "③ 全程總內能變化", "en": "③ Overall total U trend", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "階段 ① 100 °C 水蒸氣凝結成 100 °C 水時放出大量能量，溫度不變故分子平均動能不變，但分子靠近成液態使「分子間勢能大幅減少」；階段 ② 液態水降溫，分子平均動能減少；因此兩個階段總內能均持續減少！",
+        "en": "In Stage ① (condensation at 100 °C), average KE stays constant while intermolecular PE drops sharply as vapour condenses; in Stage ②, average molecular KE drops as water cools; thus total internal energy decreases continuously across both stages."
+      }
+    },
+    {
+      "id": "phy_121_h11",
+      "type": "short",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一部額定功率為 2.5 kW 的充油式恆溫電暖爐，開啟後由內置恆溫器自動週期性開關：每 10 分鐘為一個完整循環，當中發熱管通電全功率（2.5 kW）運作 4.0 分鐘，隨後斷電待機（0 W）6.0 分鐘（如圖）。若維持此恆溫模式連續開啟 5.0 小時（5.0 h），求電暖爐合共消耗了多少兆焦耳（MJ）的電能？（已知 1 kW h = 3.6 MJ）",
+        "en": "A 2.5 kW thermostatic oil radiator cycles automatically every 10 minutes: its heater is ON at 2.5 kW for 4.0 minutes and OFF (0 W) for 6.0 minutes, as shown. If left running in this cycling mode for 5.0 hours, find the total electrical energy consumed in megajoules (MJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><polyline points='55,26 55,108 380,108' fill='none' stroke='#334155' stroke-width='2'/><rect x='55' y='44' width='60' height='64' fill='#fca5a5'/><rect x='205' y='44' width='60' height='64' fill='#fca5a5'/><polyline points='55,44 115,44 115,108 205,108 205,44 265,44 265,108 355,108' fill='none' stroke='#dc2626' stroke-width='2.8'/><g font-size='10.5' font-weight='bold' fill='#334155'><text x='48' y='48' text-anchor='end' fill='#dc2626'>2.5 kW</text><text x='48' y='111' text-anchor='end'>0</text><text x='85' y='80' text-anchor='middle' fill='#991b1b'>開 4m</text><text x='160' y='96' text-anchor='middle' fill='#64748b'>關 6m</text><text x='205' y='125' text-anchor='middle'>10 min 週期 (共運作 5.0 h)</text></g></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 18,
+      "tolerance": 0.2,
+      "unitOptions": ["MJ", "kJ", "kW h", "kW"],
+      "correctUnit": "MJ",
+      "explanation": {
+        "zh": "每 10 分鐘只通電 4.0 分鐘（佔空比 = 4.0 / 10 = 40%），故平均功率 P_avg = 2.5 kW × 40% = 1.0 kW。連續運作 5.0 h 消耗電能 E = 1.0 kW × 5.0 h = 5.0 kW h = 5.0 × 3.6 MJ = 18 MJ。",
+        "en": "Duty cycle = 4.0 / 10 = 0.40, giving an average power P_avg = 2.5 kW × 0.40 = 1.0 kW. Over 5.0 hours, E = 1.0 kW × 5.0 h = 5.0 kW h = 5.0 × 3.6 MJ = 18 MJ."
+      }
+    },
+    {
+      "id": "phy_121_h12",
+      "type": "mc",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "【對向碰撞動能轉內能】在半空中同一水平高度，兩團質量均為 0.50 kg、初溫同為 20 °C 的軟泥球 A 和 B，分別以 10 m s⁻¹ 的速率（每團泥球的宏觀動能 ½mv² = 25 J）迎頭正碰並完全黏合在一起，碰撞後瞬間兩球在空中合體速度為零（v = 0，如圖）。忽略碰撞瞬間散失的微量聲能與熱量，兩團泥球合共增加的「總內能 ΔU」是多少？",
+        "en": "[Head-On Inelastic Collision] At the same height in mid-air, two identical 0.50 kg putty balls A and B (both at 20 °C), each moving at 10 m s⁻¹ (macroscopic kinetic energy ½mv² = 25 J each) in opposite directions, collide head-on, stick together, and come momentarily to rest (v = 0). Neglecting sound loss, what is the combined increase in internal energy ΔU of the two balls?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 130' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='130' rx='12' fill='#f8fafc'/><circle cx='65' cy='65' r='18' fill='#0284c7'/><path d='M 88 65 L 126 65' stroke='#0284c7' stroke-width='3'/><polygon points='124,59 133,65 124,71' fill='#0284c7'/><text x='85' y='40' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>A: +10 m/s (KE=25 J)</text><circle cx='215' cy='65' r='18' fill='#7c3aed'/><path d='M 192 65 L 154 65' stroke='#7c3aed' stroke-width='3'/><polygon points='156,59 147,65 156,71' fill='#7c3aed'/><text x='195' y='105' font-size='11' font-weight='bold' text-anchor='middle' fill='#5b21b6'>B: −10 m/s (KE=25 J)</text><text x='272' y='70' font-size='18' font-weight='bold' text-anchor='middle' fill='#64748b'>➔</text><ellipse cx='345' cy='65' rx='20' ry='26' fill='#dc2626'/><text x='345' y='48' font-size='11' font-weight='bold' fill='#fff' text-anchor='middle'></text><text x='345' y='108' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>黏合 v = 0 (ΔU = ?)</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "50 J（動能是標量不會互相抵消，兩球的 25 J 宏觀動能全數轉化為內能）", "en": "50 J (kinetic energy is a positive scalar and cannot cancel out; both 25 J convert into internal energy)" },
+        { "id": "B", "zh": "0 J（一左一右速度正負相反剛好互相抵消，故沒有能量轉化）", "en": "0 J (opposite velocities cancel out to zero, so no energy is converted)" },
+        { "id": "C", "zh": "25 J（只有其中一團泥球的動能會轉為內能）", "en": "25 J (only one ball's kinetic energy converts into internal energy)" },
+        { "id": "D", "zh": "100 J（相對速率加倍令總能量無中生有翻倍）", "en": "100 J (doubling relative speed creates double total energy)" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "⚠️ 切勿把標量「能量」與矢量「速度／動量」混淆！速度雖然一正一負使碰後合速度 v = 0，但宏觀動能是恆正標量，碰前總宏觀動能 = 25 J + 25 J = 50 J；碰後宏觀動能變為 0 J，由能量守恆知這 50 J 全數經非彈性形變作功轉化為兩團泥球的內能！",
+        "en": "Never confuse scalar kinetic energy with vector velocity/momentum! Before impact, total macroscopic KE = 25 J + 25 J = 50 J; after sticking at v = 0, macroscopic KE is 0 J, so all 50 J converts into internal energy via deformation work."
+      }
+    },
+    {
+      "id": "phy_121_h13",
+      "type": "hotspot",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "在 20 °C 的實驗室內，未絕熱容器內的液體由一支恆定輸出 P_in = 80 W 的電熱器加熱（圖中紅色水平虛線），而液體向空氣散失熱量的功率 P_loss 隨液體溫度 T 線性上升（圖中藍色實線）。請在藍色散熱線上點擊「液體內能每秒淨增加剛好為 30 J s⁻¹（即淨吸熱功率 = 30 W）」時所對應的狀態點：",
+        "en": "In a 20 °C room, a liquid is heated by a constant P_in = 80 W heater (red dashed line), while its heat-loss power P_loss to the air rises linearly with liquid temperature T (solid blue line). Click on the state point along the blue line when the liquid's NET rate of internal energy gain is EXACTLY 30 J s⁻¹:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 230' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='230' rx='14' fill='#f8fafc'/><polyline points='80,22 80,190 370,190' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='80' y1='54' x2='355' y2='54' stroke='#dc2626' stroke-width='2.2' stroke-dasharray='5 3'/><text x='352' y='46' font-size='10.5' font-weight='bold' text-anchor='end' fill='#dc2626'>電熱器輸入 P_in = 80 W</text><line x1='80' y1='190' x2='335' y2='45.5' stroke='#0284c7' stroke-width='3.2'/><g stroke='#cbd5e1' stroke-dasharray='3 3' stroke-width='1.3'><line x1='170' y1='139' x2='170' y2='190'/><line x1='80' y1='139' x2='170' y2='139'/><line x1='230' y1='105' x2='230' y2='190'/><line x1='80' y1='105' x2='230' y2='105'/><line x1='320' y1='54' x2='320' y2='190'/></g><circle cx='80' cy='190' r='5.5' fill='#64748b'/><circle cx='170' cy='139' r='5.5' fill='#0284c7'/><circle cx='230' cy='105' r='6' fill='#16a34a'/><circle cx='320' cy='54' r='5.5' fill='#dc2626'/><g font-size='11' font-weight='bold' fill='#334155'><text x='32' y='32'>P / W</text><text x='70' y='58' text-anchor='end' fill='#dc2626'>80</text><text x='70' y='109' text-anchor='end'>50</text><text x='70' y='143' text-anchor='end'>30</text><text x='70' y='193' text-anchor='end'>0</text><text x='80' y='208' text-anchor='middle'>20</text><text x='170' y='208' text-anchor='middle'>35</text><text x='230' y='208' text-anchor='middle'>45</text><text x='320' y='208' text-anchor='middle'>60 T/°C</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 56.1, "y": 45.7, "r": 8.0, "label": { "zh": "(45 °C, 50 W) 點（輸入 80 W 減去散熱 50 W = 淨增 30 W）", "en": "Point (45 °C, 50 W) where P_in − P_loss = 80 − 50 = 30 W" } }
+      ],
+      "explanation": {
+        "zh": "⚠️ 小心別直接點 P_loss = 30 W 的 (35 °C, 30 W)！題目要求「內能每秒淨增加 P_in − P_loss = 30 W」，已知 P_in = 80 W，故當時散熱功率必須為 P_loss = 80 − 30 = 50 W，對應藍色線上的 (45 °C, 50 W) 綠點位置！",
+        "en": "Watch out for the trap at (35 °C, 30 W)! For the NET rate of internal energy gain (P_in − P_loss) to equal 30 W when P_in = 80 W, the heat-loss power must be P_loss = 80 − 30 = 50 W, which occurs at (45 °C, 50 W)."
+      }
+    },
+    {
+      "id": "phy_121_h14",
+      "type": "multi",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "一支外殼刻有額定值「12 V, 60 W」的實驗室浸沒式電熱器，學生誤將低壓電源旋鈕調至「10 V」而非 12 V，並透過已準確校準的「焦耳錶（Joulemeter）」串接通電加熱清水 3.0 分鐘（180 s）。下列哪些分析正確？",
+        "en": "An immersion heater rated '12 V, 60 W' is accidentally connected to a 10 V supply instead of 12 V, with a calibrated Joulemeter properly connected in the circuit for 3.0 minutes (180 s). Which analyses are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "由於電源電壓（10 V）低於額定電壓（12 V），電熱器的實際發熱功率會低於 60 W", "en": "Because the supply voltage (10 V) is below the rated 12 V, the actual heater power is less than 60 W" },
+        { "id": "B", "zh": "若沒有焦耳錶而直接盲目用額定功率代入 E = 60 W × 180 s = 10 800 J，將會高估了輸入電熱器的真實能量", "en": "Blindly calculating E = 60 W × 180 s = 10 800 J without a Joulemeter would overestimate the true energy supplied" },
+        { "id": "C", "zh": "電路中的焦耳錶會即時根據真實電壓與電流，準確記錄這 180 s 內實際輸送給電熱器的真實電能（少於 10 800 J）", "en": "The Joulemeter measures the actual voltage and current continuously, accurately recording the true energy supplied (<10 800 J)" },
+        { "id": "D", "zh": "焦耳錶在 180 s 後仍會顯示 10 800 J，因為焦耳錶只按電器銘牌額定值計時", "en": "The Joulemeter will still read 10 800 J because it only multiplies rated power by time" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "電熱器只有在接足額定 12 V 時才達 60 W，接 10 V 時實際功率顯著下降（A、B 對）；而實驗室選用「焦耳錶」取代「額定功率 × 秒錶」的最大優點，正是焦耳錶能直接積分真實電壓與電流，不受電源電壓偏低或波動影響（C 對、D 錯）！",
+        "en": "Operating at 10 V (<12 V rated) reduces actual power below 60 W (A, B true). The key advantage of using a Joulemeter is that it integrates actual V × I over time, remaining accurate even when supply voltage drops or fluctuates (C true, D false)!"
+      }
+    },
+    {
+      "id": "phy_121_h15",
+      "type": "drag",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "在將固定質量（0.25 kg）的清水由 25 °C 加熱至 55 °C（即水本身所需的淨內能增幅固定不變）的實驗中，請將以下四種「實驗變動」配對至其對「焦耳錶所需總耗電讀數」的影響及原因：",
+        "en": "When heating a fixed 0.25 kg mass of water from 25 °C to 55 °C (fixed net ΔU needed by the water), match each experimental change to how and why it alters the required Joulemeter reading:"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "所需焦耳錶讀數減少：阻隔水面蒸發與空氣對流散熱", "en": "Smaller Joulemeter reading: suppresses evaporation & convection loss" },
+        { "id": "d2", "zh": "所需焦耳錶讀數減少：加熱時間大幅縮短，累積環境散熱減少", "en": "Smaller Joulemeter reading: shorter heating time cuts cumulative heat loss" },
+        { "id": "d3", "zh": "所需焦耳錶讀數顯著增大：厚容器吸熱且外壁向空氣導熱大增", "en": "Larger Joulemeter reading: heavy vessel absorbs heat & conducts to air" },
+        { "id": "d4", "zh": "焦耳錶讀數完全不變：只要始末水溫相同，耗電必恆等於水增內能", "en": "Unchanged reading: electricity used always equals water's ΔU regardless of loss" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "為敞口發泡膠杯加上合適的隔熱塑膠杯蓋", "en": "Adding a fitting plastic lid onto the open polystyrene cup", "acceptId": "d1" },
+        { "id": "z2", "zh": "改用 120 W 大功率電熱器取代 25 W 慢速電熱器", "en": "Using a 120 W high-power heater instead of a slow 25 W heater", "acceptId": "d2" },
+        { "id": "z3", "zh": "由發泡膠杯改用未包隔熱層的厚重銅質燒杯盛水", "en": "Replacing the polystyrene cup with an unlagged thick copper beaker", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "焦耳錶讀數 E_in = 水增內能 ΔU + 容器吸能 + 環境散熱損耗 E_loss：加杯蓋直接壓低散熱率；改用大功率電熱器大幅縮短加熱時間 t，令累積散熱 (p_loss × t) 減少；換用裸露厚銅杯則同時大增容器吸熱與外壁散熱。",
+        "en": "Joulemeter reading E_in = ΔU_water + ΔU_cup + E_loss. Adding a lid cuts heat-loss rate; a higher-power heater finishes much faster, cutting cumulative heat loss (p_loss × t); an unlagged copper beaker absorbs energy itself and loses heat rapidly."
+      }
+    },
+    {
+      "id": "phy_121_x11",
+      "type": "short",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【雙模式電熱水瓶線性散熱推算】在室溫恆為 20 °C 的廚房內，一部雙模式電熱水瓶設有「1800 W 煮水模式」與「120 W 保溫模式」。已知當開啟「120 W 保溫模式」時，瓶內水溫能長期穩定維持在 80 °C 不變；且水瓶向 20 °C 環境散熱的功率 p_loss 與「水溫減室溫之溫差 (T − 20)」成正比。\n現將水瓶裝入等量 20 °C 冷水並啟動「1800 W 煮水模式」，水溫在 150 s 內近似隨時間線性均勻升至 80 °C。求在這 150 s 內，水（連內膽）實際獲得的「淨內能增幅 ΔU」（以千焦耳 kJ 為單位）。",
+        "en": "[Dual-Mode Electric Urn] In a 20 °C kitchen, an electric water urn has an '1800 W Boil' mode and a '120 W Keep-Warm' mode. In the 120 W Keep-Warm mode, the water stays steadily at 80 °C; furthermore, the rate of heat loss p_loss to the 20 °C room is directly proportional to (T − 20).\nStarting with the same mass of water at 20 °C, switching on the 1800 W Boil mode raises the temperature linearly from 20 °C to 80 °C in 150 s. Find the net internal energy gain ΔU of the water (and liner) in kilojoules (kJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='22' y='22' width='180' height='96' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='112' y='45' font-size='12' font-weight='bold' text-anchor='middle' fill='#92400e'>線索：保溫平衡 (80 °C)</text><text x='112' y='69' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#334155'>120 W 輸入 = 80 °C 時散熱率</text><text x='112' y='92' font-size='11' font-weight='bold' text-anchor='middle' fill='#b45309'>20 °C 室溫時散熱率 = 0 W</text><rect x='218' y='22' width='180' height='96' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='308' y='45' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>煮水過程 (20 → 80 °C)</text><text x='308' y='69' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#334155'>P = 1800 W · 歷時 150 s</text><text x='308' y='94' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>求淨內能增幅 ΔU = ? kJ</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 261,
+      "tolerance": 0.5,
+      "unitOptions": ["kJ", "J", "MJ", "W"],
+      "correctUnit": "kJ",
+      "explanation": {
+        "zh": "由保溫平衡知：在 80 °C 時散熱功率 p_loss(80°C) = 120 W，而在初溫 20 °C（等於室溫）時 p_loss(20°C) = 0 W。因溫度隨時間線性上升且 p_loss ∝ (T − 20)，故散熱功率在 150 s 內由 0 W 線性增至 120 W，平均散熱功率 p_avg = (0 + 120) / 2 = 60 W！總輸入電能 E_in = 1.8 kW × 150 s = 270 kJ；總散失能量 E_loss = 0.060 kW × 150 s = 9 kJ。故淨增內能 ΔU = 270 − 9 = 261 kJ。",
+        "en": "Steady keep-warm at 80 °C means p_loss(80 °C) = 120 W, while p_loss(20 °C) = 0 W. Since T rises linearly with t and p_loss ∝ (T − 20), p_loss rises linearly from 0 W to 120 W, giving an average heat-loss rate of (0 + 120)/2 = 60 W! Total input = 1800 × 150 = 270 kJ; total heat lost = 60 × 150 = 9 kJ. Net ΔU = 270 − 9 = 261 kJ."
+      }
+    },
+    {
+      "id": "phy_121_x12",
+      "type": "mc",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【孤立剛性絕熱盒內揮發分析】如圖所示，一個四周完全絕熱且盒壁堅硬不可變形的密封盒內，起初裝有 25 °C 的乾燥空氣及一滴同樣處於 25 °C 的易揮發乙醚液滴。在密封盒內部分乙醚自發蒸發成乙醚蒸氣的過程中，把「盒內所有物質（乙醚＋空氣）」視為一個整體系統，其「總內能」與「溫度」會如何改變？",
+        "en": "[Evaporation Inside an Isolated Rigid Box] Inside a completely thermally insulated, rigid, sealed container, a droplet of volatile liquid ether at 25 °C sits in dry air also at 25 °C. As part of the liquid ether evaporates into vapour inside the sealed box, what happens to the TOTAL INTERNAL ENERGY and TEMPERATURE of the entire system inside the box?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='75' y='20' width='270' height='96' rx='10' fill='#ffffff' stroke='#475569' stroke-width='5'/><rect x='81' y='26' width='258' height='84' rx='6' fill='#f1f5f9' stroke='#f59e0b' stroke-width='2' stroke-dasharray='5 3'/><path d='M 175 98 Q 210 106 245 98' fill='none' stroke='#64748b' stroke-width='2.5'/><ellipse cx='210' cy='94' rx='18' ry='6' fill='#38bdf8'/><path d='M 196 84 Q 192 70 198 58 M 210 82 Q 214 68 208 55 M 224 84 Q 228 70 222 58' fill='none' stroke='#0284c7' stroke-width='2'/><text x='210' y='44' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0369a1'>乙醚液滴蒸發 (初溫 25 °C)</text><text x='42' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#b45309'>絕熱剛性壁</text><text x='42' y='82' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>Q=0, W=0</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "盒內整體總內能保持完全不變；但因蒸發令分子間勢能增加，分子的平均無規則動能必然減少，導致盒內溫度下降至低於 25 °C", "en": "Total internal energy stays strictly UNCHANGED; however, evaporation increases intermolecular PE at the expense of random molecular KE, causing the temperature inside to DROP below 25 °C" },
+        { "id": "B", "zh": "因為乙醚蒸發吸熱，盒內整體總內能減少，且溫度下降至低於 25 °C", "en": "Because evaporation absorbs heat, both the total internal energy and temperature of the sealed contents decrease" },
+        { "id": "C", "zh": "因為完全絕熱且不對外作功，盒內整體總內能與溫度必定同時維持在 25 °C 不變", "en": "Because Q = 0 and W = 0, both total internal energy and temperature must remain constant at 25 °C" },
+        { "id": "D", "zh": "蒸發產生更多氣體分子令壓強略增，故總內能增加且溫度高於 25 °C", "en": "Evaporation adds vapour molecules, increasing both total internal energy and temperature above 25 °C" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "⚠️ 5** 頂級概念題：盒壁完全絕熱（無熱傳遞 Q = 0）且堅硬不變形（無對外作功 W = 0），由能量守恆知盒內整體「總內能 U = KE + PE 絕對不變（ΔU = 0）」！但液態乙醚變成氣態時必須拉開分子間距離，使「分子間勢能 PE 增加（ΔPE > 0）」；在 ΔKE + ΔPE = 0 下，分子無規則動能必減少（ΔKE < 0），故盒內溫度下降！",
+        "en": "Since the rigid box is insulated (Q = 0) and unyielding (W = 0), total internal energy U = KE + PE of the entire contents is strictly conserved (ΔU = 0)! Yet evaporation pulls ether molecules apart, increasing intermolecular PE (ΔPE > 0); thus random molecular KE must drop by the exact same amount (ΔKE = −ΔPE < 0), lowering temperature below 25 °C!"
+      }
+    },
+    {
+      "id": "phy_121_x13",
+      "type": "hotspot",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【線性化圖解法求散熱功率】根據能量守恆方程 ΔU = (P − p_loss) t，可改寫為線性方程：P = ΔU · (1 / t) + p_loss。某學生用不同電熱器功率 P 將等量水由 20 °C 加熱至 50 °C（即每次 ΔU 與平均散熱功率 p_loss 相同），記錄所需時間 t 後繪出「P 對 1/t」的關係直線並外推（如圖）。請點擊圖中數值直接等於「平均散熱功率 p_loss」的特徵標記（A、B、C 或 D）：",
+        "en": "[Graphical Linearization for Heat Loss] Rewriting ΔU = (P − p_loss)t gives the linear equation P = ΔU · (1/t) + p_loss. A student heats identical water samples from 20 °C to 50 °C using various heater powers P, measures time t, and plots P against 1/t with extrapolation as shown. Click on the feature badge (A, B, C or D) whose value directly equals the average heat-loss power p_loss:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 230' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='230' rx='14' fill='#f8fafc'/><polyline points='75,20 75,185 380,185' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='75' y1='145' x2='145' y2='118' stroke='#0284c7' stroke-width='2.5' stroke-dasharray='5 3'/><line x1='145' y1='118' x2='335' y2='45' stroke='#0284c7' stroke-width='3.2'/><g fill='#1e293b'><circle cx='165' cy='110' r='4'/><circle cx='225' cy='87' r='4'/><circle cx='285' cy='64' r='4'/></g><circle cx='75' cy='185' r='13' fill='#64748b'/><text x='75' y='190' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>A</text><circle cx='75' cy='145' r='13' fill='#dc2626'/><text x='75' y='150' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>B</text><circle cx='225' cy='87' r='13' fill='#0284c7'/><text x='225' y='92' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>C</text><circle cx='335' cy='45' r='13' fill='#7c3aed'/><text x='335' y='50' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>D</text><g font-size='11' font-weight='bold' fill='#334155'><text x='30' y='32'>P / W</text><text x='355' y='208' text-anchor='end'>1 / t  (s⁻¹)</text><text x='255' y='128' fill='#0369a1'>斜率 Slope = ΔU</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 18.3, "y": 63.0, "r": 8.5, "label": { "zh": "縱軸截距 B（當 1/t → 0 時，P = p_loss 剛好抵消環境散熱）", "en": "Vertical y-intercept B (as 1/t → 0, P = p_loss just balances heat loss)" } }
+      ],
+      "explanation": {
+        "zh": "對照直線方程 y = m x + c（即 P = ΔU · (1/t) + p_loss）：直線斜率 m 代表水實際增加的內能 ΔU，而「縱軸截距 c（標記 B，即 1/t → 0、t → ∞）」物理上代表當輸入功率低至只夠抵消環境散熱率 p_loss 時便永遠無法完成升溫，因此縱軸截距直接給出 p_loss！",
+        "en": "Matching P = ΔU · (1/t) + p_loss to y = m x + c: the slope gives ΔU, while the vertical y-intercept B (at 1/t = 0) directly gives the average heat-loss power p_loss!"
+      }
+    },
+    {
+      "id": "phy_121_x14",
+      "type": "multi",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【電動車再生制動能量分析】在水平直路上，傳統汽油車 P 與純電動車 Q 均擁有 400 kJ 的宏觀動能，現同時煞車減速至完全靜止（v = 0）：\n• 汽油車 P 採用傳統機械摩擦煞車碟；\n• 電動車 Q 採用「再生制動（Regenerative braking）」，將當中 65% 的動能透過發電機轉化為電池內的化學能儲存，其餘 35% 則損耗轉化為內能。\n下列哪些分析正確？",
+        "en": "[EV Regenerative Braking] On a level road, conventional car P and electric car Q both possess 400 kJ of macroscopic kinetic energy before braking to a complete stop (v = 0):\n• Car P uses conventional friction disc brakes;\n• Car Q uses regenerative braking, storing 65% of the kinetic energy as chemical energy in its battery while 35% dissipates into internal energy.\nWhich analyses are CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='24' y='24' width='174' height='88' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='111' y='48' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>汽油車 P (400 kJ → 靜止)</text><text x='111' y='72' font-size='11' font-weight='bold' text-anchor='middle' fill='#334155'>100% 傳統摩擦煞車</text><text x='111' y='94' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>全數轉為煞車碟與空氣內能</text><rect x='222' y='24' width='174' height='88' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><text x='309' y='48' font-size='12' font-weight='bold' text-anchor='middle' fill='#166534'>電動車 Q (400 kJ → 靜止)</text><text x='309' y='72' font-size='11' font-weight='bold' text-anchor='middle' fill='#15803d'>65% 儲入電池化學能</text><text x='309' y='94' font-size='11' font-weight='bold' text-anchor='middle' fill='#475569'>35% 耗散為內能</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "汽油車 P 將全部 400 kJ 宏觀動能透過摩擦作功轉化為煞車碟、輪胎與空氣的內能", "en": "Car P converts all 400 kJ of macroscopic KE via friction work into internal energy of brake discs, tyres, and air" },
+        { "id": "B", "zh": "電動車 Q 將 260 kJ 能量儲入電池，只有 140 kJ 轉化為線圈、輪胎與煞車系統的內能", "en": "Car Q stores 260 kJ in its battery while only 140 kJ converts into thermal internal energy" },
+        { "id": "C", "zh": "與傳統汽車 P 相比，再生制動大幅減少了煞車碟增加的內能與溫升，延長煞車皮壽命", "en": "Compared with Car P, regenerative braking greatly reduces internal energy gain and heating in the brake pads" },
+        { "id": "D", "zh": "儲入電動車電池的 260 kJ 化學能直接變成了車身原子的無規則運動動能，令車殼灼熱", "en": "The 260 kJ stored chemically in the battery directly increases random atomic kinetic energy of the car body" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "P 車 400 kJ 全轉為內能（A 對）；Q 車回收 400 × 65% = 260 kJ 為電化學勢能，僅 400 × 35% = 140 kJ 耗散為熱運動內能（B、C 對）；電池儲存的是可逆化學能而非無規則熱運動動能（D 錯）。",
+        "en": "Car P dissipates all 400 kJ into internal energy (A true); Car Q recovers 0.65 × 400 = 260 kJ as reversible chemical energy and dissipates only 140 kJ into internal energy (B, C true; D false)."
+      }
+    },
+    {
+      "id": "phy_121_x15",
+      "type": "drag",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【圖上配對】在 25 °C 恆溫室內用 60 W 電熱器加熱一塊未絕熱金屬塊，於 t = 200 s 關掉電熱器並讓其自然冷卻回 25 °C。圖中標出三個關鍵時刻的輸入與散熱數據，請把金屬塊「瞬時內能變化率 dU/dt」拖拉至對應框內：",
+        "en": "[Diagram Matching] An uninsulated metal block in a 25 °C room is heated by a 60 W heater until t = 200 s when the heater is switched off and the block cools back to 25 °C. Drag the instantaneous rate of internal energy change (dU/dt) onto each matching box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><rect x='18' y='20' width='122' height='114' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='79' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>① t = 180 s (加熱中)</text><text x='79' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>電熱器開：P_in = 60 W</text><text x='79' y='88' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>當時散熱：P_loss = 20 W</text><rect x='159' y='20' width='122' height='114' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='220' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#92400e'>② t = 201 s (剛關電)</text><text x='220' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>電熱器關：P_in = 0 W</text><text x='220' y='88' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#b45309'>當時散熱：P_loss = 22 W</text><rect x='300' y='20' width='122' height='114' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><text x='361' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#166534'>③ 長時間後 (25 °C)</text><text x='361' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>電熱器關：P_in = 0 W</text><text x='361' y='88' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#15803d'>已降至與室溫相同</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='79' y1='134' x2='79' y2='160'/><line x1='220' y1='134' x2='220' y2='160'/><line x1='361' y1='134' x2='361' y2='160'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "內能以 +40 J s⁻¹ 淨速率增加", "en": "Net U increases at +40 J s⁻¹" },
+        { "id": "d2", "zh": "內能以 22 J s⁻¹ 速率減少（−22 J s⁻¹）", "en": "U decreases at 22 J s⁻¹ (−22 J s⁻¹)" },
+        { "id": "d3", "zh": "達熱平衡，淨內能變化率為 0 J s⁻¹", "en": "Thermal equilibrium: dU/dt = 0 J s⁻¹" },
+        { "id": "d4", "zh": "內能以 +80 J s⁻¹ 速率增加（誤把散熱相加）", "en": "Net U increases at +80 J s⁻¹ (wrongly adding loss)" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 18, "y": 82, "zh": "① t = 180 s 內能變化率", "en": "① dU/dt at t = 180 s", "acceptId": "d1" },
+        { "id": "z2", "x": 50, "y": 82, "zh": "② t = 201 s 內能變化率", "en": "② dU/dt at t = 201 s", "acceptId": "d2" },
+        { "id": "z3", "x": 82, "y": 82, "zh": "③ 最終穩態內能變化率", "en": "③ Final steady dU/dt", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "瞬時內能變化率 dU/dt = P_in − P_loss：① t = 180 s 時 60 − 20 = +40 J s⁻¹（升溫中）；② t = 201 s 剛關電時 P_in = 0，0 − 22 = −22 J s⁻¹（即每秒減少 22 J）；③ 回到室溫 25 °C 達熱平衡時，淨熱交換為零，dU/dt = 0 J s⁻¹。",
+        "en": "Instantaneous dU/dt = P_in − P_loss: ① at 180 s, 60 − 20 = +40 J s⁻¹; ② at 201 s (heater off), 0 − 22 = −22 J s⁻¹; ③ back at 25 °C room equilibrium, net heat flow is zero so dU/dt = 0 J s⁻¹."
+      }
+    },
+    {
+      "id": "phy_121_e16",
+      "type": "short",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "如圖所示，一部微波爐在 1.5 分鐘（1.5 min，即 90 s）內使一碗濃湯的內能淨增加了 90 kJ（即 90 000 J）。求濃湯吸收能量的平均有效功率 P（以瓦特 W 作答）。",
+        "en": "As shown, a microwave oven increases the internal energy of a bowl of soup by 90 kJ (90 000 J) in 1.5 minutes (90 s). Find the average effective power P absorbed by the soup in watts (W)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='42' y='24' width='160' height='88' rx='10' fill='#e2e8f0' stroke='#475569' stroke-width='2.5'/><rect x='56' y='38' width='96' height='60' rx='6' fill='#fef9c3' stroke='#ca8a04' stroke-width='2'/><path d='M 84 82 Q 104 94 124 82 Z' fill='#ea580c'/><rect x='164' y='40' width='26' height='16' rx='3' fill='#1e293b'/><text x='177' y='52' font-size='9' font-weight='bold' text-anchor='middle' fill='#4ade80'>1:30</text><g font-size='12.5' font-weight='bold' fill='#334155'><text x='232' y='52'>• 吸收能量 ΔU = 90 kJ</text><text x='232' y='76'>• 時間 t = 1.5 min = 90 s</text><text x='232' y='102' fill='#dc2626'>• 平均功率 P = ? W</text></g></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 1000,
+      "tolerance": 1,
+      "unitOptions": ["W", "kW", "J", "kJ"],
+      "correctUnit": "W",
+      "explanation": {
+        "zh": "將能量化為焦耳、時間化為秒：ΔU = 90 000 J，t = 1.5 × 60 = 90 s。平均有效功率 P = ΔU / t = 90 000 J / 90 s = 1000 W（即 1.0 kW）。",
+        "en": "Convert to joules and seconds: ΔU = 90 000 J and t = 1.5 × 60 = 90 s. Power P = 90 000 / 90 = 1000 W."
+      }
+    },
+    {
+      "id": "phy_121_e17",
+      "type": "mc",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "木匠用鐵鎚連續大力敲擊鐵釘將其釘入硬木板後，用手觸摸鐵釘帽會發現鐵釘變得相當燙手（如圖）。下列哪項是鐵釘升溫的主要原因？",
+        "en": "After a carpenter hammers an iron nail repeatedly into a hard wooden plank, the nail head feels noticeably hot to the touch. What is the main reason for this temperature rise?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='75' y='88' width='270' height='32' rx='4' fill='#fde68a' stroke='#b45309' stroke-width='2'/><rect x='194' y='46' width='32' height='7' rx='2' fill='#475569'/><polygon points='205,53 215,53 210,112' fill='#64748b'/><rect x='180' y='14' width='60' height='22' rx='4' fill='#334155'/><rect x='240' y='21' width='85' height='8' rx='3' fill='#92400e'/><path d='M 162 24 L 162 46' stroke='#dc2626' stroke-width='3'/><polygon points='157,44 162,52 167,44' fill='#dc2626'/><text x='110' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#dc2626'>連續敲擊作功</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "鐵鎚撞擊與木板摩擦對鐵釘作機械功，將鐵鎚的宏觀動能轉化為鐵釘與木板的內能", "en": "Impact and friction do mechanical work on the nail, converting the hammer's macroscopic kinetic energy into internal energy" },
+        { "id": "B", "zh": "硬木板內部原本儲藏著高溫熱量，順著鐵釘尖端傳導至釘帽", "en": "High-temperature heat stored inside the wood conducts up to the nail head" },
+        { "id": "C", "zh": "鐵釘被敲入木板後質量變小，減少的質量轉化為核能發熱", "en": "The nail loses mass when driven into wood, converting mass into nuclear heat" },
+        { "id": "D", "zh": "鐵鎚本身溫度必定超過 100 °C，透過溫差將熱量傳給鐵釘", "en": "The hammer must initially be hotter than 100 °C and transfers heat by temperature difference" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "鐵鎚高速揮下時擁有宏觀動能，撞擊鐵釘並克服木板強大摩擦力作功時，機械能轉化為鐵釘與木板內部分子的無規則熱運動動能（內能增加），令鐵釘變燙。",
+        "en": "When the moving hammer strikes the nail and drives it against friction into the wood, mechanical work converts the hammer's macroscopic kinetic energy into internal energy of the nail and wood."
+      }
+    },
+    {
+      "id": "phy_121_e18",
+      "type": "hotspot",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "下圖四個容器（P、Q、R 和 S）起初裝有等量 25 °C 的水，並各自經歷了標示的能量轉移過程。請直接點擊最終水「內能淨增加最多」的一個容器方格：",
+        "en": "Four containers (P, Q, R and S) initially hold identical amounts of water at 25 °C and undergo the energy transfers labeled below. Click directly on the card where the water experiences the GREATEST NET INCREASE in internal energy:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 200' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='200' rx='14' fill='#f8fafc'/><rect x='18' y='16' width='182' height='78' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><text x='34' y='38' font-size='14' font-weight='bold' fill='#334155'>P</text><text x='115' y='52' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>電熱器輸入 +500 J</text><text x='115' y='74' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>向空氣散熱 −120 J</text><rect x='220' y='16' width='182' height='78' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><text x='236' y='38' font-size='14' font-weight='bold' fill='#334155'>Q</text><text x='315' y='52' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#64748b'>無外加輸入 0 J</text><text x='315' y='74' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>向冰袋放熱 −300 J</text><rect x='18' y='110' width='182' height='76' rx='10' fill='#ffffff' stroke='#16a34a' stroke-width='2.5'/><text x='34' y='132' font-size='14' font-weight='bold' fill='#15803d'>R</text><text x='115' y='146' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#7c3aed'>葉片攪拌作功 +600 J</text><text x='115' y='168' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>向空氣散熱 −50 J</text><rect x='220' y='110' width='182' height='76' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='2'/><text x='236' y='132' font-size='14' font-weight='bold' fill='#334155'>S</text><text x='315' y='152' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#475569'>置於 25 °C 恆溫室</text><text x='315' y='172' font-size='11' font-weight='bold' text-anchor='middle' fill='#64748b'>熱平衡 (淨熱流 = 0)</text></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 4.3, "y": 55.0, "w": 43.3, "h": 38.0, "label": { "zh": "容器 R（淨增內能 ΔU = +600 − 50 = +550 J 最大）", "en": "Container R (largest net gain ΔU = +600 − 50 = +550 J)" } }
+      ],
+      "explanation": {
+        "zh": "計算各杯淨內能變化 ΔU = 總輸入 − 總散失：P 為 +500 − 120 = +380 J；Q 為 −300 J（減少）；R 為 +600 − 50 = +550 J（淨增最多！）；S 為 0 J。",
+        "en": "Net ΔU = Input − Output: P gives +500 − 120 = +380 J; Q gives −300 J; R gives +600 − 50 = +550 J (largest gain!); S gives 0 J."
+      }
+    },
+    {
+      "id": "phy_121_e19",
+      "type": "multi",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "在廚房安全常識中，被「100 °C 的水蒸氣」燙傷，往往比被同等質量「100 °C 的沸水」燙傷嚴重得多。從微觀內能與能量轉移的角度解釋，下列哪些敘述正確？",
+        "en": "In kitchen safety, a burn caused by 100 °C steam is much more severe than a burn caused by an equal mass of 100 °C boiling water. Which explanations are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "100 °C 水蒸氣與 100 °C 沸水溫度相同，兩者水分子的平均無規則運動動能相等", "en": "100 °C steam and 100 °C boiling water are at the same temperature and have equal average molecular kinetic energy" },
+        { "id": "B", "zh": "同質量下，100 °C 氣態水蒸氣的分子間勢能（及總內能）遠高於 100 °C 液態沸水", "en": "For equal mass, 100 °C steam has much higher intermolecular potential energy (and total internal energy) than 100 °C boiling water" },
+        { "id": "C", "zh": "100 °C 水蒸氣接觸皮膚凝結成 100 °C 熱水時，會向皮膚額外釋放龐大的能量", "en": "When 100 °C steam condenses into 100 °C water on skin, it releases a large extra amount of energy to the skin" },
+        { "id": "D", "zh": "在標準大氣壓下剛從沸水表面升起的水蒸氣，其真實溫度必定高達 200 °C 以上", "en": "Steam rising from open boiling water at 1 atm always has a true temperature above 200 °C" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "敞口沸水與上方水蒸氣同為 100 °C（A 對、D 錯）；但氣態水蒸氣擁有極高的分子間勢能（B 對），在皮膚表面凝結成 100 °C 液態水的一瞬間已先釋放極大量潛藏內能，其後再繼續降溫燙傷皮膚（C 對）。",
+        "en": "Open steam and boiling water are both at 100 °C (A true, D false), yet steam possesses much greater intermolecular potential energy (B true) and releases a massive amount of energy upon condensing on skin (C true)."
+      }
+    },
+    {
+      "id": "phy_121_e20",
+      "type": "drag",
+      "difficulty": "EASY",
+      "stem": {
+        "zh": "【圖上配對】在能量與功率計算公式 E = P × t 中，三個物理量均須採用「國際單位制（SI units）」才會自動相容無誤。請把對應的國際標準單位拖拉至圖中框內：",
+        "en": "[Diagram Matching] In the energy-power formula E = P × t, all three quantities must be in SI units to be consistent. Drag each correct SI unit onto its matching box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 205' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='205' rx='14' fill='#f8fafc'/><rect x='75' y='28' width='290' height='74' rx='14' fill='#1e293b'/><text x='130' y='75' font-size='28' font-weight='bold' text-anchor='middle' fill='#38bdf8' font-family='monospace'>E</text><text x='180' y='74' font-size='24' font-weight='bold' text-anchor='middle' fill='#94a3b8'>=</text><text x='230' y='75' font-size='28' font-weight='bold' text-anchor='middle' fill='#f87171' font-family='monospace'>P</text><text x='275' y='74' font-size='22' font-weight='bold' text-anchor='middle' fill='#94a3b8'>×</text><text x='320' y='75' font-size='28' font-weight='bold' text-anchor='middle' fill='#4ade80' font-family='monospace'>t</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='130' y1='102' x2='88' y2='148'/><line x1='230' y1='102' x2='220' y2='148'/><line x1='320' y1='102' x2='352' y2='148'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "焦耳 Joule (J)", "en": "Joule (J)" },
+        { "id": "d2", "zh": "瓦特 Watt (W，即 J s⁻¹)", "en": "Watt (W, i.e. J s⁻¹)" },
+        { "id": "d3", "zh": "秒 Second (s)", "en": "Second (s)" },
+        { "id": "d4", "zh": "分鐘 Minute (min)", "en": "Minute (min)" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 20, "y": 80, "zh": "① 能量 E 的 SI 單位", "en": "① SI unit of Energy E", "acceptId": "d1" },
+        { "id": "z2", "x": 50, "y": 80, "zh": "② 功率 P 的 SI 單位", "en": "② SI unit of Power P", "acceptId": "d2" },
+        { "id": "z3", "x": 80, "y": 80, "zh": "③ 時間 t 的 SI 單位", "en": "③ SI unit of Time t", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "在 SI 制中，1 W = 1 J s⁻¹，因此時間 t 必須用「秒（s）」、功率 P 用「瓦特（W）」，乘積 E 才會得出「焦耳（J）」（若題目給分鐘或小時，切記先乘 60 或 3600 化為秒！）。",
+        "en": "Since 1 W = 1 J s⁻¹, time t must be in seconds (s) and power P in watts (W) so that E = P × t yields joules (J)."
+      }
+    },
+    {
+      "id": "phy_121_n16",
+      "type": "short",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "如圖所示，學生將兩支浸沒式電熱器（功率分別為 60 W 及 90 W）同時放入同一杯水中並聯開啟加熱 2.5 分鐘（2.5 min）。若期間共有 1.5 kJ 的熱量散失到周圍空氣，求杯中水（連容器）實際獲得的淨內能增幅 ΔU（以千焦耳 kJ 作答）。",
+        "en": "Two immersion heaters (rated 60 W and 90 W) are placed together in the same beaker of water and switched on simultaneously for 2.5 minutes, as shown. Given that 1.5 kJ of heat is lost to the surrounding air during this time, find the net internal energy gain ΔU in kilojoules (kJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='55' y='32' width='130' height='84' rx='10' fill='#bae6fd' stroke='#0284c7' stroke-width='2.5'/><rect x='86' y='16' width='14' height='68' rx='4' fill='#ef4444'/><rect x='138' y='16' width='14' height='68' rx='4' fill='#dc2626'/><text x='93' y='102' font-size='11' font-weight='bold' text-anchor='middle' fill='#991b1b'>60 W</text><text x='145' y='102' font-size='11' font-weight='bold' text-anchor='middle' fill='#991b1b'>90 W</text><g font-size='12' font-weight='bold' fill='#334155'><text x='215' y='48'>• 兩支同開時間：t = 2.5 min</text><text x='215' y='74' fill='#ea580c'>• 散失能量：E_loss = 1.5 kJ</text><text x='215' y='100' fill='#0284c7'>• 淨增內能：ΔU = ? kJ</text></g></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 21,
+      "tolerance": 0.2,
+      "unitOptions": ["kJ", "J", "W", "MJ"],
+      "correctUnit": "kJ",
+      "explanation": {
+        "zh": "兩支電熱器合併輸入總功率 P = 60 + 90 = 150 W；時間 t = 2.5 × 60 = 150 s。總輸入電能 E_in = 150 W × 150 s = 22 500 J = 22.5 kJ。扣除散熱損耗後，淨增內能 ΔU = 22.5 − 1.5 = 21.0 kJ。",
+        "en": "Combined input power P = 60 + 90 = 150 W; time t = 2.5 × 60 = 150 s. Total electrical input E_in = 150 × 150 = 22 500 J = 22.5 kJ. Subtracting 1.5 kJ heat loss gives ΔU = 22.5 − 1.5 = 21.0 kJ."
+      }
+    },
+    {
+      "id": "phy_121_n17",
+      "type": "mc",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "學生把半瓶初溫為 24.0 °C 的清水倒進隔熱極佳的真空保溫瓶中，扭緊瓶蓋後雙手上下猛烈搖晃保溫瓶 5 分鐘，打開瓶蓋以高靈敏度數碼溫度計測量，發現水溫微升至 24.5 °C。下列哪項是水溫上升的正確解釋？",
+        "en": "A student pours water at 24.0 °C half-full into a well-insulated vacuum flask, seals the lid, and shakes it vigorously up and down for 5 minutes. Opening the lid reveals the water temperature has risen to 24.5 °C. What is the correct explanation?"
+      },
+      "options": [
+        { "id": "A", "zh": "搖晃時雙手對水作機械功，水流撞擊與內部摩擦把宏觀機械能轉化為水的內能", "en": "Shaking does mechanical work on the water; splashing and internal viscous friction convert macroscopic mechanical energy into internal energy" },
+        { "id": "B", "zh": "真空保溫瓶的雙層真空夾層會自動產生熱輻射為冷水加熱", "en": "The vacuum layer inside a thermos flask spontaneously generates thermal radiation to heat water" },
+        { "id": "C", "zh": "水的總內能其實沒有改變，只是搖晃把原本聚集在水底的高溫水分子篩到水面", "en": "Total internal energy is unchanged; shaking merely sifts hotter molecules to the top" },
+        { "id": "D", "zh": "水分子因搖晃而發生化學分解，釋放化學能令水溫上升", "en": "Shaking chemically decomposes water molecules and releases chemical energy" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "真空保溫瓶隔絕了外界熱傳遞（手溫不會傳入瓶內），水溫上升是因為手搖晃保溫瓶對水作功，水在瓶內反覆撞擊停下，把宏觀動能轉化為分子無規則熱運動動能（內能增加）。",
+        "en": "The vacuum flask blocks heat transfer from the hands; shaking does mechanical work on the water, whose turbulent impacts convert macroscopic kinetic energy into microscopic internal energy."
+      }
+    },
+    {
+      "id": "phy_121_n18",
+      "type": "hotspot",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "下圖為以「分子平均動能（橫軸）」與「分子間勢能（縱軸）」繪製的微觀能量狀態圖，中心 O 點代表「1 kg 處於 100 °C 的液態純水」。當它在標準大氣壓下完全沸騰汽化成「1 kg 處於 100 °C 的水蒸氣」時，請直接點擊對應的終態標記（P、Q、R 或 S）：",
+        "en": "On the microscopic state diagram below (plotting Intermolecular PE against Average Molecular KE), center point O represents '1 kg of liquid water at 100 °C'. When it completely boils into '1 kg of steam at 100 °C' at 1 atm, click directly on the final state badge (P, Q, R or S):"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 400 230' xmlns='http://www.w3.org/2000/svg'><rect width='400' height='230' rx='14' fill='#f8fafc'/><polyline points='60,18 60,198 375,198' fill='none' stroke='#334155' stroke-width='2.5'/><g stroke='#94a3b8' stroke-width='2' stroke-dasharray='4 3'><line x1='200' y1='125' x2='200' y2='62'/><line x1='200' y1='125' x2='295' y2='125'/><line x1='200' y1='125' x2='108' y2='125'/><line x1='200' y1='125' x2='200' y2='176'/></g><circle cx='200' cy='125' r='14' fill='#1e293b'/><text x='200' y='130' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>O</text><circle cx='310' cy='125' r='14' fill='#0284c7'/><text x='310' y='130' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><circle cx='200' cy='48' r='14' fill='#dc2626'/><text x='200' y='53' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><circle cx='95' cy='125' r='14' fill='#64748b'/><text x='95' y='130' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><circle cx='200' cy='180' r='14' fill='#7c3aed'/><text x='200' y='185' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>S</text><text x='24' y='28' font-size='11' font-weight='bold' fill='#334155'>分子勢能 PE</text><text x='372' y='218' font-size='11' font-weight='bold' text-anchor='end' fill='#334155'>分子平均動能 KE_avg</text><text x='236' y='146' font-size='10.5' font-weight='bold' fill='#334155'>O: 100°C 水</text></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 50.0, "y": 20.9, "r": 9.0, "label": { "zh": "終態 Q（溫度維持 100 °C 故橫座標平均動能不變，縱座標分子間勢能大幅上升）", "en": "State Q (constant 100 °C keeps horizontal KE_avg unchanged, while vertical PE increases sharply)" } }
+      ],
+      "explanation": {
+        "zh": "100 °C 液態水沸騰成 100 °C 水蒸氣期間，溫度保持 100 °C 不變，故橫座標「分子平均動能 KE_avg」不變；而分子被大幅拉開克服引力，令縱座標「分子間勢能 PE」垂直向上躍升至狀態 Q！",
+        "en": "Boiling at constant 100 °C keeps the horizontal coordinate (average molecular KE) unchanged while dramatically increasing the vertical coordinate (intermolecular PE), moving straight up from O to Q."
+      }
+    },
+    {
+      "id": "phy_121_n19",
+      "type": "multi",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "兩個構造相似的電熱水壺 X（額定功率 2200 W）與 Y（額定功率 1100 W），各自裝入 1.0 kg 初溫同為 20 °C 的自來水，在標準大氣壓的廚房內同時通電加熱至水剛開始沸騰（100 °C）即停機。下列哪些比較正確？",
+        "en": "Two similar electric kettles X (rated 2200 W) and Y (rated 1100 W) are each filled with 1.0 kg of tap water at 20 °C and switched on in a kitchen at 1 atm until the water just reaches boiling (100 °C). Which comparisons are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "兩壺內的 1.0 kg 水由 20 °C 升溫至剛達 100 °C 時，水本身獲得的「淨內能增幅 ΔU」相等", "en": "In warming 1.0 kg of water from 20 °C to just 100 °C, the water itself gains the SAME net internal energy ΔU in both kettles" },
+        { "id": "B", "zh": "若完全忽略向周圍空氣散失的熱量，水壺 X 煲滾水所需的時間只是水壺 Y 的一半", "en": "Neglecting heat loss to the room, Kettle X takes half the time of Kettle Y to reach boiling" },
+        { "id": "C", "zh": "實際上因存在環境散熱，慢速水壺 Y 煲水時間較長、累積散失熱量較多，故 Y 消耗的總電能略多於 X", "en": "In practice with heat loss, slower Kettle Y takes longer and loses more cumulative heat to the air, consuming slightly more total electrical energy than X" },
+        { "id": "D", "zh": "因為水壺 X 功率是 Y 的 2 倍，所以水壺 X 內純水沸騰時的溫度會高達 200 °C", "en": "Because Kettle X has twice the power of Y, pure water in X boils at 200 °C" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "內能是狀態量，同為 1.0 kg 水由 20 °C 升至 100 °C 液態，淨內能增幅完全相同（A 對）；功率加倍在無損耗下時間減半（B 對）；考慮散熱 E_in = ΔU + E_loss，慢壺 Y 時間長令 E_loss 較大（C 對）；1 atm 下純水沸點恆為 100 °C 與功率無關（D 錯）。",
+        "en": "Same mass and same 20→100 °C state change means identical ΔU for the water (A true); double power halves ideal time (B true); longer heating time in Y leads to greater cumulative heat loss and slightly higher electricity consumption (C true); boiling temperature at 1 atm is 100 °C regardless of power (D false)."
+      }
+    },
+    {
+      "id": "phy_121_n20",
+      "type": "drag",
+      "difficulty": "NORMAL",
+      "stem": {
+        "zh": "比較不同家用電器在不同使用時長下的實際耗電量，有助建立準確的能量概念。請將左方四項電器使用紀錄配對至正確的消耗電能：",
+        "en": "Comparing household appliances across different operating times builds a concrete sense of energy consumption. Match each usage record to the exact electrical energy consumed:"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "72 kJ（即 0.02 kW h）", "en": "72 kJ (0.02 kW h)" },
+        { "id": "d2", "zh": "360 kJ（即 0.10 kW h）", "en": "360 kJ (0.10 kW h)" },
+        { "id": "d3", "zh": "1800 kJ（即 0.50 kW h）", "en": "1800 kJ (0.50 kW h)" },
+        { "id": "d4", "zh": "7200 kJ（即 2.0 kW h）", "en": "7200 kJ (2.0 kW h)" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "800 W 多士爐烘麵包 90 秒（1.5 分鐘）", "en": "800 W toaster operating for 90 seconds", "acceptId": "d1" },
+        { "id": "z2", "zh": "10 W 省電 LED 燈連續亮著 10 小時", "en": "10 W LED lamp left on continuously for 10 hours", "acceptId": "d2" },
+        { "id": "z3", "zh": "1000 W 冷氣機運作 30 分鐘（0.5 小時）", "en": "1000 W air-conditioner running for 30 minutes", "acceptId": "d3" },
+        { "id": "z4", "zh": "2000 W 電磁爐開大火打邊爐 1.0 小時", "en": "2000 W induction cooker running at full power for 1.0 hour", "acceptId": "d4" }
+      ],
+      "explanation": {
+        "zh": "① 800 W × 90 s = 72 000 J = 72 kJ；② 0.01 kW × 10 h = 0.10 kW h = 360 kJ；③ 1.0 kW × 0.5 h = 0.50 kW h = 1800 kJ；④ 2.0 kW × 1.0 h = 2.0 kW h = 7200 kJ。",
+        "en": "(1) 800 × 90 = 72 kJ; (2) 0.01 kW × 10 h = 0.10 kW h = 360 kJ; (3) 1.0 kW × 0.5 h = 0.50 kW h = 1800 kJ; (4) 2.0 kW × 1.0 h = 2.0 kW h = 7200 kJ."
+      }
+    },
+    {
+      "id": "phy_121_h16",
+      "type": "short",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "【瀑布落水內能增幅】如圖所示，瀑布頂端的水從高處 h = 120 m 跌落至底部深潭（取重力加速度 g = 10 m s⁻²，即每 1.0 kg 水減少的重力勢能 mgh = 1200 J）。若下落減少的重力勢能當中有 75% 在撞擊潭底漩渦時轉化為水自身的內能（其餘轉為聲能與水花動能），求每 1.0 kg 瀑布水獲得的內能增幅 ΔU。",
+        "en": "[Waterfall Splash Internal Energy] Water drops vertically through h = 120 m down a waterfall into a deep pool (take g = 10 m s⁻², so each 1.0 kg of water loses mgh = 1200 J of gravitational potential energy). If 75% of the lost GPE converts into internal energy of the water itself upon splashing, find the internal energy gain ΔU per 1.0 kg of water."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><path d='M 35 28 L 105 28 L 105 118 L 35 118 Z' fill='#cbd5e1' stroke='#64748b' stroke-width='2'/><path d='M 85 28 Q 135 28 142 112 L 112 112 Q 108 42 85 36 Z' fill='#38bdf8'/><ellipse cx='145' cy='116' rx='52' ry='10' fill='#0284c7'/><path d='M 178 28 L 178 112' stroke='#475569' stroke-width='1.8' stroke-dasharray='3 2'/><text x='198' y='74' font-size='11.5' font-weight='bold' fill='#334155'>h = 120 m</text><g font-size='12' font-weight='bold' fill='#1e293b'><text x='255' y='48'>• 每 kg 減 GPE = 1200 J</text><text x='255' y='74' fill='#0284c7'>• 75% 轉為水自身內能</text><text x='255' y='100' fill='#dc2626'>• 每 kg 增 ΔU = ? J</text></g></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 900,
+      "tolerance": 2,
+      "unitOptions": ["J", "kJ", "W", "°C"],
+      "correctUnit": "J",
+      "explanation": {
+        "zh": "每 1.0 kg 水下落 120 m 減少的重力勢能 = mgh = 1.0 × 10 × 120 = 1200 J。當中 75% 轉化為水的內能：ΔU = 1200 J × 75% = 900 J（這正是焦耳當年到瑞士瀑布實測水底比山頂微暖約 0.2 °C 的著名構思！）。",
+        "en": "GPE lost per 1.0 kg = mgh = 1.0 × 10 × 120 = 1200 J. Converting 75% into internal energy gives ΔU = 1200 × 0.75 = 900 J."
+      }
+    },
+    {
+      "id": "phy_121_h17",
+      "type": "mc",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "【粗糙斜面機械能損耗轉內能】如圖所示，一塊質量為 2.0 kg 的木塊從垂直高度 h = 3.0 m 的粗糙斜面頂端滑下（重力勢能減少 mgh = 60 J）。已知木塊在斜面頂端時的初宏觀動能為 4 J，滑至斜面底端時的末宏觀動能為 36 J。在滑下過程中，透過克服摩擦力作功合共轉化出多少「內能」（分佈於木塊、斜面及空氣中）？",
+        "en": "[Rough Incline Energy Balance] A 2.0 kg wooden block slides down a rough inclined plane of vertical height h = 3.0 m (losing mgh = 60 J of gravitational potential energy). Its macroscopic kinetic energy is 4 J at the top and 36 J at the bottom. How much mechanical energy is converted via friction work into INTERNAL ENERGY?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 145' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='145' rx='12' fill='#f8fafc'/><polygon points='65,36 65,120 315,120' fill='#e2e8f0' stroke='#475569' stroke-width='2.5'/><rect x='84' y='24' width='28' height='18' rx='3' transform='rotate(18.6 98 33)' fill='#d97706'/><rect x='272' y='96' width='28' height='18' rx='3' transform='rotate(18.6 286 105)' fill='#dc2626'/><text x='42' y='82' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0369a1'>減 GPE</text><text x='42' y='98' font-size='12' font-weight='bold' text-anchor='middle' fill='#0284c7'>60 J</text><text x='145' y='32' font-size='11.5' font-weight='bold' fill='#92400e'>頂端初動能 KE₁ = 4 J</text><text x='305' y='86' font-size='11.5' font-weight='bold' fill='#dc2626'>底端末動能 KE₂ = 36 J</text><text x='235' y='137' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#b91c1c'>粗糙斜面摩擦生熱 ΔU = ? J</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "28 J", "en": "28 J" },
+        { "id": "B", "zh": "24 J", "en": "24 J" },
+        { "id": "C", "zh": "60 J", "en": "60 J" },
+        { "id": "D", "zh": "32 J", "en": "32 J" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "根據總能量守恆：減少的重力勢能（60 J）＝ 宏觀動能的淨增幅（KE₂ − KE₁）＋ 摩擦生熱增加的內能（ΔU）。由於宏觀動能增加了 36 − 4 = 32 J（切勿漏減初動能 4 J！），故轉化為內能的部分 ΔU = 60 − 32 = 28 J。",
+        "en": "By conservation of energy: GPE lost (60 J) = Macroscopic KE gain (36 − 4 = 32 J) + Internal energy gain ΔU. Hence ΔU = 60 − 32 = 28 J (watch out not to forget the initial 4 J!)."
+      }
+    },
+    {
+      "id": "phy_121_h18",
+      "type": "hotspot",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "用恆定功率電熱器（串接焦耳錶）由室溫起加熱一塊未絕熱金屬塊 100 s：圖中上方藍直線代表「焦耳錶累計輸入電能 E_in」，下方綠曲線代表「金屬塊實際獲得的淨內能增幅 ΔU」。請點擊圖中長度直接代表「首 100 s 內散失到周圍空氣的總能量 E_loss」的線段標記（P、Q、R 或 S）：",
+        "en": "An uninsulated metal block initially at room temperature is heated for 100 s via a Joulemeter: the upper straight blue line shows cumulative electrical input E_in, while the lower green curve shows the block's actual net internal energy gain ΔU. Click on the segment badge (P, Q, R or S) whose length represents the TOTAL HEAT LOST E_loss to the air in 100 s:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 230' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='230' rx='14' fill='#f8fafc'/><polyline points='65,20 65,188 380,188' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='65' y1='188' x2='335' y2='42' stroke='#0284c7' stroke-width='3'/><path d='M 65 188 Q 205 118 335 84' fill='none' stroke='#16a34a' stroke-width='3.2'/><path d='M 335 42 L 335 84' stroke='#dc2626' stroke-width='4'/><path d='M 335 84 L 335 188' stroke='#7c3aed' stroke-width='3.5' stroke-dasharray='4 2'/><circle cx='200' cy='115' r='13' fill='#0284c7'/><text x='200' y='120' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><circle cx='335' cy='136' r='13' fill='#7c3aed'/><text x='335' y='141' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><circle cx='335' cy='63' r='13' fill='#dc2626'/><text x='335' y='68' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><circle cx='200' cy='188' r='13' fill='#64748b'/><text x='200' y='193' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>S</text><g font-size='11' font-weight='bold' fill='#334155'><text x='22' y='30'>能量/kJ</text><text x='56' y='46' text-anchor='end' fill='#0284c7'>8.0</text><text x='56' y='88' text-anchor='end' fill='#16a34a'>6.2</text><text x='65' y='208' text-anchor='middle'>0</text><text x='335' y='208' text-anchor='middle'>100 t/s</text><text x='235' y='56' fill='#0284c7'>焦耳錶 E_in</text><text x='250' y='118' fill='#15803d'>淨增內能 ΔU</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 81.7, "y": 27.4, "r": 8.5, "label": { "zh": "紅線段 R（在 t = 100 s 時 E_in 與 ΔU 的垂直差值：8.0 − 6.2 = 1.8 kJ）", "en": "Vertical gap R at t = 100 s (E_in − ΔU = 8.0 − 6.2 = 1.8 kJ)" } }
+      ],
+      "explanation": {
+        "zh": "由能量守恆 E_in = ΔU + E_loss，在 t = 100 s 時散失到空氣的累積總能量 E_loss = E_in(100) − ΔU(100) = 8.0 − 6.2 = 1.8 kJ，幾何上正好對應 t = 100 s 處上方藍線與下方綠線之間的垂直差距（標記 R；而 Q 代表 6.2 kJ 淨內能增幅）。",
+        "en": "Since E_in = ΔU + E_loss, at t = 100 s the cumulative heat lost E_loss equals the vertical difference E_in − ΔU = 8.0 − 6.2 = 1.8 kJ between the two curves (Badge R)."
+      }
+    },
+    {
+      "id": "phy_121_h19",
+      "type": "multi",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "【熱與功同時發生之內能結算】密閉氣缸內的氣體可同時與外界進行熱傳遞及活塞機械作功。根據能量守恆（熱力學第一定律），下列哪些情境的內能結算完全正確？",
+        "en": "[Simultaneous Heating and Work] A gas trapped in a piston-cylinder can exchange heat and mechanical work simultaneously. By conservation of energy, which internal energy balances are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "氣體吸收 400 J 熱量，同時外界壓入活塞對氣體作功 150 J ➔ 氣體內能共增加 550 J", "en": "Gas absorbs 400 J of heat while an external force does 150 J of compression work ON it ➔ U increases by 550 J" },
+        { "id": "B", "zh": "氣體吸收 300 J 熱量，同時向外推開活塞對外界作功 300 J ➔ 氣體總內能保持不變（ΔU = 0）", "en": "Gas absorbs 300 J of heat while doing 300 J of expansion work ON surroundings ➔ U stays unchanged (ΔU = 0)" },
+        { "id": "C", "zh": "氣體向冷環境放出 200 J 熱量，同時外界猛力壓縮對氣體作功 500 J ➔ 氣體內能仍淨增加 300 J", "en": "Gas loses 200 J of heat to cold surroundings while 500 J of compression work is done ON it ➔ U still increases by 300 J" },
+        { "id": "D", "zh": "只要氣體正在向外界放出熱量，不論外界對活塞作多少功，氣體的內能都必定減少", "en": "Whenever a gas loses heat to its surroundings, its internal energy MUST decrease regardless of work done on it" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "對氣體做能量收支記帳（輸入為正、輸出為負）：A 為 +400 + 150 = +550 J；B 為 +300 − 300 = 0 J；C 為 −200 + 500 = +300 J（證明即使正在向外放熱，只要外界壓縮作功大於散熱量，內能與溫度依然會上升，故 D 錯誤！）。",
+        "en": "Accounting energy inflows (+) and outflows (−): A gives +400 + 150 = +550 J; B gives +300 − 300 = 0 J; C gives −200 + 500 = +300 J (proving U can rise even while losing heat if compression work exceeds heat loss, making D false!)."
+      }
+    },
+    {
+      "id": "phy_121_h20",
+      "type": "drag",
+      "difficulty": "HARD",
+      "stem": {
+        "zh": "【圖上配對】三個絕熱容器起初均裝有「1.0 kg 處於 0 °C 的純冰」（設此初態總內能為基準 U₀）。已知將 1.0 kg 0 °C 純冰完全熔化成 0 °C 純水剛好需吸收 334 kJ 能量。現對三容器分別進行圖示操作，請把終態描述拖拉至對應框內：",
+        "en": "[Diagram Matching] Three insulated vessels each initially hold '1.0 kg of pure ice at 0 °C' (with initial internal energy U₀; complete melting at 0 °C requires 334 kJ). After the operations shown, drag the correct final state description onto each box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><rect x='18' y='20' width='122' height='114' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='79' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>① 輸入電熱 +167 kJ</text><text x='79' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>初態：1 kg 0°C 冰 (U₀)</text><text x='79' y='92' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>剛好為熔化所需一半</text><rect x='159' y='20' width='122' height='114' rx='10' fill='#ede9fe' stroke='#7c3aed' stroke-width='2'/><text x='220' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#5b21b6'>② 機械摩擦作功 +334 kJ</text><text x='220' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>初態：1 kg 0°C 冰 (U₀)</text><text x='220' y='92' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#6d28d9'>全程無高溫熱源加熱</text><rect x='300' y='20' width='122' height='114' rx='10' fill='#fee2e2' stroke='#dc2626' stroke-width='2'/><text x='361' y='42' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>③ 輸入電熱 +500 kJ</text><text x='361' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>初態：1 kg 0°C 冰 (U₀)</text><text x='361' y='92' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>超過完全熔化所需能量</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='79' y1='134' x2='79' y2='160'/><line x1='220' y1='134' x2='220' y2='160'/><line x1='361' y1='134' x2='361' y2='160'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "0 °C 冰水各半混合物，內能 = U₀ + 167 kJ", "en": "0 °C half-ice half-water mixture; U = U₀ + 167 kJ" },
+        { "id": "d2", "zh": "完全熔化為 0 °C 純水，內能 = U₀ + 334 kJ", "en": "1 kg pure liquid water at 0 °C; U = U₀ + 334 kJ" },
+        { "id": "d3", "zh": "高於 0 °C 的溫水，動能與勢能均增，內能 = U₀ + 500 kJ", "en": "Warm water > 0 °C (both KE & PE higher); U = U₀ + 500 kJ" },
+        { "id": "d4", "zh": "① 與 ② 同為 0 °C，故兩者終態總內能仍等於 U₀", "en": "① & ② stay at 0 °C, so final internal energy stays U₀" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 18, "y": 82, "zh": "① 終態與內能", "en": "① Final state & U", "acceptId": "d1" },
+        { "id": "z2", "x": 50, "y": 82, "zh": "② 終態與內能", "en": "② Final state & U", "acceptId": "d2" },
+        { "id": "z3", "x": 82, "y": 82, "zh": "③ 終態與內能", "en": "③ Final state & U", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "① 吸收 167 kJ 剛好熔化一半冰成 0 °C 冰水混合物（U = U₀ + 167 kJ）；② 單靠 334 kJ 機械作功與吸熱等效，剛好全數熔化成 0 °C 液態水（U = U₀ + 334 kJ）；③ 前 334 kJ 增加分子勢能熔冰，餘下 166 kJ 增加分子動能令水升溫至約 40 °C（U = U₀ + 500 kJ）。",
+        "en": "① +167 kJ melts half the ice at 0 °C (U₀ + 167 kJ); ② +334 kJ of work melts all 1 kg into 0 °C water (U₀ + 334 kJ); ③ +500 kJ melts all ice (334 kJ PE) and warms the water above 0 °C (166 kJ KE)."
+      }
+    },
+    {
+      "id": "phy_121_x16",
+      "type": "short",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【變散熱率圖形積分結算】未絕熱容器內的液體由恆定功率 P_in = 120 W 的電熱器連續加熱 200 s（圖中上方紅線）。與此同時，液體向環境散失熱量的功率 P_loss 隨時間 t 變化如圖中下方藍線所示：首 120 s 由 0 W 線性升至 30 W（液體升溫至沸點），隨後 120 s 至 200 s 維持恆溫沸騰，散熱功率保持 30 W 不變（假設蒸氣經回流管凝結無質量流失）。求在這 200 s 內容器與液體獲得的「淨內能增幅 ΔU」（以千焦耳 kJ 作答）。",
+        "en": "[Variable Heat-Loss Integration] A liquid in an uninsulated reflux vessel is heated for 200 s by a constant P_in = 120 W heater (top red line). Meanwhile, its heat-loss power P_loss to the room follows the lower blue graph: rising linearly from 0 W to 30 W over 0–120 s, then staying at 30 W from 120 s to 200 s. Find the NET internal energy gain ΔU over the 200 s in kilojoules (kJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 415 205' xmlns='http://www.w3.org/2000/svg'><rect width='415' height='205' rx='14' fill='#f8fafc'/><polygon points='70,48 350,48 350,138 238,138 70,168' fill='#dcfce7'/><polygon points='70,168 238,138 350,138 350,168' fill='#fee2e2'/><polyline points='70,22 70,168 380,168' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='70' y1='48' x2='350' y2='48' stroke='#dc2626' stroke-width='3'/><polyline points='70,168 238,138 350,138' fill='none' stroke='#0284c7' stroke-width='3'/><line x1='238' y1='48' x2='238' y2='168' stroke='#64748b' stroke-dasharray='4 3'/><line x1='350' y1='48' x2='350' y2='168' stroke='#64748b' stroke-dasharray='4 3'/><g font-size='11' font-weight='bold' fill='#334155'><text x='24' y='32'>P / W</text><text x='60' y='52' text-anchor='end' fill='#dc2626'>120</text><text x='60' y='142' text-anchor='end' fill='#0284c7'>30</text><text x='60' y='171' text-anchor='end'>0</text><text x='70' y='186' text-anchor='middle'>0</text><text x='238' y='186' text-anchor='middle'>120</text><text x='350' y='186' text-anchor='middle'>200 t/s</text><text x='215' y='96' fill='#166534' font-size='12'>綠區面積 = 淨增內能 ΔU</text><text x='294' y='158' fill='#991b1b' font-size='10'>紅區 = 總散熱</text></g></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 19.8,
+      "tolerance": 0.1,
+      "unitOptions": ["kJ", "J", "MJ", "W"],
+      "correctUnit": "kJ",
+      "explanation": {
+        "zh": "總輸入電能 E_in = 120 W × 200 s = 24 000 J = 24.0 kJ。總散失能量 E_loss 等於藍線下的梯形面積：首 120 s 三角形 = ½ × 120 × 30 = 1800 J（1.8 kJ）；後 80 s 長方形 = 80 × 30 = 2400 J（2.4 kJ），即 E_loss = 1.8 + 2.4 = 4.2 kJ。因此淨增內能 ΔU = 24.0 − 4.2 = 19.8 kJ。",
+        "en": "Total input E_in = 120 × 200 = 24.0 kJ. Total heat loss E_loss = area under P_loss curve = (½ × 120 × 30) + (80 × 30) = 1800 + 2400 = 4200 J = 4.2 kJ. Thus net ΔU = 24.0 − 4.2 = 19.8 kJ."
+      }
+    },
+    {
+      "id": "phy_121_x17",
+      "type": "mc",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【真實氣體自由膨脹微觀推論】考慮一種「分子之間存在顯著相互吸引力」的高密度真實氣體，被封在堅硬且完全絕熱容器的左半室，右半室則抽成完全真空（如圖）。當中間薄隔膜突然破裂，氣體自由膨脹充滿整個容器並重新達致平衡時，氣體的「總內能」、「分子間勢能」及「溫度」分別如何變化？",
+        "en": "[Real-Gas Free Expansion] A dense REAL gas whose molecules exert significant mutual ATTRACTIVE forces is confined to the left half of a rigid, thermally insulated vessel while the right half is a vacuum. When the thin partition ruptures and the gas expands freely to fill the entire vessel, how do its TOTAL INTERNAL ENERGY, INTERMOLECULAR PE, and TEMPERATURE change?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='65' y='22' width='290' height='90' rx='10' fill='#ffffff' stroke='#334155' stroke-width='4.5'/><rect x='70' y='27' width='138' height='80' fill='#ede9fe'/><line x1='210' y1='22' x2='210' y2='112' stroke='#dc2626' stroke-width='2.5' stroke-dasharray='5 3'/><g fill='#6d28d9'><circle cx='105' cy='55' r='5.5'/><circle cx='135' cy='52' r='5.5'/><circle cx='120' cy='80' r='5.5'/><circle cx='165' cy='72' r='5.5'/></g><path d='M 111 55 L 129 52 M 120 74 L 132 57 M 126 80 L 159 73' stroke='#7c3aed' stroke-width='1.5' stroke-dasharray='2 2'/><text x='138' y='101' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#5b21b6'>高密度真實氣體 (有分子引力)</text><text x='282' y='72' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>完全真空 Vacuum</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "總內能不變；分子間距拉遠使分子間勢能增加，故分子平均動能減少、溫度微降", "en": "Total U stays unchanged; wider molecular spacing increases intermolecular PE, so average molecular KE and temperature DROP slightly" },
+        { "id": "B", "zh": "總內能、分子間勢能與溫度三者均保持完全不變，與理想氣體毫無分別", "en": "Total U, intermolecular PE, and temperature all remain unchanged just like an ideal gas" },
+        { "id": "C", "zh": "氣體對真空作了正功導致總內能減少，但溫度保持不變", "en": "Gas does positive work on the vacuum so total U decreases at constant temperature" },
+        { "id": "D", "zh": "總內能不變；分子間勢能減少並轉化為動能，令氣體溫度上升", "en": "Total U stays unchanged; intermolecular PE decreases and raises gas temperature" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "容器完全絕熱（Q = 0）且堅硬向真空膨脹無外力阻擋（對外作功 W = 0），故總內能 U = KE + PE 嚴格守恆（ΔU = 0）！然而真實氣體膨脹時分子平均距離拉大，須克服分子間引力作內功，使「分子間勢能 PE 增加（ΔPE > 0）」，因此分子無規則運動動能必然相應減少（ΔKE = −ΔPE < 0），氣體溫度微降！",
+        "en": "Insulated (Q = 0) + expanding into vacuum inside a rigid vessel (W = 0) guarantees ΔU = ΔKE + ΔPE = 0! Unlike an ideal gas, pulling mutually attracting real-gas molecules further apart increases intermolecular PE (ΔPE > 0), forcing average molecular KE and temperature to drop slightly (ΔKE < 0)!"
+      }
+    },
+    {
+      "id": "phy_121_x18",
+      "type": "hotspot",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【實驗數據異常審計】在室溫恆為 25 °C 的實驗室內，學生每次均把「完全相同質量（0.30 kg）的清水由 25 °C 加熱至 55 °C」（即水每次獲得的真實淨內能增幅 ΔU 相同，且相同溫區的平均環境散熱率亦相同），分別改用四種不同電熱器功率進行實驗，數據記錄如下表。當中有一組實驗數據明顯違背能量守恆與散熱物理規律（抄錯或操作失誤），請直接點擊該異常數據列：",
+        "en": "[Experimental Data Audit] In a steady 25 °C room, a student repeatedly heats identical 0.30 kg water samples from 25 °C to 55 °C using four different heater powers and records the Joulemeter readings below. One trial clearly violates energy conservation and heat-loss physics (a blundered record). Click directly on that anomalous row:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 225' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='225' rx='14' fill='#f8fafc'/><rect x='20' y='18' width='380' height='36' rx='6' fill='#1e293b'/><g font-size='11.5' font-weight='bold' fill='#ffffff' text-anchor='middle'><text x='65' y='41'>實驗組別</text><text x='155' y='41'>電熱器功率 P</text><text x='245' y='41'>所需時間 t</text><text x='342' y='41'>焦耳錶總讀數 E</text></g><rect x='20' y='58' width='380' height='34' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.8'/><g font-size='12' font-weight='bold' fill='#334155' text-anchor='middle'><text x='65' y='80'>組別 P</text><text x='155' y='80'>105 W</text><text x='245' y='80'>100 s</text><text x='342' y='80' fill='#0284c7'>10 500 J</text></g><rect x='20' y='96' width='380' height='34' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.8'/><g font-size='12' font-weight='bold' fill='#334155' text-anchor='middle'><text x='65' y='118'>組別 Q</text><text x='155' y='118'>60 W</text><text x='245' y='118'>200 s</text><text x='342' y='118' fill='#0284c7'>12 000 J</text></g><rect x='20' y='134' width='380' height='34' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.8'/><g font-size='12' font-weight='bold' fill='#334155' text-anchor='middle'><text x='65' y='156'>組別 R</text><text x='155' y='156'>45 W</text><text x='245' y='156'>300 s</text><text x='342' y='156' fill='#0284c7'>8 200 J</text></g><rect x='20' y='172' width='380' height='34' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.8'/><g font-size='12' font-weight='bold' fill='#334155' text-anchor='middle'><text x='65' y='194'>組別 S</text><text x='155' y='194'>165 W</text><text x='245' y='194'>60 s</text><text x='342' y='194' fill='#0284c7'>9 900 J</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 4.8, "y": 59.6, "w": 90.5, "h": 15.1, "label": { "zh": "組別 R（加熱時間最長散熱最多，且 45 W × 300 s 應為 13 500 J 而非 8 200 J）", "en": "Row R (longest time loses the most heat, and 45 W × 300 s = 13 500 J, so 8 200 J is impossible)" } }
+      ],
+      "explanation": {
+        "zh": "由 P、Q、S 三組可完美驗算水淨增內能 ΔU = 9000 J、平均散熱率 p_loss = 15 W（滿足 E = 9000 + 15 t：10 500 J、12 000 J、9 900 J）！而「組別 R」同時出現雙重矛盾：① 加熱長達 300 s 累積散熱最多，總耗能絕不可能少於 9000 J；② 45 W × 300 s 應為 13 500 J 而非 8 200 J，故組別 R 明顯記錄錯誤！",
+        "en": "Runs P, Q, and S consistently obey E = ΔU + p_loss t = 9000 + 15 t (giving 10 500 J, 12 000 J, and 9900 J). Row R is doubly impossible: (1) taking 300 s incurs the largest heat loss so E cannot be below 9900 J, and (2) 45 W × 300 s should be 13 500 J, not 8200 J!"
+      }
+    },
+    {
+      "id": "phy_121_x19",
+      "type": "short",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【熱力學閉合循環能量結算】密閉氣缸內的氣體經歷一個完整的三步閉合循環（狀態 A ➔ 狀態 B ➔ 狀態 C ➔ 回到完全相同的初始狀態 A，即整個循環結束時氣體的淨內能變化 ΔU_總 = 0）：\n• A ➔ B：氣體從高溫熱源吸收 900 J 熱量，同時膨脹對外界作功 350 J；\n• B ➔ C：氣缸絕熱（無熱交換），氣體繼續膨脹對外界作功 150 J；\n• C ➔ A：外界壓縮活塞對氣體作功 220 J，同時氣體向冷卻水浴放出熱量 Q_放，使氣體準確回到初始狀態 A。\n求在 C ➔ A 過程中，氣體必須向冷卻水浴放出的熱量 Q_放。",
+        "en": "[Closed Thermodynamic Cycle] A trapped gas undergoes a complete 3-step closed cycle (State A → B → C → back to identical initial State A, so net ΔU_cycle = 0):\n• A → B: Gas absorbs 900 J of heat while doing 350 J of expansion work ON surroundings;\n• B → C: Insulated (0 J heat exchange) while gas expands further doing 150 J of work ON surroundings;\n• C → A: External force does 220 J of compression work ON the gas while heat Q_out is rejected to a cold bath to restore State A.\nFind the heat energy Q_out (in J) rejected during C → A."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><circle cx='85' cy='70' r='22' fill='#dbeafe' stroke='#0284c7' stroke-width='2.5'/><text x='85' y='75' font-size='14' font-weight='bold' text-anchor='middle' fill='#0369a1'>A</text><circle cx='210' cy='28' r='20' fill='#fee2e2' stroke='#dc2626' stroke-width='2.5'/><text x='210' y='33' font-size='14' font-weight='bold' text-anchor='middle' fill='#991b1b'>B</text><circle cx='335' cy='70' r='22' fill='#ede9fe' stroke='#7c3aed' stroke-width='2.5'/><text x='335' y='75' font-size='14' font-weight='bold' text-anchor='middle' fill='#5b21b6'>C</text><path d='M 106 58 L 188 32' stroke='#dc2626' stroke-width='2.5'/><path d='M 232 32 L 314 58' stroke='#7c3aed' stroke-width='2.5'/><path d='M 312 78 Q 210 112 108 78' fill='none' stroke='#0284c7' stroke-width='2.5'/><text x='132' y='32' font-size='10' font-weight='bold' text-anchor='middle' fill='#dc2626'>+900J熱, 對外功350J</text><text x='288' y='32' font-size='10' font-weight='bold' text-anchor='middle' fill='#6d28d9'>絕熱, 對外功150J</text><text x='210' y='122' font-size='11' font-weight='bold' text-anchor='middle' fill='#0369a1'>外界對氣體作功 +220 J ， 放熱 Q_放 = ? J</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 620,
+      "tolerance": 1,
+      "unitOptions": ["J", "kJ", "W", "%"],
+      "correctUnit": "J",
+      "explanation": {
+        "zh": "方法一（分段追蹤內能）：ΔU_AB = +900 − 350 = +550 J；ΔU_BC = 0 − 150 = −150 J，故到達 C 時內能比初態 A 多了 +400 J。在 C ➔ A 回到 A 時內能須減少 400 J（ΔU_CA = −400 J），又因外界對氣體輸入 +220 J 壓縮功，故須放出熱量 Q_放 = 400 + 220 = 620 J！（方法二：全循環淨輸入熱 = 淨對外作功 ➔ 900 − Q_放 = 350 + 150 − 220 = 280 ➔ Q_放 = 620 J。）",
+        "en": "Step-by-step: ΔU_AB = +900 − 350 = +550 J; ΔU_BC = −150 J, so U_C − U_A = +400 J. Returning C → A requires ΔU_CA = −400 J; since +220 J of work is done ON the gas, it must reject Q_out = 400 + 220 = 620 J!"
+      }
+    },
+    {
+      "id": "phy_121_x20",
+      "type": "drag",
+      "difficulty": "HELL",
+      "stem": {
+        "zh": "【壓軸概念總結配對】請將左方四個高階熱學問題配對至最嚴謹的微觀與能量守恆原理解釋：",
+        "en": "[Capstone Synthesis] Match each advanced thermal physics question on the left to its rigorous microscopic and energy-conservation explanation:"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "內能是「狀態量」，回到相同溫度、物態與體積時內能必復原", "en": "Internal energy is a state function, returning to its exact initial value" },
+        { "id": "d2", "zh": "熱與功只是「轉移過程中的能量」，進入物體後均化為無差別的內能", "en": "Heat and work are energy in transit only; once inside, both become indistinguishable U" },
+        { "id": "d3", "zh": "稀薄氣體分子相距極遠，分子間作用力與分子間勢能趨近於零", "en": "Gas molecules are so far apart that intermolecular forces and PE are negligible" },
+        { "id": "d4", "zh": "汽化時須輸入龐大能量克服液體分子引力拉遠距離，全儲為分子間勢能", "en": "Vaporization requires large energy input against attraction, stored as intermolecular PE" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "為何任何物質經歷一圈閉合循環回到原狀態後，淨內能變化 ΔU 恆為零？", "en": "Why is net ΔU always zero around any closed cycle returning to the initial state?", "acceptId": "d1" },
+        { "id": "z2", "zh": "為何物理上絕不可說物體「儲存了多少熱量」或「含有多少機械功」？", "en": "Why can we never say a body 'contains heat' or 'stores mechanical work'?", "acceptId": "d2" },
+        { "id": "z3", "zh": "為何理想氣體的內能只取決於絕對溫度，而與體積大小無關？", "en": "Why does an ideal gas's internal energy depend only on Kelvin temperature and not volume?", "acceptId": "d3" },
+        { "id": "z4", "zh": "為何同為 100 °C 時，1 kg 水蒸氣比 1 kg 液態水多出逾 2200 kJ 內能？", "en": "Why does 1 kg of 100 °C steam have >2200 kJ more internal energy than 1 kg of 100 °C water?", "acceptId": "d4" }
+      ],
+      "explanation": {
+        "zh": "這四點貫穿整個 1.2.1 課題精髓：內能是狀態量（循環 ΔU = 0）；熱與功是過程量（不可說物體含有熱）；理想氣體忽略分子間勢能故 U 只看溫度；而氣液相變則體現龐大的分子間勢能躍升！",
+        "en": "Core synthesis of 1.2.1: U is a state function (zero net change over a cycle); heat and work are process quantities in transit; ideal gases have zero intermolecular PE; liquid-to-gas phase change stores huge intermolecular PE."
+      }
+    }
+  ]
+}
