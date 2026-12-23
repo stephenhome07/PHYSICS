@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "2.0",
+  "subject": "PHY",
+  "topicId": "1.2.2",
+  "topicName": {
+    "zh": "熱傳遞方式",
+    "en": "Heat Transfer Processes"
+  },
+  "updatedAt": "2026-12-19",
+  "questions": [
+    {
+      "id": "phy_122_e01",
+      "type": "mc",
+      "difficulty": "EASY",
+      "concept": "modes_vacuum",
+      "stem": {
+        "zh": "太陽與地球之間隔著廣闊的「太空真空（Vacuum）」，但太陽的能量仍能每天傳遞到地球（如圖）。太陽能量是透過哪一種熱傳遞方式穿越太空的？原因為何？",
+        "en": "Outer space between the Sun and the Earth is a vast vacuum, yet solar energy reaches the Earth continuously. By which heat transfer process does energy travel across space, and why?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#0f172a'/><circle cx='68' cy='68' r='30' fill='#facc15' stroke='#f97316' stroke-width='4'/><g stroke='#fde047' stroke-width='2.2' fill='none'><path d='M 112 54 Q 128 44 144 54 T 176 54 T 208 54 T 240 54 T 272 54'/><path d='M 112 82 Q 128 72 144 82 T 176 82 T 208 82 T 240 82 T 272 82'/></g><polygon points='272,49 283,54 272,59' fill='#fde047'/><polygon points='272,77 283,82 272,87' fill='#fde047'/><circle cx='345' cy='68' r='24' fill='#0284c7' stroke='#38bdf8' stroke-width='2.5'/><path d='M 334 56 Q 348 58 352 70 Q 342 82 332 76 Z' fill='#22c55e'/><text x='195' y='30' font-size='12' font-weight='bold' text-anchor='middle' fill='#cbd5e1'>太空真空 Vacuum (無物質介質)</text><text x='68' y='118' font-size='11' font-weight='bold' text-anchor='middle' fill='#fde047'>太陽 Sun</text><text x='345' y='118' font-size='11' font-weight='bold' text-anchor='middle' fill='#7dd3fc'>地球 Earth</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "輻射（Radiation）：只有電磁波輻射無需物質介質，可在真空中傳播", "en": "Radiation: only electromagnetic radiation requires no medium and can travel through a vacuum" },
+        { "id": "B", "zh": "傳導（Conduction）：透過太空中隱形的固體粒子碰撞傳熱", "en": "Conduction: via collisions between invisible solid particles in outer space" },
+        { "id": "C", "zh": "對流（Convection）：太陽表面的熱空氣直接吹到地球大氣層", "en": "Convection: hot air currents from the Sun blow directly across space to Earth" },
+        { "id": "D", "zh": "傳導與對流同時進行，因為溫度極高時不需要介質", "en": "Both conduction and convection, which need no medium at extreme temperatures" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "傳導和對流都必須依賴物質粒子（固體、液體或氣體介質）傳遞能量，無法穿過真空；唯有「輻射（主要包括紅外輻射與可見光等電磁波）」無需任何介質，能以光速穿越太空真空。",
+        "en": "Both conduction and convection require a material medium and cannot occur in a vacuum. Only radiation (electromagnetic waves including infrared and visible light) can travel through a vacuum."
+      }
+    },
+    {
+      "id": "phy_122_e02",
+      "type": "hotspot",
+      "difficulty": "EASY",
+      "concept": "convection_placement",
+      "stem": {
+        "zh": "為利用空氣的自然「對流（Convection）」使整個房間迅速且均勻地冷卻，分體式冷氣機應安裝在房間的哪個位置？請直接點擊圖中最合理的安裝位置標記（P、Q、R 或 S）：",
+        "en": "To cool an entire room effectively by natural air CONVECTION, where should an air-conditioner unit be installed? Click directly on the best position badge (P, Q, R or S) in the room diagram:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 410 220' xmlns='http://www.w3.org/2000/svg'><rect width='410' height='220' rx='14' fill='#f8fafc'/><rect x='45' y='24' width='320' height='172' rx='6' fill='#ffffff' stroke='#475569' stroke-width='3.5'/><path d='M 125 62 Q 155 145 255 152 Q 325 148 318 75 Q 295 45 145 50' fill='none' stroke='#bae6fd' stroke-width='2.5' stroke-dasharray='5 4'/><rect x='255' y='146' width='75' height='8' fill='#92400e'/><line x1='265' y1='154' x2='265' y2='194' stroke='#92400e' stroke-width='4'/><line x1='320' y1='154' x2='320' y2='194' stroke='#92400e' stroke-width='4'/><circle cx='95' cy='56' r='15' fill='#0284c7'/><text x='95' y='61' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><circle cx='95' cy='172' r='15' fill='#64748b'/><text x='95' y='177' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><circle cx='200' cy='172' r='15' fill='#64748b'/><text x='200' y='177' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><circle cx='292' cy='176' r='15' fill='#64748b'/><text x='292' y='181' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>S</text><text x='145' y='44' font-size='11' font-weight='bold' fill='#0369a1'>近天花板高處 High wall</text><text x='145' y='212' font-size='11' font-weight='bold' fill='#475569'>地面 Floor</text></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 23.2, "y": 25.5, "r": 9.0, "label": { "zh": "高處位置 P（冷空氣密度較大自動下沉，推動暖空氣上升形成全房對流）", "en": "High wall position P (cool denser air sinks while warm air rises, setting up room-wide convection)" } }
+      ],
+      "explanation": {
+        "zh": "冷氣機吹出的冷空氣受冷收縮、密度較大而自然「向下沉」，同時把房間下方較暖、密度較小的空氣推「向上升」回冷氣機吸風口，在位置 P（高處）才能形成覆蓋全房的自然對流環流（相反電暖爐則應放在地面低處 Q/R）。",
+        "en": "Cooled air is denser and sinks downwards, displacing warmer, less-dense air upwards. Mounting the air-conditioner high up (P) drives a natural convection current throughout the whole room."
+      }
+    },
+    {
+      "id": "phy_122_e03",
+      "type": "multi",
+      "difficulty": "EASY",
+      "concept": "conduction_microscopic",
+      "stem": {
+        "zh": "下圖比較銅棒（金屬良導體）與玻璃棒（非金屬絕緣體）左端受熱時的微觀粒子行為。從微觀粒子運動角度闡釋「熱傳導（Conduction）」，下列哪些敘述正確？",
+        "en": "The diagram compares microscopic particle behavior in a copper rod (metal conductor) and a glass rod (non-metal insulator) heated at the left end. Which microscopic explanations of CONDUCTION are CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 150' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='150' rx='12' fill='#f8fafc'/><rect x='45' y='24' width='330' height='42' rx='8' fill='#fed7aa' stroke='#ea580c' stroke-width='2'/><g fill='#c2410c'><circle cx='75' cy='45' r='8'/><circle cx='125' cy='45' r='8'/><circle cx='175' cy='45' r='8'/><circle cx='225' cy='45' r='8'/><circle cx='275' cy='45' r='8'/><circle cx='325' cy='45' r='8'/></g><g fill='#0284c7'><circle cx='98' cy='34' r='3.5'/><circle cx='152' cy='55' r='3.5'/><circle cx='205' cy='35' r='3.5'/><circle cx='255' cy='54' r='3.5'/></g><path d='M 103 34 L 138 34 M 210 35 L 245 35' stroke='#0284c7' stroke-width='2'/><text x='210' y='18' font-size='11' font-weight='bold' text-anchor='middle' fill='#9a3412'>銅棒 Copper：晶格離子振動 ＋ 大量高速自由電子 (藍點)</text><rect x='45' y='92' width='330' height='42' rx='8' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><g fill='#0369a1'><circle cx='75' cy='113' r='8'/><circle cx='125' cy='113' r='8'/><circle cx='175' cy='113' r='8'/><circle cx='225' cy='113' r='8'/><circle cx='275' cy='113' r='8'/><circle cx='325' cy='113' r='8'/></g><text x='210' y='86' font-size='11' font-weight='bold' text-anchor='middle' fill='#075985'>玻璃棒 Glass：僅靠相鄰原子碰撞傳遞振動（無自由電子）</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "在所有固體中，受熱端的粒子振動更劇烈，透過碰撞相鄰粒子把動能逐層傳向冷端", "en": "In all solids, hotter-end particles vibrate more vigorously and pass kinetic energy to neighbouring particles via collisions" },
+        { "id": "B", "zh": "銅等金屬擁有大量可自由穿梭的「自由電子」，受熱後迅速擴散撞擊遠處粒子，令導熱極快", "en": "Metals like copper contain many mobile 'free electrons' that diffuse rapidly toward the cold end and collide with distant ions" },
+        { "id": "C", "zh": "玻璃、木材與塑膠缺乏自由電子，只能單靠緩慢的晶格振動傳熱，故屬於不良導體", "en": "Glass, wood, and plastics lack free electrons and rely solely on slow lattice vibrations, making them poor conductors" },
+        { "id": "D", "zh": "銅棒傳導熱量時，左端的銅原子會脫離晶格，整批流動到右端", "en": "During conduction in copper, copper atoms themselves leave the lattice and flow to the right end" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "固體傳導時，原子／離子只在固定平衡位置附近振動並碰撞鄰近粒子，絕不會整批流走（整批流動是流體的對流，故 D 錯）；金屬因額外有高速移動的「自由電子」傳遞能量，導熱遠比非金屬快（A、B、C 正確）。",
+        "en": "In conduction, atoms/ions vibrate about fixed lattice positions without bulk movement (D false). Metals conduct much faster than non-metals because mobile free electrons rapidly carry kinetic energy to the cooler end (A, B, C true)."
+      }
+    },
+    {
+      "id": "phy_122_e04",
+      "type": "short",
+      "difficulty": "EASY",
+      "concept": "infrared_radiation",
+      "stem": {
+        "zh": "將手掌放在滾燙熱水壺的「側面」數厘米外（不接觸壺身，亦不在正上方以免受上升熱氣影響，如圖），仍會即時感受到熱力。這是因為熱體表面持續向外發射電磁波譜中的哪一種不可見熱輻射？（請輸入中文或英文專有名詞）",
+        "en": "Holding your palm a few centimetres to the SIDE of a hot kettle (without touching it or placing your hand above rising air) lets you feel warmth immediately. Which invisible type of electromagnetic wave is emitted by hot objects in thermal radiation?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 130' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='130' rx='12' fill='#f8fafc'/><rect x='65' y='34' width='86' height='74' rx='12' fill='#cbd5e1' stroke='#475569' stroke-width='2.5'/><text x='108' y='68' font-size='12' font-weight='bold' text-anchor='middle' fill='#1e293b'>熱水壺</text><text x='108' y='88' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>85 °C</text><g stroke='#ef4444' stroke-width='2.4' fill='none'><path d='M 165 56 Q 182 46 199 56 T 233 56 T 267 56'/><path d='M 165 82 Q 182 72 199 82 T 233 82 T 267 82'/></g><polygon points='267,51 278,56 267,61' fill='#ef4444'/><polygon points='267,77 278,82 267,87' fill='#ef4444'/><rect x='295' y='42' width='78' height='54' rx='10' fill='#fca5a5' stroke='#dc2626' stroke-width='2'/><text x='334' y='74' font-size='12.5' font-weight='bold' text-anchor='middle' fill='#991b1b'>側面手掌</text><text x='218' y='34' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>哪種電磁輻射？</text></svg>"
+      },
+      "inputMode": "text",
+      "acceptedAnswers": ["紅外輻射", "紅外線", "紅外線輻射", "infrared", "infrared radiation", "infra-red", "infra-red radiation", "ir"],
+      "explanation": {
+        "zh": "所有熱體都會發出熱輻射，在日常溫度（未達熾熱發光前）主要發射不可見的「紅外輻射／紅外線（Infrared radiation）」。由於熱空氣只向上升，側面手掌感受到的正是紅外輻射。",
+        "en": "Warm and hot objects emit thermal radiation predominantly in the form of invisible 'infrared radiation' (IR), which travels sideways directly to the hand."
+      }
+    },
+    {
+      "id": "phy_122_e05",
+      "type": "drag",
+      "difficulty": "EASY",
+      "concept": "three_modes_pot",
+      "stem": {
+        "zh": "【圖上配對】下圖展示在電陶爐上用金屬鍋煮水時，三個不同位置（①、②、③）的主要熱傳遞方式。請將正確方式拖拉至圖中對應框內：",
+        "en": "[Diagram Matching] The diagram shows a metal pot of water being heated on a glowing stove at three locations (①, ② and ③). Drag the primary mode of heat transfer onto each matching box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><rect x='145' y='74' width='125' height='84' rx='8' fill='#bae6fd' stroke='#475569' stroke-width='3.5'/><rect x='62' y='82' width='83' height='12' rx='4' fill='#64748b'/><path d='M 182 142 L 182 96 Q 165 96 165 138' fill='none' stroke='#0284c7' stroke-width='2.2'/><path d='M 232 142 L 232 96 Q 249 96 249 138' fill='none' stroke='#0284c7' stroke-width='2.2'/><rect x='138' y='160' width='139' height='14' rx='4' fill='#dc2626'/><g stroke='#ef4444' stroke-width='2' fill='none'><path d='M 285 162 Q 298 156 311 162 T 337 162'/></g><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='98' y1='82' x2='98' y2='52'/><line x1='232' y1='96' x2='335' y2='52'/><line x1='315' y1='164' x2='342' y2='168'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "傳導 Conduction（沿固體金屬柄傳熱）", "en": "Conduction (along solid metal handle)" },
+        { "id": "d2", "zh": "對流 Convection（熱水上升、冷水下沉循環）", "en": "Convection (warm water rises, cool water sinks)" },
+        { "id": "d3", "zh": "輻射 Radiation（爐側向外發出紅外線）", "en": "Radiation (infrared waves emitted sideways)" },
+        { "id": "d4", "zh": "核聚變 Nuclear fusion", "en": "Nuclear fusion" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 23, "y": 21, "zh": "① 金屬鍋柄變燙", "en": "① Hot metal handle", "acceptId": "d1" },
+        { "id": "z2", "x": 76, "y": 21, "zh": "② 鍋內水流循環", "en": "② Circulating water", "acceptId": "d2" },
+        { "id": "z3", "x": 77, "y": 80, "zh": "③ 爐側隔空感熱", "en": "③ Sideways warmth", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "① 熱量經固體金屬鍋柄傳至手部屬「傳導」；② 鍋底熱水膨脹上升、上方冷水下沉形成環流屬「對流」；③ 紅熱爐盤向側面隔空發射紅外線屬「輻射」。",
+        "en": "① Heat travelling along the solid metal handle is conduction; ② circulating warm/cool water inside the pot is convection; ③ infrared waves travelling sideways from the hot stove is radiation."
+      }
+    },
+    {
+      "id": "phy_122_n01",
+      "type": "mc",
+      "difficulty": "NORMAL",
+      "concept": "water_poor_conductor",
+      "stem": {
+        "zh": "【經典試管頂部煮水實驗】如圖所示，學生用金屬絲網包裹一塊冰塊使其沉在傾斜試管底部，然後用本生燈只加熱試管「近頂部」的水。不久頂部的水已劇烈沸騰冒出蒸氣，但底部的冰塊卻仍未熔化！這實驗證明了甚麼，而金屬絲網的作用又是甚麼？",
+        "en": "[Boiling Water Over Ice Experiment] A piece of ice wrapped in metal wire gauze rests at the bottom of a tilted test tube of water while a Bunsen flame heats ONLY the top of the water. Soon the water at the top boils vigorously, yet the ice at the bottom remains unmelted! What does this prove, and why is wire gauze used?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 165' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='165' rx='12' fill='#f8fafc'/><g transform='rotate(28 205 85)'><rect x='185' y='5' width='34' height='160' rx='16' fill='#bae6fd' stroke='#334155' stroke-width='2.5'/><rect x='187' y='5' width='30' height='28' fill='#f8fafc'/><rect x='191' y='136' width='22' height='20' rx='4' fill='#ffffff' stroke='#475569' stroke-width='2' stroke-dasharray='3 2'/><circle cx='196' cy='46' r='3.5' fill='#fff'/><circle cx='208' cy='52' r='4' fill='#fff'/><circle cx='200' cy='60' r='3' fill='#fff'/></g><path d='M 232 76 Q 242 52 252 76 Z' fill='#f97316'/><rect x='238' y='76' width='8' height='46' fill='#475569'/><text x='325' y='44' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>頂部水劇烈沸騰 (100°C)</text><text x='110' y='142' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>鐵絲網包冰塊 (0°C 未熔)</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "證明水是熱的不良導體（頂部加熱抑制了向下對流，熱量極難向下傳導）；鐵絲網用來增加重量使浮冰沉在管底", "en": "Proves water is a POOR conductor of heat (top heating prevents downward convection); the wire gauze weighs the buoyant ice down at the bottom" },
+        { "id": "B", "zh": "證明水是熱的良導體，而金屬絲網像隔熱罩一樣完全阻擋了所有熱量進入冰塊", "en": "Proves water is a good conductor, while the metal wire gauze acts as a thermal insulator shielding the ice" },
+        { "id": "C", "zh": "證明對流在液體中永遠不會發生；金屬絲網用來反射本生燈的紅外線", "en": "Proves convection never occurs in liquids; the wire gauze reflects infrared rays" },
+        { "id": "D", "zh": "若改用本生燈直接加熱試管最底部，頂部水沸騰時底部的冰塊同樣不會熔化", "en": "If heated at the very bottom instead, the ice would still remain unmelted while the top boils" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "冰密度小於水會浮上水面，故須用鐵絲網壓沉管底。在頂部加熱時，100 °C 熱水密度最小一直停留在頂部（無法向下形成對流），能量只能靠「傳導」向下傳，底部冰不熔正好證明「液態水本身是熱的不良導體」（若改在底部加熱則會迅速產生對流把冰熔掉）！",
+        "en": "Ice floats unless weighted down by the metal gauze. Heating at the top keeps less-dense hot water at the top (preventing convection downwards), so heat can only reach the bottom by conduction — proving water is a very poor thermal conductor!"
+      }
+    },
+    {
+      "id": "phy_122_n02",
+      "type": "hotspot",
+      "difficulty": "NORMAL",
+      "concept": "convection_tube_direction",
+      "stem": {
+        "zh": "實驗室將方形玻璃對流管注滿清水，在底部中央放一粒紫色高錳酸鉀晶體染色，並把本生燈放在方形管的「右下角」加熱。請點擊下方四幅圖（P、Q、R 或 S）中，正確顯示管內紫色對流環流方向的一幅：",
+        "en": "A rectangular glass convection tube filled with water has a purple potassium permanganate crystal at the bottom and is heated by a Bunsen flame under the BOTTOM-RIGHT corner. Click on the card (P, Q, R or S) showing the CORRECT convection current direction:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 225' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='225' rx='14' fill='#f8fafc'/><text x='210' y='24' font-size='12' font-weight='bold' text-anchor='middle' fill='#1e293b'>本生燈加熱位置：方形管「右下角 Bottom-Right」</text><rect x='18' y='42' width='182' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='32' y='62' font-size='13' font-weight='bold' fill='#334155'>P</text><rect x='72' y='54' width='84' height='46' rx='6' fill='none' stroke='#38bdf8' stroke-width='6'/><path d='M 156 92 L 156 64 M 142 54 L 86 54 M 72 64 L 72 92 M 86 100 L 142 100' stroke='#9333ea' stroke-width='2.2'/><polygon points='152,66 156,58 160,66' fill='#9333ea'/><polygon points='88,50 80,54 88,58' fill='#9333ea'/><polygon points='68,90 72,98 76,90' fill='#9333ea'/><path d='M 150 118 Q 156 104 162 118 Z' fill='#f97316'/><rect x='220' y='42' width='182' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='234' y='62' font-size='13' font-weight='bold' fill='#334155'>Q</text><rect x='274' y='54' width='84' height='46' rx='6' fill='none' stroke='#38bdf8' stroke-width='6'/><polygon points='354,90 358,98 362,90' fill='#9333ea'/><polygon points='270,66 274,58 278,66' fill='#9333ea'/><polygon points='340,50 348,54 340,58' fill='#9333ea'/><path d='M 352 118 Q 358 104 364 118 Z' fill='#f97316'/><rect x='18' y='134' width='182' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='32' y='154' font-size='13' font-weight='bold' fill='#334155'>R</text><rect x='72' y='146' width='84' height='46' rx='6' fill='none' stroke='#38bdf8' stroke-width='6'/><polygon points='152,158 156,150 160,158' fill='#9333ea'/><polygon points='68,158 72,150 76,158' fill='#9333ea'/><path d='M 150 210 Q 156 196 162 210 Z' fill='#f97316'/><rect x='220' y='134' width='182' height='80' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='2'/><text x='234' y='154' font-size='13' font-weight='bold' fill='#334155'>S</text><rect x='274' y='146' width='84' height='46' rx='6' fill='none' stroke='#38bdf8' stroke-width='6'/><polygon points='354,182 358,190 362,182' fill='#9333ea'/><polygon points='270,182 274,190 278,182' fill='#9333ea'/><path d='M 352 210 Q 358 196 364 210 Z' fill='#f97316'/></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "rect", "x": 4.3, "y": 18.7, "w": 43.3, "h": 35.6, "label": { "zh": "圖 P（右下角受熱水膨脹沿右管上升，頂部向左流，左管冷水下沉形成逆時針環流）", "en": "Card P (heated right limb rises, flows left along top, cool left limb sinks counterclockwise)" } }
+      ],
+      "explanation": {
+        "zh": "右下角的水受熱膨脹、密度減小，必定沿「右側垂直管向上升」，到達頂部後向左流，在左側冷卻下沉，再沿底管向右補充至受熱處，形成逆時針對流環流（圖 P）。",
+        "en": "Water heated at the bottom-right expands, becomes less dense, and rises UP the right vertical tube, moving left across the top and sinking DOWN the cooler left tube in a counterclockwise loop (Card P)."
+      }
+    },
+    {
+      "id": "phy_122_n03",
+      "type": "short",
+      "difficulty": "NORMAL",
+      "concept": "conduction_rate_ratio",
+      "stem": {
+        "zh": "如圖所示，一根外包厚絕熱層的均勻銅棒跨接在 80 °C 熱水槽與 20 °C 冷水槽之間。在穩定狀態下，於 2.0 分鐘（2.0 min）內共有 3600 J 的熱量沿銅棒由熱端傳導至冷端。求銅棒的熱傳導功率（能量轉移率）P。",
+        "en": "A well-lagged uniform copper rod connects an 80 °C hot bath to a 20 °C cold bath as shown. At steady state, 3600 J of heat conducts along the rod in 2.0 minutes. Find the rate of heat conduction (power P) along the rod."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 135' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='135' rx='12' fill='#f8fafc'/><rect x='30' y='28' width='88' height='80' rx='8' fill='#fca5a5' stroke='#dc2626' stroke-width='2.5'/><text x='74' y='64' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>熱水槽</text><text x='74' y='84' font-size='14' font-weight='bold' text-anchor='middle' fill='#dc2626'>80 °C</text><rect x='118' y='50' width='184' height='36' fill='#fef3c7' stroke='#d97706' stroke-width='1.8' stroke-dasharray='4 2'/><rect x='118' y='58' width='184' height='20' fill='#ea580c'/><path d='M 155 68 L 265 68' stroke='#ffffff' stroke-width='2.5'/><polygon points='262,63 272,68 262,73' fill='#ffffff'/><rect x='302' y='28' width='88' height='80' rx='8' fill='#bae6fd' stroke='#0284c7' stroke-width='2.5'/><text x='346' y='64' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>冷水槽</text><text x='346' y='84' font-size='14' font-weight='bold' text-anchor='middle' fill='#0284c7'>20 °C</text><text x='210' y='38' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#9a3412'>2.0 min 傳導 Q = 3600 J</text><text x='210' y='108' font-size='11' font-weight='bold' text-anchor='middle' fill='#b45309'>絕熱包層 Lagging</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 30,
+      "tolerance": 0.2,
+      "unitOptions": ["W", "J", "kW", "°C s⁻¹"],
+      "correctUnit": "W",
+      "explanation": {
+        "zh": "時間換算為秒：t = 2.0 × 60 = 120 s。熱傳導功率（能量轉移率）P = Q / t = 3600 J / 120 s = 30 W（即每秒傳導 30 J）。",
+        "en": "Convert time to seconds: t = 2.0 × 60 = 120 s. Rate of heat conduction P = Q / t = 3600 J / 120 s = 30 W."
+      }
+    },
+    {
+      "id": "phy_122_n04",
+      "type": "multi",
+      "difficulty": "NORMAL",
+      "concept": "surface_radiation_absorption",
+      "stem": {
+        "zh": "兩個形狀材質完全相同的金屬罐 X（外塗無光暗黑色 Dull black）與 Y（外拋光成光亮銀白色 Shiny silver），裝入等量 20 °C 冷水並置於輻射電熱器左右兩側相等距離處（如圖）。關於表面顏色對紅外輻射的影響，下列哪些敘述正確？",
+        "en": "Two identical metal cans X (painted dull black) and Y (polished shiny silver) hold equal masses of 20 °C water at equal distances from a radiant heater, as shown. Which statements about surface properties and infrared radiation are CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='62' y='38' width='68' height='76' rx='6' fill='#1e293b' stroke='#0f172a' stroke-width='2'/><text x='96' y='74' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#f8fafc'>黑罐 X</text><text x='96' y='92' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#94a3b8'>Dull black</text><rect x='204' y='28' width='12' height='86' rx='4' fill='#dc2626'/><text x='210' y='20' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>輻射電熱器</text><path d='M 192 62 L 146 62 M 228 62 L 274 62' stroke='#ef4444' stroke-width='2' stroke-dasharray='4 2'/><rect x='290' y='38' width='68' height='76' rx='6' fill='#e2e8f0' stroke='#94a3b8' stroke-width='2.5'/><text x='324' y='74' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#1e293b'>銀罐 Y</text><text x='324' y='92' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#475569'>Shiny silver</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "無光黑色表面是良好的紅外輻射吸收體，因此黑罐 X 內的水溫上升比銀罐 Y 快", "en": "A dull black surface is a good absorber of infrared radiation, so water in X warms up faster than in Y" },
+        { "id": "B", "zh": "光亮銀白色表面是良好的紅外輻射反射體（不良吸收體），將大部分入射輻射反射走", "en": "A shiny silver surface is a good reflector (poor absorber) of infrared radiation" },
+        { "id": "C", "zh": "若改將 X 與 Y 裝滿等量 90 °C 熱水放在陰涼室內自然冷卻，黑罐 X 亦是良好的輻射發射體，降溫會比銀罐 Y 快", "en": "If both are filled with 90 °C hot water in a cool room, dull black X is also a good emitter and cools down faster than shiny Y" },
+        { "id": "D", "zh": "無光黑色表面「只吸熱不放熱」，因此盛載熱水時黑罐 X 比銀罐 Y 更能保溫", "en": "A dull black surface only absorbs heat without emitting it, so X keeps hot water warm longer than Y" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "⚠️ 必背鐵律：「良好的輻射吸收體，同時亦是良好的輻射發射體！」無光黑色表面吸收輻射最快（A 對），盛熱水時向外發射紅外輻射亦最快（C 對、D 錯）；光亮銀色表面則既是不良吸收體亦是不良發射體（最宜保溫，B 對）。",
+        "en": "Golden rule: Good absorbers of radiation are ALSO good emitters! Dull black absorbs fastest when heated (A true) and emits fastest when cooling (C true, D false); shiny silver is a poor absorber and poor emitter (B true)."
+      }
+    },
+    {
+      "id": "phy_122_n05",
+      "type": "drag",
+      "difficulty": "NORMAL",
+      "concept": "vacuum_flask",
+      "stem": {
+        "zh": "【圖上配對】真空保溫瓶（Vacuum flask）能長時間存放熱水或冰水，其各部件均針對阻截特定的熱傳遞方式而設計。請將正確的隔熱原理拖拉至圖中對應部件框內：",
+        "en": "[Diagram Matching] A vacuum flask keeps hot drinks hot (or cold drinks cold) by tackling all modes of heat transfer. Drag the correct physical function onto each structural component:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 225' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='225' rx='14' fill='#f8fafc'/><rect x='70' y='20' width='46' height='24' rx='4' fill='#d97706' stroke='#92400e' stroke-width='2'/><path d='M 64 44 L 64 192 Q 64 205 78 205 L 108 205 Q 122 205 122 192 L 122 44' fill='#e2e8f0' stroke='#475569' stroke-width='3'/><path d='M 74 48 L 74 184 Q 74 194 84 194 L 102 194 Q 112 194 112 184 L 112 48' fill='#fca5a5' stroke='#94a3b8' stroke-width='3.5'/><text x='93' y='125' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#991b1b'>熱水</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='116' y1='32' x2='205' y2='42'/><line x1='120' y1='112' x2='205' y2='112'/><line x1='112' y1='168' x2='205' y2='184'/></g><text x='42' y='115' font-size='10' font-weight='bold' text-anchor='middle' fill='#475569'>真空夾層</text><text x='42' y='172' font-size='10' font-weight='bold' text-anchor='middle' fill='#0284c7'>鍍銀鏡面</text></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "減少瓶口空氣對流、傳導及蒸發散熱", "en": "Reduces air convection, conduction & evaporation at neck" },
+        { "id": "d2", "zh": "無介質粒子，徹底阻絕夾層間的傳導與對流", "en": "Eliminates conduction and convection across the gap" },
+        { "id": "d3", "zh": "將紅外線反射回內部，大幅減少熱輻射流失", "en": "Reflects infrared waves to minimize radiation loss" },
+        { "id": "d4", "zh": "阻擋所有紅外線在真空中傳播", "en": "Vacuum completely blocks infrared radiation" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 72, "y": 20, "zh": "① 絕熱塑膠／軟木瓶塞", "en": "① Plastic / cork stopper", "acceptId": "d1" },
+        { "id": "z2", "x": 72, "y": 50, "zh": "② 雙層玻璃間抽成真空", "en": "② Vacuum between double walls", "acceptId": "d2" },
+        { "id": "z3", "x": 72, "y": 82, "zh": "③ 玻璃壁鍍上光亮銀面", "en": "③ Silvered mirror glass walls", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "① 絕熱塞封住瓶口防止暖空氣上升對流及水蒸發；② 真空層杜絕需要介質的傳導與對流（但注意真空「不能」阻擋輻射，故 d4 錯！）；③ 必須靠鍍銀光亮鏡面反射紅外線以減少輻射散熱。",
+        "en": "① Stopper prevents convection and evaporation at the opening; ② Vacuum stops conduction and convection (note vacuum CANNOT stop radiation, so d4 is a classic trap!); ③ Silvered walls reflect IR to minimize radiation."
+      }
+    },
+    {
+      "id": "phy_122_h01",
+      "type": "mc",
+      "difficulty": "HARD",
+      "concept": "paper_wrapped_rod_scorch",
+      "stem": {
+        "zh": "【銅木接合棒燒紙實驗】一根圓棒左半段為實心銅棒、右半段為同直徑的實心木棒，在兩段交界處緊密包上一張薄白紙（不留空氣隙），然後置於本生燈火焰上方短暫均勻烘烤數秒後移開（如圖）。白紙會出現甚麼現象？原因為何？",
+        "en": "[Paper-Wrapped Composite Rod] A cylinder consists of half solid copper and half solid wood of equal diameter joined end-to-end. A sheet of thin white paper is wrapped tightly across the junction and held briefly over a Bunsen flame. What happens to the paper, and why?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 145' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='145' rx='12' fill='#f8fafc'/><rect x='45' y='44' width='165' height='32' rx='4' fill='#ea580c' stroke='#9a3412' stroke-width='2'/><rect x='210' y='44' width='165' height='32' rx='4' fill='#fde68a' stroke='#b45309' stroke-width='2'/><rect x='150' y='40' width='120' height='40' fill='#ffffff' stroke='#64748b' stroke-width='2' opacity='0.92'/><line x1='210' y1='36' x2='210' y2='84' stroke='#94a3b8' stroke-dasharray='3 2'/><path d='M 196 122 Q 210 86 224 122 Z' fill='#f97316'/><text x='95' y='65' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>銅段 Copper</text><text x='325' y='65' font-size='12' font-weight='bold' text-anchor='middle' fill='#78350f'>木段 Wood</text><text x='210' y='28' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#334155'>緊包薄白紙 Tight paper wrap</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "包著「木段」的半邊白紙迅速焦黑，而包著「銅段」的半邊白紙完好無損；因銅迅速導走熱量令紙溫未達燃點，木則導熱慢令紙面熱量積聚", "en": "The paper over WOOD chars quickly while the paper over COPPER stays unburned, because copper conducts heat away rapidly whereas poor-conducting wood lets heat accumulate on the paper" },
+        { "id": "B", "zh": "包著「銅段」的半邊白紙先焦黑起火，因為銅是熱的良導體會把更多熱量集中燒焦白紙", "en": "The paper over COPPER chars first because copper is a good conductor and intensifies heat on the paper" },
+        { "id": "C", "zh": "左右兩半白紙完全同步焦黑，因為兩邊受同一個火焰烘烤", "en": "Both halves char identically at the same instant because they share the same flame" },
+        { "id": "D", "zh": "銅段白紙焦黑而木段白紙完好，因為木材會主動吸收紅外線保護白紙", "en": "Paper over copper chars while wood stays white because wood absorbs infrared rays" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "⚠️ 反直覺必考題：銅是極佳導熱體（含有大量自由電子），白紙吸收火焰的熱量瞬間被內層銅棒導走分散，令銅段紙張溫度維持在燃點以下；相反木是熱絕緣體無法導走熱量，木段表面的薄紙溫度急升超過燃點而率先焦黑！",
+        "en": "Copper conducts heat away from the thin paper rapidly into the metal bulk, keeping the paper below its scorching temperature; poor-conducting wood traps heat right in the paper layer, charring the wood side sharply along the junction!"
+      }
+    },
+    {
+      "id": "phy_122_h02",
+      "type": "hotspot",
+      "difficulty": "HARD",
+      "concept": "sea_land_breeze",
+      "stem": {
+        "zh": "【夜間陸風對流分析】在晴朗無雲的「夜晚」，陸地泥石散熱降溫遠較海水快，導致夜間海面水溫（約 24 °C）高於陸地溫度（約 18 °C）。圖中標示了四個箭咀（P、Q、R 和 S），當中「只有一個箭咀」符合真實的大氣對流方向。請點擊該正確箭咀標記：",
+        "en": "[Night-time Land Breeze] On a clear NIGHT, land cools down much faster than the sea, leaving the sea (~24 °C) warmer than the land (~18 °C). Among the four arrows (P, Q, R and S) drawn below, ONLY ONE shows a physically correct airflow direction. Click directly on that correct arrow badge:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 225' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='225' rx='14' fill='#0f172a'/><circle cx='65' cy='38' r='14' fill='#fef08a'/><circle cx='71' cy='34' r='12' fill='#0f172a'/><polygon points='0,175 185,175 215,195 0,225' fill='#78350f'/><rect x='195' y='182' width='225' height='43' fill='#0284c7'/><text x='92' y='206' font-size='12' font-weight='bold' text-anchor='middle' fill='#fde68a'>夜間陸地較冷 (18 °C)</text><text x='315' y='208' font-size='12' font-weight='bold' text-anchor='middle' fill='#e0f2fe'>夜間海水較暖 (24 °C)</text><path d='M 95 135 L 95 75' stroke='#94a3b8' stroke-width='3'/><polygon points='90,78 95,68 100,78' fill='#94a3b8'/><circle cx='95' cy='105' r='13' fill='#475569'/><text x='95' y='110' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><path d='M 330 72 L 330 132' stroke='#94a3b8' stroke-width='3'/><polygon points='325,129 330,139 335,129' fill='#94a3b8'/><circle cx='330' cy='102' r='13' fill='#475569'/><text x='330' y='107' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><path d='M 150 152 L 270 152' stroke='#38bdf8' stroke-width='3.5'/><polygon points='267,146 278,152 267,158' fill='#38bdf8'/><circle cx='210' cy='152' r='14' fill='#0ea5e9'/><text x='210' y='157' font-size='13' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><path d='M 270 54 L 150 54' stroke='#94a3b8' stroke-width='2.5' stroke-dasharray='4 3'/><text x='210' y='44' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#94a3b8'>高空回流</text><circle cx='210' cy='82' r='13' fill='#475569'/><text x='210' y='87' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>S</text><path d='M 165 82 L 255 82' stroke='#94a3b8' stroke-width='2.5'/><polygon points='252,77 262,82 252,87' fill='#94a3b8'/></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 50.0, "y": 67.6, "r": 9.0, "label": { "zh": "近地面箭咀 R（夜間海暖氣流上升，近地面冷空氣由陸地吹向海洋形成「陸風」）", "en": "Surface breeze arrow R (warm air over sea rises, drawing cool air from land out to sea — a Land Breeze)" } }
+      ],
+      "explanation": {
+        "zh": "夜晚海水（24 °C）比陸地（18 °C）暖：海面較暖空氣膨脹「上升」（故 P 向下錯），陸地冷空氣「下沉」（故 Q 向上錯），近地面空氣由較冷陸地吹向較暖海面形成「陸風」（R 正確；高空回流應由海吹回陸，故 S 向右亦錯）！",
+        "en": "At night, warmer air above the 24 °C sea rises (making downward P wrong) while cooler air over 18 °C land sinks (making upward Q wrong). Near the surface, cool air flows from land out to sea as a Land Breeze (Arrow R is correct)."
+      }
+    },
+    {
+      "id": "phy_122_h03",
+      "type": "short",
+      "difficulty": "HARD",
+      "concept": "leslie_cube_thermopile",
+      "stem": {
+        "zh": "【萊斯利方盒定量實驗】如圖所示，盛滿 100 °C 沸水的金屬萊斯利方盒（Leslie's cube）四個垂直側面塗有不同材質，紅外線熱電堆探測器固定在離盒面 10 cm 處測量輻射強度，其輸出電壓 V 與接收到的淨紅外輻射功率成正比（對準室溫背景時 V = 0 mV）。當對準「無光黑色面」時讀數為 12.0 mV；若將方盒轉至對準「拋光銀色面」（其表面紅外線發射率僅為無光黑色面的 15%），求此時毫伏計的讀數 V。",
+        "en": "[Leslie's Cube Experiment] A Leslie's cube filled with 100 °C boiling water has four different vertical faces. A thermopile placed 10 cm away gives a voltage V directly proportional to the net IR power received (0 mV for room background). Facing the dull black side gives 12.0 mV. When rotated to face the polished silver side (whose emissivity is 15% of the dull black side at the same distance and temperature), find the reading V in mV."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#f8fafc'/><rect x='45' y='30' width='84' height='84' rx='6' fill='#cbd5e1' stroke='#475569' stroke-width='2.5'/><rect x='45' y='30' width='12' height='84' fill='#0f172a'/><rect x='117' y='30' width='12' height='84' fill='#f8fafc' stroke='#94a3b8'/><text x='87' y='68' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e293b'>100 °C 沸水</text><text x='87' y='86' font-size='10' font-weight='bold' text-anchor='middle' fill='#475569'>Leslie's Cube</text><polygon points='205,54 245,64 245,80 205,90' fill='#475569'/><rect x='245' y='62' width='35' height='20' fill='#334155'/><circle cx='338' cy='72' r='28' fill='#ffffff' stroke='#334155' stroke-width='2.5'/><text x='338' y='70' font-size='11' font-weight='bold' text-anchor='middle' fill='#dc2626'>? mV</text><text x='338' y='85' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#64748b'>熱電堆計</text><text x='166' y='44' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>固定 10 cm (銀面 15%)</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 1.8,
+      "tolerance": 0.1,
+      "unitOptions": ["mV", "V", "W", "°C"],
+      "correctUnit": "mV",
+      "explanation": {
+        "zh": "由於同處一盒沸水（100 °C）、表面積與探測距離（10 cm）完全相同，唯一變數為表面發射本領（15%）：V_銀 = 12.0 mV × 15% = 12.0 × 0.15 = 1.8 mV。這實驗定量證實光亮銀面發射紅外輻射的能力遠弱於無光黑面。",
+        "en": "At identical temperature (100 °C), area, and distance (10 cm), radiation power scales with emissivity: V_silver = 12.0 mV × 0.15 = 1.8 mV."
+      }
+    },
+    {
+      "id": "phy_122_h04",
+      "type": "multi",
+      "difficulty": "HARD",
+      "concept": "trapped_air_insulation",
+      "stem": {
+        "zh": "冬天穿著蓬鬆羽絨外套、外賣使用聚苯乙烯發泡膠盒，以及建築採用雙層中空玻璃窗，三者均利用了「被困住的空氣（Trapped air）」作隔熱。下列哪些物理解釋是正確的？",
+        "en": "Fluffy down jackets, polystyrene foam takeaway boxes, and double-glazed windows all rely on 'trapped air' for thermal insulation. Which physical explanations are CORRECT?"
+      },
+      "options": [
+        { "id": "A", "zh": "氣體分子相距甚遠且無自由電子，「靜止空氣」本身是極佳的熱不良導體", "en": "Air molecules are far apart with no free electrons, making still air a very poor conductor of heat" },
+        { "id": "B", "zh": "細密羽絨纖維與發泡膠微細閉合氣泡能阻止空氣大範圍流動，從而抑制空氣「對流」傳熱", "en": "Fine down fibres and tiny closed foam pockets prevent bulk air movement, suppressing heat transfer by convection" },
+        { "id": "C", "zh": "若雙層玻璃窗兩塊玻璃之間的空氣夾層造得過闊（例如闊 15 cm），夾層內空氣反而容易形成對流環流，削弱隔熱效能", "en": "If the air gap in a double-glazed window is made too wide (e.g. 15 cm), internal air convection currents form and degrade insulation" },
+        { "id": "D", "zh": "若羽絨外套完全濕透結成扁塌水團，隔熱保暖能力會比乾燥蓬鬆時更強", "en": "If a down jacket gets soaked with water and flattens out, its thermal insulation becomes even better than when dry" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "空氣雖是不良導體（A 對），但若不加阻隔會因對流傳熱，故必須靠纖維／微氣泡困住空氣（B 對），玻璃夾層亦不宜過闊以免產生內部對流（C 對）；羽絨濕透後擠走空氣，水的導熱能力比靜止空氣強逾 20 倍，會迅速失溫（D 錯）！",
+        "en": "Still air is a poor conductor (A true), and fibres/foam pockets trap it to stop convection (B true); an overly wide window gap allows internal convection loops (C true). Soaked down replaces trapped air with water, which conducts heat ~25× faster, ruining insulation (D false)!"
+      }
+    },
+    {
+      "id": "phy_122_h05",
+      "type": "drag",
+      "difficulty": "HARD",
+      "concept": "greenhouse_and_applications",
+      "stem": {
+        "zh": "請將以下四項真實工程與安全設備設計，配對至其背後最核心的熱傳遞物理原理：",
+        "en": "Match each real-world engineering or safety design feature to its core heat-transfer principle:"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "無光黑表面高效吸收太陽輻射，銅管快速把熱傳導給水", "en": "Matte black absorbs solar radiation; copper conducts rapidly to water" },
+        { "id": "d2", "zh": "容許太陽短波輻射射入，但阻擋內部發出的長波紅外線及阻止對流流失", "en": "Transmits short-wave sunlight while trapping outgoing long-wave IR & air convection" },
+        { "id": "d3", "zh": "熱水密度小自然上升至頂部水箱、冷水下沉回集熱板形成對流循環", "en": "Heated water rises naturally to the upper tank while cool water sinks (thermosiphon)" },
+        { "id": "d4", "zh": "光亮銀面反射火場強烈紅外輻射，減少救援人員吸收輻射熱", "en": "Shiny silver surface reflects intense infrared radiation away from the firefighter" }
+      ],
+      "dropZones": [
+        { "id": "z1", "zh": "太陽能熱水器採用「塗黑的扁平銅管集熱板」", "en": "Solar water heater uses blackened copper pipes", "acceptId": "d1" },
+        { "id": "z2", "zh": "農業玻璃溫室（Greenhouse）及集熱板頂部的「透明玻璃蓋」", "en": "Transparent glass cover on a greenhouse or solar collector", "acceptId": "d2" },
+        { "id": "z3", "zh": "無泵太陽能熱水系統將「儲水箱安裝在集熱板上方高處」", "en": "Mounting the storage tank HIGHER than the solar collector panel", "acceptId": "d3" },
+        { "id": "z4", "zh": "消防員近距離撲救大火時穿著「鋁箔銀色反光防護衣」", "en": "Firefighters wearing shiny aluminized silver proximity suits", "acceptId": "d4" }
+      ],
+      "explanation": {
+        "zh": "這四項是 HKDSE 卷一長題目最常考核的綜合應用：塗黑銅管兼顧「輻射吸收＋傳導」；玻璃蓋利用「溫室效應（透短波光、擋長波紅外線＋防對流）」；水箱置頂利用「自然對流」；銀色防火衣利用「反射紅外輻射」。",
+        "en": "Key HKDSE applications: blackened copper combines IR absorption + conduction; glass covers trap long-wave IR and block convection (greenhouse effect); elevated tanks use natural convection; aluminized suits reflect intense IR radiation."
+      }
+    },
+    {
+      "id": "phy_122_x01",
+      "type": "short",
+      "difficulty": "HELL",
+      "concept": "composite_bars_conduction",
+      "stem": {
+        "zh": "【並聯金屬棒穩定導熱計算】已知一根標準尺寸的純銅棒兩端分別維持在 100 °C（沸水槽）與 0 °C（冰水槽）時，沿棒傳導的熱功率為 24 W；而在完全相同尺寸與溫差下，純銅的導熱功率是純鐵的 4 倍（即一根同尺寸鐵棒的導熱功率為 6 W）。現將「1 根標準銅棒」與「2 根標準鐵棒」並排（並聯）同時跨接在 100 °C 沸水槽與 0 °C 冰水槽之間（外包絕熱層忽略側面散熱，如圖）。求在穩定狀態下，5.0 分鐘（300 s）內透過這三根金屬棒合共傳導至冰水槽的總能量 Q（以千焦耳 kJ 作答）。",
+        "en": "[Parallel Rods Thermal Conduction] A standard copper rod connected between 100 °C and 0 °C baths conducts heat at a steady rate of 24 W, which is 4 times the conduction rate of an identical iron rod (6 W). Now ONE standard copper rod and TWO standard iron rods are connected in parallel between the 100 °C and 0 °C baths (well-lagged, as shown). Find the total heat energy Q conducted to the 0 °C bath in 5.0 minutes (300 s), in kilojoules (kJ)."
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 145' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='145' rx='12' fill='#f8fafc'/><rect x='28' y='20' width='80' height='105' rx='8' fill='#fca5a5' stroke='#dc2626' stroke-width='2.5'/><text x='68' y='66' font-size='12' font-weight='bold' text-anchor='middle' fill='#991b1b'>沸水槽</text><text x='68' y='86' font-size='13' font-weight='bold' text-anchor='middle' fill='#dc2626'>100 °C</text><rect x='108' y='32' width='204' height='16' fill='#ea580c'/><text x='210' y='44' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#fff'>銅棒 Copper (24 W)</text><rect x='108' y='64' width='204' height='16' fill='#64748b'/><text x='210' y='76' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#fff'>鐵棒 #1 Iron (6 W)</text><rect x='108' y='96' width='204' height='16' fill='#64748b'/><text x='210' y='108' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#fff'>鐵棒 #2 Iron (6 W)</text><rect x='312' y='20' width='80' height='105' rx='8' fill='#bae6fd' stroke='#0284c7' stroke-width='2.5'/><text x='352' y='66' font-size='12' font-weight='bold' text-anchor='middle' fill='#0369a1'>冰水槽</text><text x='352' y='86' font-size='13' font-weight='bold' text-anchor='middle' fill='#0284c7'>0 °C</text></svg>"
+      },
+      "inputMode": "numeric",
+      "answer": 10.8,
+      "tolerance": 0.1,
+      "unitOptions": ["kJ", "J", "W", "MJ"],
+      "correctUnit": "kJ",
+      "explanation": {
+        "zh": "三根金屬棒並聯跨接相同溫差（100 °C → 0 °C），總導熱功率等於三者功率相加：P_總 = 24 W + 6 W + 6 W = 36 W。在 t = 5.0 × 60 = 300 s 內，傳導總能量 Q = P_總 × t = 36 W × 300 s = 10 800 J = 10.8 kJ。",
+        "en": "In parallel across the same 100 °C–0 °C baths, total conduction power sums up: P_total = 24 + 6 + 6 = 36 W. Over t = 300 s, Q = 36 × 300 = 10 800 J = 10.8 kJ."
+      }
+    },
+    {
+      "id": "phy_122_x02",
+      "type": "mc",
+      "difficulty": "HELL",
+      "concept": "microgravity_convection_absence",
+      "stem": {
+        "zh": "【太空站微重力失重環境下的熱傳遞】環繞地球運行的國際太空站艙內充滿 1 atm 正常空氣，但處於「失重（微重力 Microgravity）」狀態。若太空人在艙內點燃一小支蠟燭，或開啟浸在懸浮水球中央的小電熱絲（如圖），下列哪項物理推斷是正確的？",
+        "en": "[Heat Transfer in Microgravity] Inside an orbiting space station filled with normal 1 atm air under weightlessness (microgravity), an astronaut lights a small candle or switches on a tiny heater inside a floating water sphere. Which deduction is CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 140' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='140' rx='12' fill='#0f172a'/><rect x='25' y='20' width='172' height='100' rx='10' fill='#1e293b' stroke='#475569' stroke-width='2'/><rect x='106' y='78' width='10' height='32' fill='#e2e8f0'/><path d='M 111 76 Q 98 52 111 32 Q 124 52 111 76 Z' fill='#f97316'/><text x='111' y='26' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#fde047'>地面有重力：拉長尖火焰</text><rect x='223' y='20' width='172' height='100' rx='10' fill='#1e293b' stroke='#38bdf8' stroke-width='2'/><rect x='304' y='78' width='10' height='32' fill='#e2e8f0'/><circle cx='309' cy='68' r='16' fill='#38bdf8' opacity='0.85'/><circle cx='309' cy='68' r='9' fill='#fde047'/><text x='309' y='26' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#7dd3fc'>太空失重：球形微弱藍焰</text></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "自然「對流」消失：熱流體雖仍膨脹密度變小，但在失重下沒有浮力差驅使熱氣上升、冷氣補充（火焰呈球形），能量只能靠傳導與輻射傳遞", "en": "Natural CONVECTION vanishes: although heated fluid still expands, without gravity/buoyancy hot fluid does not rise (giving a spherical flame), leaving only conduction and radiation" },
+        { "id": "B", "zh": "因為艙內有 1 atm 空氣，熱空氣在失重狀態下仍會自動高速向上升起形成強烈對流", "en": "Because 1 atm air is present, hot air still rises rapidly upwards by natural convection even in weightlessness" },
+        { "id": "C", "zh": "失重狀態下自由電子停止運動，因此金屬棒的「熱傳導」亦會完全消失", "en": "In weightlessness free electrons stop moving, so thermal conduction in metals also vanishes completely" },
+        { "id": "D", "zh": "紅外輻射依賴地球引力傳播，因此在太空站內熱輻射無法運作", "en": "Infrared radiation requires gravity to propagate and stops working inside a space station" }
+      ],
+      "answer": "A",
+      "explanation": {
+        "zh": "⚠️ 5** 深度概念：自然對流不僅需要流體熱脹冷縮（密度差 Δρ），還必須依靠「重力場（g > 0）」令較重冷流體下沉並把較輕熱流體浮托向上！在失重環境（g ≈ 0）下自然對流完全消失（故太空站必須靠風扇作強制通風，蠟燭火焰亦變成對稱球形），但微觀粒子碰撞（傳導）與電磁波（輻射）則完全不受失重影響！",
+        "en": "Natural convection requires BOTH a density difference AND gravity (buoyancy) to make denser cool fluid sink and lighter hot fluid rise! In microgravity, natural convection ceases completely (making candle flames spherical unless fans force air to move), whereas conduction and radiation remain unaffected."
+      }
+    },
+    {
+      "id": "phy_122_x03",
+      "type": "hotspot",
+      "difficulty": "HELL",
+      "concept": "cooling_curves_surface_lid",
+      "stem": {
+        "zh": "【真空鐘罩內黑白雙罐冷卻曲線辨析】將兩個大小材質完全相同、裝有等量 90 °C 熱水的密封金屬罐——「甲罐（外塗無光黑）」與「乙罐（外拋光亮銀）」——以極細絕熱尖腳支撐，同時放入已抽成「完全真空」的玻璃鐘罩內（鐘罩置於恆定 25 °C 的實驗室，如圖）。請在右側 T–t 圖中點擊正確代表「甲罐（無光黑表面）」水溫隨時間變化的曲線標記（P、Q、R 或 S）：",
+        "en": "[Cooling Curves Inside a Vacuum Bell Jar] Two identical sealed metal cans holding equal masses of 90 °C water — Can Alpha (matte black) and Can Beta (shiny silver) — stand on pinpoint insulating feet inside an evacuated VACUUM bell jar in a steady 25 °C room. Click on the curve badge (P, Q, R or S) that correctly represents the temperature of Can Alpha (matte black) over time:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 230' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='230' rx='14' fill='#f8fafc'/><path d='M 24 185 L 24 92 A 52 52 0 0 1 128 92 L 128 185 Z' fill='#e0f2fe' opacity='0.45' stroke='#0284c7' stroke-width='2.5'/><line x1='14' y1='185' x2='138' y2='185' stroke='#334155' stroke-width='3.5'/><rect x='40' y='125' width='28' height='48' rx='3' fill='#1e293b'/><text x='54' y='153' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#fff'>甲黑</text><rect x='84' y='125' width='28' height='48' rx='3' fill='#cbd5e1' stroke='#64748b'/><text x='98' y='153' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#1e293b'>乙銀</text><text x='76' y='72' font-size='10' font-weight='bold' text-anchor='middle' fill='#0369a1'>真空鐘罩</text><text x='76' y='204' font-size='10' font-weight='bold' text-anchor='middle' fill='#334155'>室溫 25 °C</text><polyline points='175,22 175,192 402,192' fill='none' stroke='#334155' stroke-width='2.5'/><line x1='175' y1='148' x2='395' y2='148' stroke='#16a34a' stroke-width='1.8' stroke-dasharray='4 3'/><line x1='175' y1='42' x2='390' y2='42' stroke='#64748b' stroke-width='2.5' stroke-dasharray='4 2'/><path d='M 175 42 Q 245 86 390 122' fill='none' stroke='#0284c7' stroke-width='2.8'/><path d='M 175 42 Q 215 136 390 146' fill='none' stroke='#dc2626' stroke-width='3.2'/><path d='M 175 42 Q 235 152 365 188' fill='none' stroke='#7c3aed' stroke-width='2.5'/><circle cx='335' cy='42' r='12' fill='#64748b'/><text x='335' y='47' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#fff'>S</text><circle cx='285' cy='96' r='12' fill='#0284c7'/><text x='285' y='101' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#fff'>P</text><circle cx='235' cy='116' r='13' fill='#dc2626'/><text x='235' y='121' font-size='12' font-weight='bold' text-anchor='middle' fill='#fff'>Q</text><circle cx='325' cy='176' r='12' fill='#7c3aed'/><text x='325' y='181' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#fff'>R</text><g font-size='10.5' font-weight='bold' fill='#334155'><text x='167' y='46' text-anchor='end'>90</text><text x='167' y='152' text-anchor='end' fill='#15803d'>25</text><text x='167' y='194' text-anchor='end'>0°C</text><text x='398' y='210' text-anchor='end'>t</text></g></svg>"
+      },
+      "targetZones": [
+        { "id": "z1", "shape": "circle", "x": 56.0, "y": 50.4, "r": 8.0, "label": { "zh": "曲線 Q（真空不阻紅外輻射；黑罐發射最快故比銀罐 P 更陡，並漸近室溫 25 °C）", "en": "Curve Q (IR crosses vacuum; matte black cools faster than shiny P and asymptotes to 25 °C)" } }
+      ],
+      "explanation": {
+        "zh": "一圖破解三大迷思：① 真空雖斷絕傳導與對流，但「紅外輻射仍能穿過真空」，故溫度必下降（排除水平線 S）；② 熱水最終與 25 °C 環境達致輻射平衡，絕不可能跌破室溫至 0 °C（排除 R）；③ 無光黑甲罐發射紅外線速率大於亮銀乙罐，故甲罐降溫較快對應較陡的曲線 Q（乙罐則為 P）！",
+        "en": "(1) IR radiation crosses vacuum, so cans DO cool (ruling out flat S); (2) cans cannot cool below the 25 °C room enclosure (ruling out R); (3) matte-black Alpha emits IR much faster than shiny-silver Beta (P), matching steeper Curve Q approaching 25 °C!"
+      }
+    },
+    {
+      "id": "phy_122_x04",
+      "type": "multi",
+      "difficulty": "HELL",
+      "concept": "radiative_equilibrium_black_silver",
+      "stem": {
+        "zh": "【雙面異色金屬板輻射收支分析】兩塊厚度與面積完全相同的薄鋁板 M 和 N 以絕熱線垂直懸掛在輻射電熱器左右相等距離處，每塊鋁板背面正中央均用少量石蠟黏著一粒小木塞（石蠟達熔點即脫落，如圖）：\n• 鋁板 M：「面向電熱器一面」塗成無光黑，「背向電熱器一面」拋光成亮銀色；\n• 鋁板 N：「面向電熱器一面」拋光成亮銀色，「背向電熱器一面」塗成無光黑。\n開啟電熱器後，下列哪些物理分析正確？",
+        "en": "[Two-Sided Black/Silver Plates] Two identical thin aluminium plates M and N hang at equal distances from a radiant heater, each having a cork stuck with wax on its rear face:\n• Plate M: FRONT (facing heater) is dull black; BACK (facing room) is shiny silver.\n• Plate N: FRONT (facing heater) is shiny silver; BACK (facing room) is dull black.\nAfter switching on the heater, which analyses are CORRECT?"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 420 145' xmlns='http://www.w3.org/2000/svg'><rect width='420' height='145' rx='12' fill='#f8fafc'/><rect x='204' y='24' width='12' height='96' rx='4' fill='#dc2626'/><text x='210' y='17' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#dc2626'>輻射電熱器</text><rect x='92' y='30' width='6' height='84' fill='#cbd5e1' stroke='#64748b'/><rect x='98' y='30' width='6' height='84' fill='#0f172a'/><rect x='76' y='64' width='16' height='14' rx='2' fill='#d97706'/><text x='98' y='132' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e293b'>板 M (前黑 · 後銀)</text><rect x='316' y='30' width='6' height='84' fill='#cbd5e1' stroke='#64748b'/><rect x='322' y='30' width='6' height='84' fill='#0f172a'/><rect x='328' y='64' width='16' height='14' rx='2' fill='#d97706'/><text x='322' y='132' font-size='11' font-weight='bold' text-anchor='middle' fill='#1e293b'>板 N (前銀 · 後黑)</text><path d='M 192 72 L 114 72 M 228 72 L 306 72' stroke='#ef4444' stroke-width='2' stroke-dasharray='4 2'/></svg>"
+      },
+      "options": [
+        { "id": "A", "zh": "鋁板 M 正面為無光黑，從電熱器吸收紅外輻射的功率遠大於正面為亮銀色的鋁板 N", "en": "Plate M (black front) absorbs infrared radiation from the heater at a much higher rate than Plate N (silver front)" },
+        { "id": "B", "zh": "鋁板 M 背面為亮銀色，向後方冷空氣發射紅外輻射散熱的功率較背面為無光黑的 N 小，更有利積聚內能", "en": "Plate M (silver back) emits less infrared radiation from its rear face than Plate N (black back), helping retain internal energy" },
+        { "id": "C", "zh": "鋁板 M 背面的石蠟會率先熔化令小木塞先掉落，且長時間照射下 M 的最終穩定溫度顯著高於 N", "en": "The cork on Plate M falls off first, and M reaches a significantly higher steady-state temperature than N" },
+        { "id": "D", "zh": "長時間照射達致穩定狀態後，M 與 N 必定達到完全相等的溫度", "en": "After a long time at steady state, M and N must reach the exact same temperature" }
+      ],
+      "answers": ["A", "B", "C"],
+      "explanation": {
+        "zh": "鋁板極薄且導熱極快（正背面同溫）：板 M「前黑（高吸收率）＋後銀（低發射散熱率）」雙重加持，淨吸熱率極高；相反板 N「前銀（反射大部分輻射）＋後黑（快速向後發射散熱）」，故 M 升溫最快、木塞先跌，且當吸熱率＝散熱率達動態穩態時，M 的穩態溫度遠高於 N（D 錯）！",
+        "en": "Plate M combines maximum front absorption (black) with minimum rear radiative loss (silver), whereas Plate N reflects incoming IR (silver front) and radiates heat away rapidly (black back). Hence M heats up much faster and settles at a much higher steady-state temperature than N (D false)!"
+      }
+    },
+    {
+      "id": "phy_122_x05",
+      "type": "drag",
+      "difficulty": "HELL",
+      "concept": "cold_storage_and_heat_sink",
+      "stem": {
+        "zh": "【圖上配對】分析以下三個高階日常生活與電子工程設計（①、②、③），將最準確的綜合熱傳遞機制拖拉至對應框內：",
+        "en": "[Diagram Matching] Analyze the three practical and engineering designs below (①, ② and ③), and drag the exact combined heat-transfer explanation onto each box:"
+      },
+      "media": {
+        "type": "svg",
+        "svg": "<svg viewBox='0 0 440 215' xmlns='http://www.w3.org/2000/svg'><rect width='440' height='215' rx='14' fill='#f8fafc'/><rect x='18' y='20' width='122' height='114' rx='10' fill='#e0f2fe' stroke='#0284c7' stroke-width='2'/><text x='79' y='42' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#0369a1'>① 超市無蓋平放雪糕櫃</text><text x='79' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>頂部完全敞開方便取貨</text><text x='79' y='90' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0284c7'>為何冷氣不會大量跑掉？</text><rect x='159' y='20' width='122' height='114' rx='10' fill='#e2e8f0' stroke='#475569' stroke-width='2'/><text x='220' y='42' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#1e293b'>② 電腦 CPU 散熱器</text><text x='220' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>銅底＋黑色多片鋁鰭片</text><text x='220' y='90' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#475569'>為何做成梳狀多片黑色？</text><rect x='300' y='20' width='122' height='114' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='361' y='42' font-size='11.5' font-weight='bold' text-anchor='middle' fill='#92400e'>③ 焗大薯仔插金屬針</text><text x='361' y='66' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#334155'>將粗不鏽鋼針刺穿薯心</text><text x='361' y='90' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#b45309'>為何能大幅縮短烘熟時間？</text><g stroke='#6366f1' stroke-width='2' stroke-dasharray='3 2'><line x1='79' y1='134' x2='79' y2='160'/><line x1='220' y1='134' x2='220' y2='160'/><line x1='361' y1='134' x2='361' y2='160'/></g></svg>"
+      },
+      "draggables": [
+        { "id": "d1", "zh": "冷空氣密度大沉聚櫃底，不會向上形成對流流失", "en": "Cold air is denser and stays trapped at the bottom without rising" },
+        { "id": "d2", "zh": "金屬快導熱，多鰭片大增面積配黑面加速對流與輻射", "en": "Metal conducts fast; black fins maximize area for convection & IR emission" },
+        { "id": "d3", "zh": "薯仔是不良導體，金屬針直接把爐熱傳導至核心", "en": "Potato conducts poorly; metal pin conducts oven heat straight into core" },
+        { "id": "d4", "zh": "冷空氣密度小會浮在頂部形成真空隔熱膜", "en": "Cold air is less dense and forms a vacuum barrier at the top" }
+      ],
+      "dropZones": [
+        { "id": "z1", "x": 18, "y": 82, "zh": "① 保冷原理", "en": "① Cold-trap principle", "acceptId": "d1" },
+        { "id": "z2", "x": 50, "y": 82, "zh": "② 散熱原理", "en": "② Heat-sink principle", "acceptId": "d2" },
+        { "id": "z3", "x": 82, "y": 82, "zh": "③ 快熟原理", "en": "③ Fast-bake principle", "acceptId": "d3" }
+      ],
+      "explanation": {
+        "zh": "① 櫃內冷空氣密度大於外圍暖空氣，自然沉聚在平放櫃內而不會向上對流逸出；② 銅底快速傳導晶片熱量，梳狀黑色鰭片大幅增加接觸面積，加速空氣對流與紅外輻射；③ 薯仔含澱粉水分屬不良導體，刺入金屬針可把高溫直接傳導進中心。",
+        "en": "① Dense cold air stays pooled inside the open-top chest without rising; ② copper conducts heat into large-area black fins to boost convection and IR emission; ③ a metal skewer bypasses the poorly conducting potato flesh by conducting heat straight to the center."
+      }
+    }
+  ]
+}
